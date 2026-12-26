@@ -1,0 +1,6 @@
+*.wav
+*.png
+l.txt
+t.json
+__pycache__/
+episodes/**/*.mp4

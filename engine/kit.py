@@ -1,0 +1,190 @@
+"""Shared cast, sets and render loop for Your Stuff Hates You. Run from inside an episode folder."""
+import sys, os, math, json, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import draw as d
+from draw import *
+A={o['id']:o for o in L}; ENV=D['env']; FL=1450; KFL=1560
+def mou(t): return ENV[min(len(ENV)-1,int(t*30))]
+def eyes(c,gap,r,look,lid):
+    for q in (-gap,gap): eye(c,q,0,r,look,lid)
+def bag(c,x,y,s,t,m=0,lid=.45,look=(0,0),web=True,food=False,rot=0,sad=True):
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s)
+    b=1+.015*sin(t*4)+m*.03; c.scale(1/b,b)
+    c.move_to(-170,-250); c.curve_to(-150,-470,150,-470,170,-250); c.set_line_width(44); c.set_source_rgb(*O); c.stroke_preserve(); c.set_line_width(28); c.set_source_rgb(*hx('20243f')); c.stroke()
+    if food:
+        for i in range(9):
+            q=-215+i*54; h=-300-((i*47)%60); c.move_to(q-45,-235); c.line_to(q+(i%3-1)*14,h-55); c.line_to(q+48,-235); c.close_path(); fs(c,['ffc53d','ffb020','ffd76a'][i%3],7)
+        for i in range(5): el(c,-170+i*85,-292+(i%2)*22,20,14); fs(c,['e8402a','5fae3b'][i%2],5)
+        c.move_to(-230,-262); c.curve_to(-120,-215,-60,-300,30,-245); c.curve_to(120,-210,160,-300,240,-250); c.set_source_rgb(*hx('ffe27a')); c.set_line_width(20); c.stroke()
+    rr(c,-290,-265,580,265,95); fs(c,'e2453c',10)
+    c.save(); rr(c,-290,-265,580,265,95); c.clip()
+    for q in (-290,215): c.rectangle(q,-270,75,280); fs(c,'20243f',8)
+    c.rectangle(-215,-32,430,40); c.set_source_rgba(0,0,0,.18); c.fill(); c.restore()
+    rr(c,70,-72,120,50,10); fs(c,'ffffff',6); c.select_font_face('Poppins',0,1); c.set_font_size(38); c.move_to(86,-33); c.set_source_rgb(*O); c.show_text('GYM')
+    c.save(); c.translate(-15,-185); eyes(c,66,42,look,lid); c.restore()
+    if sad and lid:
+        c.set_source_rgb(*O); c.set_line_width(12); c.set_line_cap(1)
+        for g in (-1,1): c.move_to(-15+g*30,-252); c.line_to(-15+g*105,-236); c.stroke()
+    # zipper mouth
+    h=8+m*62; c.move_to(-125,-102); c.curve_to(-60,-112-h*.2,30,-112-h*.2,95,-102); c.curve_to(40,-100+h,-70,-100+h,-125,-102); c.close_path(); fs(c,'5a1020',9)
+    c.set_source_rgb(*hx('e9d9a0')); 
+    for i in range(8): c.rectangle(-112+i*26,-112,13,12); c.fill()
+    rr(c,92,-113,40,20,8); fs(c,'e9d9a0',5)
+    if web:
+        c.set_source_rgba(1,1,1,.75); c.set_line_width(4)
+        for a in (.1,.45,.8,1.2): c.move_to(-280,-262); c.line_to(-280+190*cos(a),-262+150*sin(a)); c.stroke()
+        for r in (.4,.7,1):
+            p=[(-280+190*r*cos(a),-262+150*r*sin(a)) for a in (.1,.45,.8,1.2)]; c.move_to(*p[0]); [c.line_to(*z) for z in p[1:]]; c.stroke()
+        yy=-150+sin(t*2)*25; c.move_to(255,-262); c.line_to(255,yy-140); c.stroke() if 0 else c.new_path()
+    c.restore()
+def sock(c,x,y,s,t,m=0,look=(0,0),hope=False):
+    c.save(); c.translate(x,y+sin(t*9)*3); c.scale(s,s); c.rotate(sin(t*5)*.03)
+    def shape():
+        c.new_path(); c.move_to(-85,-400); c.line_to(85,-400); c.line_to(85,-150); c.curve_to(95,-110,215,-120,215,-55); c.curve_to(215,5,160,0,60,0); c.curve_to(-60,0,-85,-40,-85,-120); c.close_path()
+    shape(); fs(c,'f4f1e6',10); c.save(); shape(); c.clip()
+    for y0,cc in ((-400,'3fa7ff'),(-350,'ff6b6b')): c.rectangle(-120,y0,260,32); c.set_source_rgb(*hx(cc)); c.fill()
+    el(c,215,-45,70,75); fs(c,'3fa7ff',8); el(c,-85,-10,75,70); fs(c,'3fa7ff',8); c.restore(); shape(); c.set_source_rgb(*O); c.set_line_width(10); c.stroke()
+    rr(c,-98,-425,196,45,20); fs(c,'f4f1e6',9)
+    c.save(); c.translate(0,-255); eyes(c,42,36,look,0)
+    if hope:
+        for q in (-42,42): el(c,q+10,-12,10,11); c.set_source_rgb(1,1,1); c.fill()
+    c.restore()
+    c.set_source_rgb(*O); c.set_line_width(9); c.set_line_cap(1)
+    for g in (-1,1): c.move_to(g*20,-322); c.line_to(g*64,-308); c.stroke()
+    el(c,0,-180,20+m*8,6+m*30); fs(c,'8a1f3a',8); c.restore()
+def phone(c,x,y,s,t,m=0,look=(0,0),lid=.5,mode='face',rot=0):
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s)
+    c.move_to(0,0); c.curve_to(0,90,220,40,420,120); c.set_source_rgb(*O); c.set_line_width(24); c.stroke_preserve(); c.set_source_rgb(1,1,1); c.set_line_width(12); c.stroke()
+    rr(c,-150,-560,300,560,48); fs(c,'23253a',10); rr(c,-128,-535,256,510,32); grad(c,'7b5cff','35c9ff',-535,-20); c.fill()
+    c.save(); rr(c,-128,-535,256,510,32); c.clip()
+    if mode=='selfie':
+        grad(c,'ff9de2','ffe08a',-535,-20); c.paint(); person(c,0,70,1.05,'3ddc97','ffd7b0','c8472a',2,'flex',t,mouth='smile')
+        for g in (-1,1): c.save(); c.translate(g*48,-500); c.rotate(g*.25); el(c,0,0,17,44); fs(c,'fff',6) if 0 else fs(c,'ffffff',6); c.restore()
+        for i in range(12):
+            z=(sin(t*8+i*1.7)+1)*9; q,w=-110+(i*83)%220,-510+(i*131)%470; c.move_to(q,w-z); c.line_to(q+z*.3,w); c.line_to(q,w+z); c.line_to(q-z*.3,w); c.close_path(); c.set_source_rgb(1,1,1); c.fill()
+        c.restore()
+    else:
+        c.restore(); rr(c,50,-512,56,26,6); c.set_source_rgb(1,1,1); c.set_line_width(5); c.stroke(); c.rectangle(55,-507,9,16); c.set_source_rgb(*hx('ff3355')); c.fill()
+        c.select_font_face('Poppins',0,1); c.set_font_size(26); c.set_source_rgb(1,1,1); c.move_to(2,-490); c.show_text('3%')
+        c.save(); c.translate(0,-330); eyes(c,56,44,look,lid)
+        c.set_source_rgba(.1,.05,.3,.45); c.set_line_width(8)
+        for q in (-56,56): c.new_sub_path(); c.arc(q,22,46,.2*pi,.8*pi); c.stroke()
+        c.restore(); el(c,0,-205,34+m*10,6+m*38); fs(c,'5a1040',8)
+    c.set_source_rgba(1,1,1,.7); c.set_line_width(4); c.move_to(128,-120); c.line_to(80,-90); c.line_to(95,-60); c.line_to(50,-25); c.move_to(80,-90); c.line_to(40,-100); c.stroke(); c.restore()
+def closet(c,light=.25,t=0):
+    grad(c,'2b2147','4a3568',0,FL); c.paint()
+    for i in range(14): c.set_source_rgba(1,1,1,.03); c.rectangle(i*160,0,80,FL); c.fill()
+    rr(c,-50,95,1200,30,12); fs(c,'8f6a4a',8)
+    for i,cc in enumerate(('3f6fb5','b5503f','4f8f64','8a5fb0','c79a3d','45638f')):
+        x=70+i*190; sw=sin(t*1.5+i)*6; c.move_to(x,110); c.curve_to(x,70,x+30,70,x+25,95); c.set_source_rgb(*hx('c9c9d6')); c.set_line_width(7); c.stroke()
+        c.move_to(x-20,135); c.line_to(x+20,135); c.line_to(x+100+sw,190); c.line_to(x+85+sw,270); c.line_to(x+62+sw,255); c.line_to(x+62+sw,455+(i%3)*30); c.line_to(x-62+sw,455+(i%3)*30); c.line_to(x-62+sw,255); c.line_to(x-85+sw,270); c.line_to(x-100+sw,190); c.close_path(); fs(c,cc,8)
+    grad(c,'8a5c3c','4c2f25',FL,H); c.rectangle(0,FL,W,H-FL); c.fill()
+    c.set_source_rgba(0,0,0,.25); c.set_line_width(6)
+    for k in range(5): c.move_to(0,FL+k*95); c.line_to(W,FL+k*95); c.stroke()
+    g=C.LinearGradient(1080,0,300,0); g.add_color_stop_rgba(0,1,.85,.5,light); g.add_color_stop_rgba(1,1,.85,.5,0); c.set_source(g); c.paint()
+def spot(c,col,x=540,y=1150):
+    grad(c,col[0],col[1],0,H); c.paint()
+    for i in range(16):
+        a=i*pi/8; c.move_to(x,y); c.line_to(x+2200*cos(a),y+2200*sin(a)); c.line_to(x+2200*cos(a+.2),y+2200*sin(a+.2)); c.close_path(); c.set_source_rgba(1,1,1,.07); c.fill()
+def gym(c):
+    grad(c,'ffd9a0','ffb36b',0,FL); c.paint(); rr(c,60,740,960,480,20); fs(c,'a8e4ff',12); c.set_source_rgba(1,1,1,.4); c.move_to(200,1210); c.line_to(420,750); c.line_to(520,750); c.line_to(300,1210); c.close_path(); c.fill()
+    c.rectangle(0,FL,W,H-FL); fs(c,'5b6078',8)
+    rr(c,90,1355,320,30,10); fs(c,'8a8fa8'); 
+    for q in (90,130,340,380): rr(c,q,1290,30,160,10); fs(c,'2b2d42')
+def face(c,x,y,gap,r,look,lid,m,mw=60,brow=0):
+    for q in (-gap,gap): eye(c,x+q,y,r,look,lid)
+    c.set_source_rgb(*O); c.set_line_width(r*.24); c.set_line_cap(1)
+    if brow:
+        for g in (-1,1): c.move_to(x+g*r*.6,y-r*1.75-brow*r*.3); c.line_to(x+g*(gap+r*.6),y-r*1.75+brow*r*.3); c.stroke()
+    el(c,x,y+r*2.1,mw*(.5+m*.15),r*.13+m*r*.75); fs(c,'6a1428',max(5,r*.2))
+def kitchen(c,glow=0):
+    grad(c,'141a3c','27305e',0,KFL); c.paint(); 
+    for i in range(12):
+        for j in range(9): rr(c,i*110-60,740+j*92,102,84,6); c.set_source_rgba(1,1,1,.035); c.fill()
+    rr(c,40,740,250,300,12); fs(c,'0d1230',10); el(c,190,840,45,45); c.set_source_rgb(1,.95,.75); c.fill(); el(c,210,828,38,38); c.set_source_rgb(*hx('0d1230')); c.fill()
+    rr(c,770,1230,400,330,8); fs(c,'39406e',9); rr(c,750,1200,420,42,8); fs(c,'565f96',9)
+    rr(c,830,1080,150,120,16); fs(c,'8d95bd',8)
+    c.rectangle(0,KFL,W,H-KFL); fs(c,'1b2148',8)
+    for k in range(-3,9): c.move_to(540+(k-3)*150,KFL); c.line_to(540+(k-3)*420,H); c.set_source_rgba(1,1,1,.06); c.set_line_width(5); c.stroke()
+    if glow:
+        g=C.RadialGradient(540,1200,80,540,1200,900); g.add_color_stop_rgba(0,1,.95,.7,.5*glow); g.add_color_stop_rgba(1,1,.95,.7,0); c.set_source(g); c.paint()
+def clock(c,x,y,s,tx='3:00'): 
+    rr(c,x-150*s,y-62*s,300*s,124*s,20*s); fs(c,'0a0d20',8); c.select_font_face('DejaVu Sans Mono',0,1); c.set_font_size(92*s); e=c.text_extents(tx); c.move_to(x-e[2]/2-e[0],y+33*s); c.set_source_rgb(*hx('ff4d4d')); c.show_text(tx)
+def fridge(c,x,y,s,t,m=0,lid=.45,look=(0,0),brow=-1,lean=0):
+    c.save(); c.translate(x,y); c.rotate(lean); c.scale(s,s)
+    for q in (-150,150): c.rectangle(q-25,-20,50,30); fs(c,'20243f',8)
+    rr(c,-215,-760,430,750,44); fs(c,'dfe9f5',11)
+    c.save(); rr(c,-215,-760,430,750,44); c.clip(); c.rectangle(150,-760,80,760); c.set_source_rgba(.4,.5,.75,.25); c.fill(); c.restore()
+    c.move_to(-215,-400); c.line_to(215,-400); c.set_source_rgb(*O); c.set_line_width(10); c.stroke()
+    rr(c,-185,-560,22,120,10); fs(c,'8d95bd',7); rr(c,-185,-360,22,190,10); fs(c,'8d95bd',7)
+    face(c,15,-610,68,46,look,lid,m,64,brow)
+    c.save(); c.translate(70,-250); c.rotate(.06); c.rectangle(-70,-60,140,120); fs(c,'fff2a8',6); c.select_font_face('Poppins',0,1); c.set_font_size(30); c.set_source_rgb(*O); c.move_to(-50,-10); c.show_text('EAT'); c.move_to(-58,28); c.show_text('CLEAN'); c.restore()
+    el(c,70,-312,13,13); fs(c,'ff5a5f',5); c.restore()
+def cheese(c,x,y,s,t,m=0,look=(0,0),shake=0,open=False,lid=0):
+    c.save(); c.translate(x+sin(t*60)*shake,y); c.rotate(sin(t*4)*.02); c.scale(s,s)
+    if open:
+        for i in range(16): 
+            q=-120+i*16; c.move_to(q,-370); c.line_to(q+((i*29)%26-13),-425-((i*37)%50)); c.set_source_rgb(*O); c.set_line_width(20); c.set_line_cap(1); c.stroke_preserve(); c.set_source_rgb(*hx('ffb52e')); c.set_line_width(11); c.stroke()
+    c.move_to(-150,-380); 
+    for i in range(10): c.line_to(-150+(i+1)*27,-398 if i%2 else -380)
+    c.line_to(150,-380); c.curve_to(185,-200,180,-60,150,0); c.line_to(-150,0); c.curve_to(-180,-60,-185,-200,-150,-380); c.close_path(); fs(c,'ffc53d',11)
+    rr(c,-130,-95,260,68,14); fs(c,'e2453c',7); c.select_font_face('Poppins',0,1); c.set_font_size(48); e=c.text_extents('CHEESE'); c.move_to(-e[2]/2-3,-44); c.set_source_rgb(1,1,1); c.show_text('CHEESE')
+    face(c,0,-250,55,42,look,lid,m,50,1); c.restore()
+def left(c,x,y,s,t,m=0,look=(0,0),lid=.4,hat=False):
+    c.save(); c.translate(x,y); c.scale(s,s)
+    for i in range(3):
+        p=(t*.5+i/3)%1; c.set_source_rgba(.45,.85,.3,1-p); c.set_line_width(12); c.set_line_cap(1); q=-90+i*90; c.move_to(q,-310-p*110); c.curve_to(q+30,-335-p*110,q-30,-360-p*110,q,-390-p*110); c.stroke()
+    rr(c,-200,-255,400,255,34); fs(c,'a9d6e8',11); rr(c,-180,-110,360,92,20); fs(c,'7f9a3c',0)
+    for i in range(7): el(c,-150+i*50,-105,30,20+((i*13)%14)); c.set_source_rgb(*hx('93b04a')); c.fill()
+    rr(c,-222,-300,444,56,20); fs(c,'e8693c',10); rr(c,-222+60,-296,150,46,4); fs(c,'fff7d6',5); c.select_font_face('Poppins',0,1); c.set_font_size(34); c.set_source_rgb(*O); c.move_to(-132,-261); c.show_text('OCT 9')
+    face(c,20,-172,62,38,look,lid,m,56,0); c.restore()
+def inside(c,t):
+    grad(c,'fdfdf2','cfe6f2',0,H); c.paint(); g=C.RadialGradient(540,650,50,540,650,900); g.add_color_stop_rgba(0,1,1,.8,.9); g.add_color_stop_rgba(1,1,1,.8,0); c.set_source(g); c.paint()
+    for y in (735,1560): rr(c,-20,y,1120,34,8); fs(c,'9cc6dc',8)
+    # bottles on the top shelf, drawer below
+    for i,(x,cc,h) in enumerate(((120,'6fbf5a',250),(960,'e2453c',230))): rr(c,x-50,735-h,100,h,26); fs(c,cc,9); rr(c,x-24,735-h-62,48,66,8); fs(c,'ffffff',8)
+    rr(c,60,1650,960,340,26); fs(c,'d9f0dc',10); c.set_source_rgba(1,1,1,.7); c.rectangle(100,1690,880,14); c.fill()
+def man(c,x,y,s,t,mouth='flat',look=(0,0),pose='stand',lid=.5): person(c,x,y,s,'8a7be0','ffd7b0','c8472a',2,pose,t,mouth=mouth,look=look,lid=lid)
+def room(c,day=0,bed=True):
+    a,b=(('141a3c','2b3468') if not day else ('8fd3ff','ffe9b8')); grad(c,a,b,0,FL); c.paint()
+    for i in range(9): c.set_source_rgba(1,1,1,.04); c.rectangle(i*240,0,120,FL); c.fill()
+    rr(c,640,640,340,330,14); fs(c,'bfeaff' if day else '0d1230',12); el(c,850,760,55,55); c.set_source_rgb(*hx('ffd23f' if day else 'fff2c0')); c.fill()
+    if not day: el(c,875,745,46,46); c.set_source_rgb(*hx('0d1230')); c.fill()
+    for q in (620,960): c.move_to(q,615); c.curve_to(q-10,760,q+30,900,q-5,1030); c.line_to(q+65,1030); c.line_to(q+65,615); c.close_path(); fs(c,'b8506a' if day else '5b3a66',9)
+    c.rectangle(0,FL,W,H-FL); fs(c,'b98457' if day else '3a2c48',8)
+def table(c,y=1420): rr(c,-60,y,1200,60,14); fs(c,'8a5c3c',10); rr(c,0,y+60,1080,560,8); fs(c,'6f4830',10); rr(c,120,y+130,840,200,16); fs(c,'8a5c3c',9); el(c,540,y+230,30,30); fs(c,'e9d9a0',8)
+def alarm(c,x,y,s,t,tx,m=0,look=(0,0),lid=0,brow=0,ring=False,dent=0):
+    c.save(); c.translate(x+(sin(t*95)*14 if ring else 0),y); c.rotate(sin(t*80)*.05 if ring else 0); c.scale(s*(1+dent*.12),s*(1-dent*.3))
+    for g in (-1,1): limb(c,[(g*110,-40),(g*150,0)],'c9462f',26)
+    for g in (-1,1): c.save(); c.translate(g*125,-385); c.rotate(g*.5); c.new_sub_path(); c.arc(0,0,78,pi,0); c.close_path(); fs(c,'ffd23f',10); c.restore()
+    rr(c,-14,-440,28,60,8); fs(c,'8d95bd',8); el(c,0,-215,205,200); fs(c,'e8553a',11); el(c,0,-215,165,160); fs(c,'fff7e6',9)
+    face(c,0,-265,58,42,look,lid,m,60,brow)
+    rr(c,-88,-128,176,62,12); fs(c,'0a0d20',7); c.select_font_face('DejaVu Sans Mono',0,1); c.set_font_size(50); e=c.text_extents(tx); c.move_to(-e[2]/2-e[0],-79); c.set_source_rgb(*hx('ff4d4d')); c.show_text(tx); c.restore()
+    if ring:
+        for i in range(8):
+            a=-pi+i*pi/7; r=300*s+30*sin(t*40+i); c.move_to(x+cos(a)*r,y-230*s+sin(a)*r); c.line_to(x+cos(a)*(r+70),y-230*s+sin(a)*(r+70)); c.set_source_rgb(*hx('ffe14d')); c.set_line_width(14); c.set_line_cap(1); c.stroke()
+def slam(c,x,y,p):
+    y0=y-900*(1-p); limb(c,[(1200,y0-420),(980,y0-160),(x+20,y0)],'8a7be0',92); el(c,x,y0,120,62); fs(c,'ffd7b0',11)
+    for q in (-70,-25,20): limb(c,[(x+q,y0+20),(x+q-20,y0+52)],'ffd7b0',30)
+def pov(ls):
+    s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); c.select_font_face('Poppins',0,1); c.set_font_size(60); ws=[c.text_extents(l)[4] for l in ls]; sz=60*min(1,930/max(ws)); c.set_font_size(sz); lh=sz*1.62; y=235
+    for i,l in enumerate(ls): w=c.text_extents(l)[4]; rr(c,W/2-w/2-30,y+i*lh,w+60,lh+(6 if i<len(ls)-1 else 0),24); c.set_source_rgb(1,1,1); c.fill()
+    for i,l in enumerate(ls): w=c.text_extents(l)[4]; c.move_to(W/2-w/2,y+i*lh+lh*.5+sz*.35); c.set_source_rgb(.04,.04,.07); c.show_text(l)
+    return s
+
+def run(frame, pov_lines, out):
+    """python3 ep.py test  -> sheet.png (one still per scene);  python3 ep.py all -> out"""
+    P=pov(pov_lines)
+    def fr(c,t,name,u,du):
+        c.save(); frame(c,t,name,u,du); c.restore(); caption(c,t); c.set_source_surface(P,0,0); c.paint()
+    d.frame=fr; n=len(d.scenes)
+    if sys.argv[1:]==['test']:
+        from PIL import Image
+        cols=5; pts=[int(B[j]+(B[j+1]-B[j])*q) for j in range(n) for q in (.3,.85)]; sh=Image.new('RGB',(cols*360,((len(pts)+cols-1)//cols)*640))
+        for i,x in enumerate(pts): s=paint(x); sh.paste(Image.frombuffer('RGB',(W,H),bytes(s.get_data()),'raw','BGRX',0,1).resize((360,640)),(i%cols*360,i//cols*640))
+        sh.save('sheet.png'); print([s[0] for s in d.scenes])
+    else:
+        from multiprocessing import Pool
+        with Pool(os.cpu_count()) as p: p.map(d.scene,range(n),1)
+        open('l.txt','w').write(''.join(f"file s{j:02d}.mp4\n" for j in range(n)))
+        subprocess.check_call(f'ffmpeg -y -v error -f concat -i l.txt -i audio.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -movflags +faststart {out}',shell=True)

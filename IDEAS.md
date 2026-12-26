@@ -1,0 +1,11 @@
+Next ideas, best first. Remove one when it is used and add new ones.
+- Gym bag on January 2: "He came back?!" (sequel; post around Jan 1-3)
+- The Christmas tree, still up in January
+- Left Sock files a missing person report for Right Sock
+- Phone at 1% writes its will
+- The treadmill that became a clothes rack
+- The "good" towels nobody is allowed to use
+- Laptop with 87 tabs open
+- The chair where the clothes live
+- Umbrella left on the bus
+- The one drawer with all the junk
