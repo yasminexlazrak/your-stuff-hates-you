@@ -1,0 +1,119 @@
+{
+ "channels": {
+  "UCD3fxFLJIaAL9YkaSBs1-KA": {
+   "name": "Your Stuff Hates You",
+   "posted_by": "daily task in this repository"
+  },
+  "UCo879Eh9wWOrNfGRaa8x77g": {
+   "name": "Read at 3:07",
+   "posted_by": "daily task in this repository"
+  },
+  "UCtX4YYg-Yu3gf-DxVJxYqSw": {
+   "name": "Glow Guess",
+   "posted_by": "another chat"
+  },
+  "UChNrvDrYf7Bf9f7Y_PlD_Jg": {
+   "name": "Bubble Snitch",
+   "posted_by": "another chat"
+  }
+ },
+ "days": [
+  {
+   "date": "2026-12-26",
+   "channels": {
+    "UCD3fxFLJIaAL9YkaSBs1-KA": {
+     "subs": 0,
+     "videos": 2
+    },
+    "UCo879Eh9wWOrNfGRaa8x77g": {
+     "subs": 0,
+     "videos": 4
+    },
+    "UCtX4YYg-Yu3gf-DxVJxYqSw": {
+     "subs": 0,
+     "videos": 4
+    },
+    "UChNrvDrYf7Bf9f7Y_PlD_Jg": {
+     "subs": 0,
+     "videos": 2
+    }
+   },
+   "videos": {
+    "l3deTx03tAs": 257,
+    "gcPnS36eH9E": 533,
+    "heNIWKFgq1c": 0,
+    "AgNj-xLVXu0": 0,
+    "rzZutgWMSHs": 1,
+    "DTI8bFyCRkM": 0,
+    "4_r68vNFCYw": 2
+   }
+  }
+ ],
+ "known": {
+  "l3deTx03tAs": [
+   "UCD3fxFLJIaAL9YkaSBs1-KA",
+   "POV: gym bag",
+   "short"
+  ],
+  "gcPnS36eH9E": [
+   "UCD3fxFLJIaAL9YkaSBs1-KA",
+   "POV: fridge 3 a.m.",
+   "short"
+  ],
+  "heNIWKFgq1c": [
+   "UCD3fxFLJIaAL9YkaSBs1-KA",
+   "POV: alarm 6:59",
+   "short"
+  ],
+  "AgNj-xLVXu0": [
+   "UCo879Eh9wWOrNfGRaa8x77g",
+   "Roommate locked out",
+   "short"
+  ],
+  "rzZutgWMSHs": [
+   "UCo879Eh9wWOrNfGRaa8x77g",
+   "Boss firing wrong person",
+   "short"
+  ],
+  "DTI8bFyCRkM": [
+   "UCo879Eh9wWOrNfGRaa8x77g",
+   "Late wife texted",
+   "short"
+  ],
+  "4_r68vNFCYw": [
+   "UCo879Eh9wWOrNfGRaa8x77g",
+   "Babysitter, one kid",
+   "short"
+  ],
+  "yjn0MNRMf7s": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "Emoji Quiz 60",
+   "long"
+  ],
+  "QsUmK8BSmlI": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "2 Emojis = 1 Word",
+   "short"
+  ],
+  "AQVvpZtk_aE": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "Odd One Out",
+   "short"
+  ],
+  "Zok0Z5lUClg": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "Memory Test",
+   "short"
+  ],
+  "E-ozVnPBbwc": [
+   "UChNrvDrYf7Bf9f7Y_PlD_Jg",
+   "Concert Seat",
+   "unknown"
+  ],
+  "jjP2X97-_lg": [
+   "UChNrvDrYf7Bf9f7Y_PlD_Jg",
+   "Alibi wrong chat",
+   "short"
+  ]
+ }
+}
