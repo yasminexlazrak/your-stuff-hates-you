@@ -13,4 +13,4 @@ Cartoon Shorts where everyday objects talk behind your back. https://youtube.com
 - Dry and clean: no swearing, brands, real people, politics, medical topics, self-harm, or copied memes, songs or characters.
 - Nothing may cover the captions or run off the frame.
 
-The daily steps are in DAILY.md. Finished videos wait in QUEUE.md and move to POSTED.md.
+The daily steps are in DAILY.md and the upload steps in POSTING.md.

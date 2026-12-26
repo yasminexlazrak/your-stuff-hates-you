@@ -2,8 +2,8 @@
 Story json: contact, seed, voices {them, me} as [kokoro voice, pitch, speed], lines [[side, text, gap_after, sound or null, spoken text or null], ...]"""
 import sys, json, math, random, subprocess, os, numpy as np, cv2, soundfile as sf, cairocffi as C
 from math import pi, sin, cos
-W,H,F,SR=1080,1920,30,24000
-S=json.load(open(sys.argv[1])); L=S['lines']
+S=json.load(open(sys.argv[1])); L=S['lines']; LONG=S.get('long',False)  # long: 1920x1080, 190 s or more
+W,H,F,SR=(1920,1080,30,24000) if LONG else (1080,1920,30,24000)
 # ---------- sound
 def tone(f,d,k): q=np.arange(int(d*SR))/SR; return np.sin(2*pi*f*q)*np.exp(-q*k)*np.minimum(1,q*600)
 def fx(n):
@@ -32,7 +32,7 @@ def audio():
 # ---------- endless block run
 R=random.Random(S.get('seed',7)); TOP=[(74,120,92),(88,78,132),(126,92,70),(70,104,138)]; SIDE=(74,58,66)
 class Track:
-    def __init__(s,n=150):
+    def __init__(s,n=150 if not LONG else 1300):
         s.p=[]; z=0.; x=0.; y=0.
         for i in range(n): w=R.choice([2,2,3]); l=R.choice([2,3,3,4,5]); s.p.append((x,y,z,w,l,TOP[(i//9)%4])); z+=l+R.choice([1.6,2.2,2.6]); x+=R.uniform(-1.9,1.9); y+=R.choice([-.5,0,0,.5,.5])
         q=[];c=[]
@@ -62,13 +62,13 @@ class Track:
                 else: u=(z-e)/(nx[2]+.35-e); u=min(1,u)
                 f=max(0,min(1,(z-z0)/(nx[2]-z0))); f=f*f*(3-2*f); return x+(nx[0]-x)*f, y+(nx[1]-y)*u+4*1.25*u*(1-u)
         return x,y
-TR=Track(); st=[(R.randrange(W),R.randrange(1200),R.choice([1,2,2,3])) for _ in range(120)]
+TR=Track(); st=[(R.randrange(W),R.randrange(min(H,1200)),R.choice([1,2,2,3])) for _ in range(120)]
 g=np.linspace(0,1,H)[:,None,None]; SKY=np.broadcast_to(np.array([11,12,34])*(1-g)+np.array([64,44,92])*g,(H,W,3)).astype(np.uint8).copy()
 for x,y,r in st: cv2.circle(SKY,(x,y),r,(200,205,235),-1,cv2.LINE_AA)
 FOG=np.array([40,32,68],np.float32)
 def world(t):
     z=1+t*6.4; x,y=TR.cam(z); xa,ya=TR.cam(z+7); yaw=math.atan2(xa-x,7)*.8; y+=1.75+abs(sin(t*8.5))*.05; roll=sin(t*1.3)*.02; pit=-.20
-    im=SKY.copy(); mx=int(760-yaw*900); cv2.circle(im,(mx,820),74,(236,232,214),-1,cv2.LINE_AA); cv2.circle(im,(mx+24,806),60,tuple(int(v) for v in SKY[806,0]),-1,cv2.LINE_AA)
+    im=SKY.copy(); mx=int(W*.7-yaw*900); my=int(H*.427); cv2.circle(im,(mx,my),74,(236,232,214),-1,cv2.LINE_AA); cv2.circle(im,(mx+24,my-14),60,tuple(int(v) for v in SKY[my-14,0]),-1,cv2.LINE_AA)
     m=(TR.zm>z-.5)&(TR.zm<z+62); q=TR.q[m]-np.array([x,y,z],np.float32); c=TR.c[m]
     cy,sy=cos(yaw),sin(yaw); X=q[...,0]*cy-q[...,2]*sy; Z=q[...,0]*sy+q[...,2]*cy; cp,sp=cos(pit),sin(pit); Y=q[...,1]*cp-Z*sp; Z=q[...,1]*sp+Z*cp
     ok=(Z>.12).all(1); X,Y,Z,c=X[ok],Y[ok],Z[ok],c[ok]; f=1050; U=W/2+f*X/Z; V=H*.52-f*Y/Z; cr,sr=cos(roll),sin(roll); U,V=(U-W/2)*cr-(V-H/2)*sr+W/2,(U-W/2)*sr+(V-H/2)*cr+H/2
@@ -85,7 +85,7 @@ def wrap(c,s,w):
     return o+[cur]
 def rr(c,x,y,w,h,r): c.new_sub_path(); c.arc(x+w-r,y+r,r,-pi/2,0); c.arc(x+w-r,y+h-r,r,0,pi/2); c.arc(x+r,y+h-r,r,pi/2,pi); c.arc(x+r,y+r,r,pi,1.5*pi); c.close_path()
 def card(i):
-    s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); fn=lambda b,z:(c.select_font_face('Inter',0,b),c.set_font_size(z)); X,Y,CWD=90,215,900
+    s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); fn=lambda b,z:(c.select_font_face('Inter',0,b),c.set_font_size(z)); X,Y,CWD=(W//2-450,70,900) if LONG else (90,215,900)
     show=[j for j in (i-1,i) if j>=0]; blocks=[]; fn(0,47)
     for j in show: ls=wrap(c,L[j][1],560); blocks.append((L[j][0],ls,max(c.text_extents(l)[4] for l in ls)+64,len(ls)*59+36))
     hh=250; tot=hh+sum(b[3]+22 for b in blocks)+34
@@ -109,7 +109,7 @@ def frame(t,ev,T):
 if __name__=='__main__':
     ev,T=audio(); n=int(T*F); print('length',round(T,1),'messages',len(L))
     if sys.argv[2]=='test':
-        cv2.imwrite('/tmp/r307.png',np.vstack([np.hstack([cv2.resize(frame(min(T-.4,(ev[int(q*(len(ev)-1))]+.5)),ev,T),(360,640),interpolation=cv2.INTER_AREA) for q in r]) for r in ((0,.12,.25,.37,.5),(.6,.7,.8,.9,1))])[...,::-1])
+        cv2.imwrite('/tmp/r307.png',np.vstack([np.hstack([cv2.resize(frame(min(T-.4,(ev[int(q*(len(ev)-1))]+.5)),ev,T),(640,360) if LONG else (360,640),interpolation=cv2.INTER_AREA) for q in r]) for r in ((0,.12,.25,.37,.5),(.6,.7,.8,.9,1))])[...,::-1])
     else:
         out=sys.argv[2]; tmp=out+'.v.mp4'
         p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','25','-maxrate','3500k','-bufsize','7000k','-preset','faster','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',tmp],stdin=subprocess.PIPE)
