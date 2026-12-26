@@ -5,3 +5,4 @@ t.json
 __pycache__/
 episodes/**/*.mp4
 !branding/*.png
+!one-rule/*.png
