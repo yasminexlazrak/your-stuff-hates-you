@@ -12,3 +12,5 @@ Cartoon Shorts where everyday objects talk behind your back. https://youtube.com
 - Every episode needs a new situation, new jokes and at least one newly drawn object or set. Never re-skin an old script.
 - Dry and clean: no swearing, brands, real people, politics, medical topics, self-harm, or copied memes, songs or characters.
 - Nothing may cover the captions or run off the frame.
+
+The daily steps are in DAILY.md. Finished videos wait in QUEUE.md and move to POSTED.md.
