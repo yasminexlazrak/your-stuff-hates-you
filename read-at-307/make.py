@@ -126,6 +126,6 @@ if A.stills:
         p=reader(A.bg_start+float(s)); im=compose(rd(p),int(float(s)*FPS)); p.kill(); cv2.imwrite(os.path.join(work,f'{name}_{s}.jpg'),im[:,:,::-1])
     sys.exit()
 out=A.out or os.path.join(HERE,'videos',name+'.mp4'); tmp=out[:-4]+'.part.mp4'; p=reader(A.bg_start)
-enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',wav,'-af','loudnorm=I=-14:TP=-1.5,aresample=48000','-c:v','libx264','-crf','20','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',tmp],stdin=subprocess.PIPE)
+enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',wav,'-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=0.80:level=disabled,aresample=48000','-c:v','libx264','-crf','20','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',tmp],stdin=subprocess.PIPE)
 for n in range(N): enc.stdin.write(compose(rd(p),n).tobytes())
 enc.stdin.close(); assert enc.wait()==0; p.kill(); os.replace(tmp,out); print('saved',out)

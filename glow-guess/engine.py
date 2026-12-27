@@ -174,5 +174,5 @@ class Show:
         F=audio.fx()
         for t,k,g in s.sfx: i=int(t*SR); x=F[k]*g; mix[i:i+len(x)]+=x[:len(mix)-i,None]
         mix=np.tanh(mix*1.1)[:int(N/FPS*SR)]; sf.write(out+'.wav',mix,SR)
-        subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','l.txt','-i',out+'.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out+'.tmp.mp4'],check=True); os.replace(out+'.tmp.mp4',out)
+        subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','l.txt','-i',out+'.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=0.80:level=disabled,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out+'.tmp.mp4'],check=True); os.replace(out+'.tmp.mp4',out)
         print('saved',out,round(N/FPS,1),'s')
