@@ -1,0 +1,76 @@
+{
+ "shape": "short",
+ "title": "Would You Rather? Number 7 Is the Hardest.",
+ "description": "No right answers. Pick one before the timer ends.\nComment your pick for number 7.",
+ "tags": "#wouldyourather #thisorthat #quiz",
+ "hook": [
+  "WOULD YOU",
+  "RATHER?"
+ ],
+ "end": "WHAT WAS NUMBER 7?",
+ "end_icon": "thinking-face",
+ "rounds": [
+  {
+   "type": "pick",
+   "pal": "sunset",
+   "label": "PICK ONE",
+   "icons": [
+    "thinking-face",
+    "pizza",
+    "taco",
+    "alien"
+   ],
+   "items": [
+    [
+     "pizza",
+     "PIZZA FOREVER",
+     "taco",
+     "TACOS FOREVER",
+     4
+    ],
+    [
+     "snowman",
+     "ALWAYS WINTER",
+     "beach-with-umbrella",
+     "ALWAYS SUMMER",
+     4
+    ],
+    [
+     "t-rex",
+     "MEET A DINOSAUR",
+     "alien",
+     "MEET AN ALIEN",
+     4.5
+    ],
+    [
+     "eagle",
+     "BE ABLE TO FLY",
+     "ghost",
+     "BE INVISIBLE",
+     4.5
+    ],
+    [
+     "dog-face",
+     "TALK TO ANIMALS",
+     "globe-showing-europe-africa",
+     "SPEAK EVERY LANGUAGE",
+     5
+    ],
+    [
+     "mobile-phone",
+     "NO PHONE FOR A YEAR",
+     "cookie",
+     "NO SWEETS FOR A YEAR",
+     5
+    ],
+    [
+     "crystal-ball",
+     "SEE THE FUTURE",
+     "mantelpiece-clock",
+     "CHANGE THE PAST",
+     6
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "shape": "short",
+ "title": "Memory Test: What Did I Forget to Pack?",
+ "description": "Look at the bag. One thing disappears. What was it?\nTell me which level got you.",
+ "tags": "#memorytest #braingames #quiz",
+ "hook": [
+  "WHAT DID I",
+  "FORGET TO PACK?"
+ ],
+ "end": "WHICH LEVEL GOT YOU?",
+ "end_icon": "luggage",
+ "rounds": [
+  {
+   "type": "memory",
+   "pal": "ocean",
+   "label": "WHAT'S MISSING?",
+   "icons": [
+    "luggage",
+    "sunglasses",
+    "camera",
+    "toothbrush"
+   ],
+   "items": [
+    [
+     [
+      "sunglasses",
+      "camera",
+      "toothbrush",
+      "socks"
+     ],
+     2,
+     3,
+     3.5
+    ],
+    [
+     [
+      "backpack",
+      "billed-cap",
+      "thong-sandal",
+      "open-book",
+      "headphone"
+     ],
+     4,
+     3,
+     4
+    ],
+    [
+     [
+      "gloves",
+      "scarf",
+      "skis",
+      "hiking-boot",
+      "coat",
+      "goggles"
+     ],
+     1,
+     3,
+     4
+    ],
+    [
+     [
+      "tent",
+      "flashlight",
+      "compass",
+      "world-map",
+      "canoe",
+      "kite",
+      "canned-food"
+     ],
+     2,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "luggage",
+      "umbrella",
+      "watch",
+      "key",
+      "credit-card",
+      "mobile-phone",
+      "teddy-bear",
+      "lotion-bottle"
+     ],
+     3,
+     4,
+     5
+    ]
+   ]
+  }
+ ]
+}

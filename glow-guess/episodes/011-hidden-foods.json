@@ -1,0 +1,83 @@
+{
+ "shape": "short",
+ "title": "7 Foods, 14 Emojis. Can You Name Them All?",
+ "description": "Every pair of emojis is something you can eat or drink.\nHow many did you get?",
+ "tags": "#emojiquiz #guessthefood #quiz",
+ "hook": [
+  "GUESS THE",
+  "HIDDEN FOOD"
+ ],
+ "end": "HOW MANY DID YOU GET?",
+ "end_icon": "face-savoring-food",
+ "rounds": [
+  {
+   "type": "rebus",
+   "pal": "candy",
+   "label": "GUESS THE FOOD",
+   "icons": [
+    "cheese-wedge",
+    "shortcake",
+    "ginger-root",
+    "glass-of-milk"
+   ],
+   "items": [
+    [
+     "CHEESECAKE",
+     [
+      "cheese-wedge",
+      "shortcake"
+     ],
+     4.5
+    ],
+    [
+     "CORNBREAD",
+     [
+      "ear-of-corn",
+      "bread"
+     ],
+     4.5
+    ],
+    [
+     "MEATBALL",
+     [
+      "cut-of-meat",
+      "basketball"
+     ],
+     4.5
+    ],
+    [
+     "GINGERBREAD",
+     [
+      "ginger-root",
+      "bread"
+     ],
+     5
+    ],
+    [
+     "SWEET POTATO",
+     [
+      "candy",
+      "potato"
+     ],
+     5
+    ],
+    [
+     "MILKSHAKE",
+     [
+      "glass-of-milk",
+      "shaking-face"
+     ],
+     5
+    ],
+    [
+     "FORTUNE COOKIE",
+     [
+      "crystal-ball",
+      "cookie"
+     ],
+     5.5
+    ]
+   ]
+  }
+ ]
+}

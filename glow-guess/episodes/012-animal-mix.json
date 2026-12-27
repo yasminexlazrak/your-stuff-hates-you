@@ -1,0 +1,618 @@
+{
+ "shape": "long",
+ "title": "43 Animal Emoji Puzzles That Get Harder Fast",
+ "description": "6 rounds, all animals: hidden names, odd one out, memory, counting, sayings and animal math. Keep count and comment your score!",
+ "tags": "#emojiquiz #animalquiz #braingames",
+ "rain": [
+  "lion",
+  "panda",
+  "frog",
+  "penguin",
+  "fox",
+  "octopus",
+  "butterfly",
+  "koala",
+  "tiger-face",
+  "turtle",
+  "owl",
+  "unicorn"
+ ],
+ "ranks": [
+  "HOUSE CAT",
+  "CLEVER FOX",
+  "WISE OWL",
+  "KING OF THE JUNGLE"
+ ],
+ "hook": [
+  "ANIMALS ONLY",
+  "WILD QUIZ",
+  "6 ROUNDS  \u2022  43 PUZZLES"
+ ],
+ "rounds": [
+  {
+   "type": "rebus",
+   "title": "HIDDEN ANIMALS",
+   "sub": "Two emojis make one animal",
+   "pal": "candy",
+   "label": "ROUND 1  EASY",
+   "icons": [
+    "cat-face",
+    "fish",
+    "snowflake",
+    "bear",
+    "clown-face",
+    "frog"
+   ],
+   "items": [
+    [
+     "CATFISH",
+     [
+      "cat-face",
+      "fish"
+     ],
+     4.5
+    ],
+    [
+     "POLAR BEAR",
+     [
+      "snowflake",
+      "bear"
+     ],
+     4.5
+    ],
+    [
+     "SEA LION",
+     [
+      "water-wave",
+      "lion"
+     ],
+     4.5
+    ],
+    [
+     "CLOWNFISH",
+     [
+      "clown-face",
+      "fish"
+     ],
+     4.5
+    ],
+    [
+     "FIRE ANT",
+     [
+      "fire",
+      "ant"
+     ],
+     4.5
+    ],
+    [
+     "BULLFROG",
+     [
+      "ox",
+      "frog"
+     ],
+     4.5
+    ],
+    [
+     "SPIDER MONKEY",
+     [
+      "spider",
+      "monkey"
+     ],
+     4.5
+    ],
+    [
+     "RATTLESNAKE",
+     [
+      "maracas",
+      "snake"
+     ],
+     4.5
+    ],
+    [
+     "SWORDFISH",
+     [
+      "crossed-swords",
+      "fish"
+     ],
+     4.5
+    ],
+    [
+     "HAMMERHEAD SHARK",
+     [
+      "hammer",
+      "shark"
+     ],
+     4.5
+    ]
+   ]
+  },
+  {
+   "type": "odd",
+   "title": "ODD ONE OUT",
+   "sub": "One animal does not belong",
+   "pal": "ocean",
+   "label": "ROUND 2  SHARP EYES",
+   "icons": [
+    "camel",
+    "camel",
+    "two-hump-camel",
+    "camel",
+    "camel"
+   ],
+   "items": [
+    [
+     "baby-chick",
+     "hatching-chick",
+     6,
+     3,
+     5
+    ],
+    [
+     "swan",
+     "dove",
+     6,
+     3,
+     5
+    ],
+    [
+     "gorilla",
+     "orangutan",
+     7,
+     4,
+     5.5
+    ],
+    [
+     "whale",
+     "spouting-whale",
+     8,
+     4,
+     6
+    ],
+    [
+     "ewe",
+     "ram",
+     8,
+     4,
+     6.5
+    ],
+    [
+     "camel",
+     "two-hump-camel",
+     9,
+     4,
+     7
+    ],
+    [
+     "mouse",
+     "rat",
+     10,
+     5,
+     8.5
+    ]
+   ]
+  },
+  {
+   "type": "memory",
+   "title": "WHO RAN AWAY?",
+   "sub": "One animal leaves. Which one?",
+   "pal": "lime",
+   "label": "ROUND 3  MEMORY",
+   "icons": [
+    "cow",
+    "pig",
+    "rooster",
+    "horse",
+    "goat"
+   ],
+   "items": [
+    [
+     [
+      "cow",
+      "pig",
+      "rooster",
+      "horse"
+     ],
+     1,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "lion",
+      "zebra",
+      "giraffe",
+      "elephant",
+      "hippopotamus"
+     ],
+     2,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "shark",
+      "octopus",
+      "seal",
+      "crab",
+      "lobster",
+      "blowfish"
+     ],
+     4,
+     4,
+     5
+    ],
+    [
+     [
+      "owl",
+      "parrot",
+      "flamingo",
+      "peacock",
+      "eagle",
+      "penguin"
+     ],
+     3,
+     4,
+     5
+    ],
+    [
+     [
+      "hedgehog",
+      "squid",
+      "raccoon",
+      "beaver",
+      "sloth",
+      "otter",
+      "skunk"
+     ],
+     0,
+     4,
+     5.5
+    ],
+    [
+     [
+      "kangaroo",
+      "llama",
+      "bison",
+      "gorilla",
+      "leopard",
+      "deer",
+      "moose",
+      "rhinoceros"
+     ],
+     5,
+     4.5,
+     6
+    ]
+   ]
+  },
+  {
+   "type": "count",
+   "title": "COUNT THE HERD",
+   "sub": "How many can you find?",
+   "pal": "sunset",
+   "label": "ROUND 4  COUNT FAST",
+   "icons": [
+    "snail",
+    "turtle",
+    "turtle",
+    "snail"
+   ],
+   "items": [
+    [
+     "turtle",
+     [
+      "snail",
+      "frog"
+     ],
+     5,
+     7,
+     3,
+     5
+    ],
+    [
+     "fox",
+     [
+      "bear",
+      "lion"
+     ],
+     8,
+     8,
+     3,
+     5.5
+    ],
+    [
+     "tropical-fish",
+     [
+      "blowfish",
+      "dolphin",
+      "shrimp"
+     ],
+     9,
+     8,
+     4,
+     6.5
+    ],
+    [
+     "owl",
+     [
+      "eagle",
+      "rooster",
+      "turkey"
+     ],
+     7,
+     9,
+     4,
+     7
+    ],
+    [
+     "zebra",
+     [
+      "horse",
+      "donkey",
+      "goat"
+     ],
+     11,
+     10,
+     4,
+     8
+    ],
+    [
+     "panda",
+     [
+      "koala",
+      "polar-bear",
+      "raccoon",
+      "rabbit-face"
+     ],
+     14,
+     10,
+     5,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "rebus",
+   "title": "ANIMAL SAYINGS",
+   "sub": "A phrase hidden in emojis",
+   "pal": "grape",
+   "label": "ROUND 5  SAYINGS",
+   "icons": [
+    "pig-face",
+    "bank",
+    "bird",
+    "brain",
+    "sleeping-face"
+   ],
+   "items": [
+    [
+     "PIGGY BANK",
+     [
+      "pig-face",
+      "bank"
+     ],
+     6
+    ],
+    [
+     "BIRD BRAIN",
+     [
+      "bird",
+      "brain"
+     ],
+     6
+    ],
+    [
+     "CAT NAP",
+     [
+      "cat-face",
+      "sleeping-face"
+     ],
+     6
+    ],
+    [
+     "PARTY ANIMAL",
+     [
+      "party-popper",
+      "lion"
+     ],
+     6
+    ],
+    [
+     "BLACK SHEEP",
+     [
+      "black-circle",
+      "ewe"
+     ],
+     6
+    ],
+    [
+     "SCAREDY CAT",
+     [
+      "face-screaming-in-fear",
+      "cat-face"
+     ],
+     6
+    ],
+    [
+     "HOLY COW",
+     [
+      "smiling-face-with-halo",
+      "cow-face"
+     ],
+     6
+    ],
+    [
+     "RAT RACE",
+     [
+      "rat",
+      "racing-car"
+     ],
+     6
+    ],
+    [
+     "FISH OUT OF WATER",
+     [
+      "fish",
+      "desert"
+     ],
+     6
+    ]
+   ]
+  },
+  {
+   "type": "math",
+   "title": "ANIMAL MATH",
+   "sub": "What is each animal worth?",
+   "pal": "berry",
+   "label": "FINAL ROUND  HARD",
+   "icons": [
+    "nerd-face",
+    "fox",
+    "owl",
+    "frog",
+    "brain"
+   ],
+   "items": [
+    [
+     [
+      [
+       "frog",
+       "+",
+       "frog",
+       "=",
+       "12"
+      ],
+      [
+       "frog",
+       "-",
+       "duck",
+       "=",
+       "2"
+      ],
+      [
+       "duck",
+       "+",
+       "frog",
+       "=",
+       "?"
+      ]
+     ],
+     10,
+     8
+    ],
+    [
+     [
+      [
+       "fox",
+       "x",
+       "fox",
+       "=",
+       "49"
+      ],
+      [
+       "fox",
+       "+",
+       "owl",
+       "=",
+       "10"
+      ],
+      [
+       "owl",
+       "x",
+       "fox",
+       "=",
+       "?"
+      ]
+     ],
+     21,
+     9
+    ],
+    [
+     [
+      [
+       "bear",
+       "+",
+       "bear",
+       "+",
+       "bear",
+       "=",
+       "24"
+      ],
+      [
+       "bear",
+       "\u00f7",
+       "honeybee",
+       "=",
+       "4"
+      ],
+      [
+       "bear",
+       "x",
+       "honeybee",
+       "=",
+       "?"
+      ]
+     ],
+     16,
+     10
+    ],
+    [
+     [
+      [
+       "shark",
+       "+",
+       "crab",
+       "=",
+       "13"
+      ],
+      [
+       "shark",
+       "-",
+       "crab",
+       "=",
+       "5"
+      ],
+      [
+       "shark",
+       "x",
+       "crab",
+       "=",
+       "?"
+      ]
+     ],
+     36,
+     11
+    ],
+    [
+     [
+      [
+       "lion",
+       "x",
+       "lion",
+       "=",
+       "81"
+      ],
+      [
+       "lion",
+       "-",
+       "tiger-face",
+       "=",
+       "4"
+      ],
+      [
+       "tiger-face",
+       "+",
+       "lion",
+       "x",
+       "2",
+       "=",
+       "?"
+      ]
+     ],
+     23,
+     13
+    ]
+   ]
+  }
+ ]
+}
