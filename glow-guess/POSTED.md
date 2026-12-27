@@ -6,3 +6,5 @@
 | 004 | Memory Test: What's Missing? | 2026-12-26 | https://youtube.com/shorts/Zok0Z5lUClg |
 | 005 | How Many Ducks? Almost Nobody Gets Level 4 | scheduled 2026-12-27 3:00 PM | on channel |
 | 006 | What Comes Next? The Last One Is Evil. | scheduled 2026-12-27 6:00 PM | https://youtube.com/shorts/64j9wYEq-bw |
+| 007 | Emoji Math: Can You Solve All 4? | scheduled 2026-12-27 9:00 PM | https://youtube.com/shorts/-_Krvh7CrM8 |
+| 008 | 45 Emoji Puzzles That Get Harder Every Round (long) | scheduled 2026-12-27 7:00 PM | https://youtu.be/0EIP6l1mR8o |
