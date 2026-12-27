@@ -52,10 +52,10 @@ def sock(c,x,y,s,t,m=0,look=(0,0),hope=False):
     c.set_source_rgb(*O); c.set_line_width(9); c.set_line_cap(1)
     for g in (-1,1): c.move_to(g*20,-322); c.line_to(g*64,-308); c.stroke()
     el(c,0,-180,20+m*8,6+m*30); fs(c,'8a1f3a',8); c.restore()
-def phone(c,x,y,s,t,m=0,look=(0,0),lid=.5,mode='face',rot=0):
+def phone(c,x,y,s,t,m=0,look=(0,0),lid=.5,mode='face',rot=0,cable=True,pct='3%',dead=False):
     c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s)
-    c.move_to(0,0); c.curve_to(0,90,220,40,420,120); c.set_source_rgb(*O); c.set_line_width(24); c.stroke_preserve(); c.set_source_rgb(1,1,1); c.set_line_width(12); c.stroke()
-    rr(c,-150,-560,300,560,48); fs(c,'23253a',10); rr(c,-128,-535,256,510,32); grad(c,'7b5cff','35c9ff',-535,-20); c.fill()
+    if cable: c.move_to(0,0); c.curve_to(0,90,220,40,420,120); c.set_source_rgb(*O); c.set_line_width(24); c.stroke_preserve(); c.set_source_rgb(1,1,1); c.set_line_width(12); c.stroke()
+    rr(c,-150,-560,300,560,48); fs(c,'23253a',10); rr(c,-128,-535,256,510,32); grad(c,*(('0c0c14','15151f') if dead else ('7b5cff','35c9ff')),-535,-20); c.fill()
     c.save(); rr(c,-128,-535,256,510,32); c.clip()
     if mode=='selfie':
         grad(c,'ff9de2','ffe08a',-535,-20); c.paint(); person(c,0,70,1.05,'3ddc97','ffd7b0','c8472a',2,'flex',t,mouth='smile')
@@ -63,9 +63,10 @@ def phone(c,x,y,s,t,m=0,look=(0,0),lid=.5,mode='face',rot=0):
         for i in range(12):
             z=(sin(t*8+i*1.7)+1)*9; q,w=-110+(i*83)%220,-510+(i*131)%470; c.move_to(q,w-z); c.line_to(q+z*.3,w); c.line_to(q,w+z); c.line_to(q-z*.3,w); c.close_path(); c.set_source_rgb(1,1,1); c.fill()
         c.restore()
+    elif mode=='off': c.restore()
     else:
         c.restore(); rr(c,50,-512,56,26,6); c.set_source_rgb(1,1,1); c.set_line_width(5); c.stroke(); c.rectangle(55,-507,9,16); c.set_source_rgb(*hx('ff3355')); c.fill()
-        c.select_font_face('Poppins',0,1); c.set_font_size(26); c.set_source_rgb(1,1,1); c.move_to(2,-490); c.show_text('3%')
+        c.select_font_face('Poppins',0,1); c.set_font_size(26); c.set_source_rgb(1,1,1); c.move_to(42-c.text_extents(pct)[4],-490); c.show_text(pct)
         c.save(); c.translate(0,-330); eyes(c,56,44,look,lid)
         c.set_source_rgba(.1,.05,.3,.45); c.set_line_width(8)
         for q in (-56,56): c.new_sub_path(); c.arc(q,22,46,.2*pi,.8*pi); c.stroke()
@@ -166,6 +167,52 @@ def alarm(c,x,y,s,t,tx,m=0,look=(0,0),lid=0,brow=0,ring=False,dent=0):
 def slam(c,x,y,p):
     y0=y-900*(1-p); limb(c,[(1200,y0-420),(980,y0-160),(x+20,y0)],'8a7be0',92); el(c,x,y0,120,62); fs(c,'ffd7b0',11)
     for q in (-70,-25,20): limb(c,[(x+q,y0+20),(x+q-20,y0+52)],'ffd7b0',30)
+def charger(c,x,y,s,t,m=0,look=(0,0),lid=0,brow=0,end=None):
+    """wall charger in its outlet, (x,y) = bottom of the plug. end=(dx,dy) is where the cable tip points."""
+    c.save(); c.translate(x,y); c.scale(s,s); ex,ey=end or (-190+sin(t*2)*16,300)
+    rr(c,-150,-330,300,380,26); fs(c,'f1eee4',9); el(c,0,-305,9,9); fs(c,'b9b4a6',4)
+    def cable():
+        c.move_to(0,-10); c.curve_to(10,230,ex+150,ey+130,ex,ey)
+    for w,k in ((30,'1a1729'),(16,'ffffff')): cable(); c.set_source_rgb(*hx(k)); c.set_line_width(w); c.set_line_cap(1); c.stroke()
+    c.save(); c.translate(ex,ey); rr(c,-22,-62,44,72,10); fs(c,'ffffff',7); rr(c,-13,-90,26,30,5); fs(c,'c9ced8',6); c.restore()
+    rr(c,-112,-270,224,265,40); fs(c,'fdfdfd',10); rr(c,-20,-30,40,26,6); fs(c,'8d95bd',6)
+    face(c,0,-180,50,38,look,lid,m,52,brow); c.restore()
+def lounge(c,day=0):
+    grad(c,*(('f6c9a0','ffe8c4') if day else ('241c4a','4a356e')),0,FL); c.paint()
+    for i in range(10): c.set_source_rgba(1,1,1,.035); c.rectangle(i*220,0,60,FL); c.fill()
+    rr(c,70,740,270,210,10); fs(c,'e9d9a0',10); grad(c,'5cc8ff','ffe2a8',760,930); c.rectangle(92,762,226,166); c.fill(); c.move_to(92,928); c.line_to(170,830); c.line_to(235,928); c.close_path(); fs(c,'4f8f64',5)
+    c.rectangle(0,FL,W,H-FL); fs(c,'5a3b34' if not day else 'b98457',8)
+def couch(c,x=430,y=1720,s=1):
+    c.save(); c.translate(x,y); c.scale(s,s)
+    rr(c,-430,-520,860,420,70); fs(c,'2f8f83',12); c.move_to(0,-510); c.line_to(0,-200); c.set_source_rgba(0,0,0,.25); c.set_line_width(8); c.stroke()
+    rr(c,-400,-230,800,150,40); fs(c,'3aa899',11)
+    for g in (-1,1): rr(c,g*430-70,-360,140,360,60); fs(c,'2a7f74',12)
+    rr(c,-380,-90,760,90,20); fs(c,'2a7f74',11); c.restore()
+def box(c,x,y,s,t,m=0,look=(0,0),lid=0,label='DONATE',old=False,awake=True,back=False,front=True,brow=0):
+    """donation box. back=True draws only the inside, front only the front, so things can sit in it."""
+    c.save(); c.translate(x,y); c.scale(s,s); a,b=('a8834f','7a5c36') if old else ('dda667','b57d42')
+    if back or front!='only':
+        c.move_to(-210,-300); c.line_to(-150,-370); c.line_to(150,-370); c.line_to(210,-300); c.close_path(); fs(c,'5b3a1c',9)
+    if not back:
+        for g in (-1,1): c.move_to(g*210,-300); c.line_to(g*150,-370); c.line_to(g*255,-425+(60 if old else 0)+sin(t*3)*4); c.line_to(g*315,-345+(60 if old else 0)); c.close_path(); fs(c,b,9)
+        rr(c,-210,-300,420,300,8); fs(c,a,11); c.rectangle(-28,-300,56,60); c.set_source_rgba(1,1,1,.28); c.fill()
+        c.select_font_face('Poppins',0,1); c.set_font_size(58 if len(label)<8 else 44); e=c.text_extents(label); c.move_to(-e[2]/2-e[0],-24); c.set_source_rgb(*O); c.show_text(label)
+        if awake: face(c,0,-215,66,40,look,lid,m,62,brow)
+        if old:
+            c.set_source_rgba(1,1,1,.7); c.set_line_width(4)
+            for q in (.1,.5,.9,1.3): c.move_to(-206,-296); c.line_to(-206+130*cos(q),-296+110*sin(q)); c.stroke()
+            for r in (.45,.75,1):
+                p=[(-206+130*r*cos(q),-296+110*r*sin(q)) for q in (.1,.5,.9,1.3)]; c.move_to(*p[0]); [c.line_to(*z) for z in p[1:]]; c.stroke()
+    c.restore()
+def hall(c):
+    grad(c,'bfe3d0','e9f5dd',0,FL); c.paint()
+    for i in range(12): c.set_source_rgba(1,1,1,.18); c.rectangle(i*110,0,40,FL); c.fill()
+    rr(c,300,690,480,770,14); fs(c,'f7f1e3',11); rr(c,335,725,410,735,8); fs(c,'c8553d',10)
+    for y,h in ((775,240),(1070,320)): rr(c,385,y,310,h,10); fs(c,'b0462f',8)
+    el(c,705,1130,20,20); fs(c,'ffd23f',7)
+    rr(c,60,840,190,26,10); fs(c,'8f6a4a',8)
+    for q in (95,155,215): rr(c,q-8,860,16,46,6); fs(c,'c9c9d6',5)
+    c.rectangle(0,FL,W,H-FL); fs(c,'c79a6b',8); rr(c,270,1475,540,75,16); fs(c,'6b7a8f',8)
 def pov(ls):
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); c.select_font_face('Poppins',0,1); c.set_font_size(60); ws=[c.text_extents(l)[4] for l in ls]; sz=60*min(1,930/max(ws)); c.set_font_size(sz); lh=sz*1.62; y=235
     for i,l in enumerate(ls): w=c.text_extents(l)[4]; rr(c,W/2-w/2-30,y+i*lh,w+60,lh+(6 if i<len(ls)-1 else 0),24); c.set_source_rgb(1,1,1); c.fill()
