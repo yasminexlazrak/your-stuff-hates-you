@@ -13,7 +13,7 @@ var p = async n => { for (let i = 0; i < n; i++) await T.page.waitForTimeout(100
 var U = T.page.locator("ytcp-uploads-dialog"), R = U.locator("tp-yt-paper-radio-button");
 var upload = async (url, name) => {
   await T.page.getByRole("button", { name: "Create" }).filter({ visible: true }).first().click(); await p(1);
-  await T.page.getByText("Upload videos", { exact: true }).filter({ visible: true }).first().click();
+  await T.page.locator("tp-yt-paper-item, [role=menuitem]").filter({ hasText: "Upload videos", visible: true }).first().click();
   await U.getByRole("button", { name: "Select files" }).waitFor({ timeout: 8000 });
   const r = await T.page.evaluate(async ([u, n]) => { const i = document.querySelector("ytcp-uploads-dialog input[type=file]"); const r = await fetch(u); if (!r.ok) return "http " + r.status; const b = await r.blob(); const d = new DataTransfer(); d.items.add(new File([b], n, { type: "video/mp4" })); i.files = d.files; i.dispatchEvent(new Event("change", { bubbles: true })); return "ok " + b.size; }, [url, name]);
   await U.getByRole("textbox", { name: /title/i }).first().waitFor({ timeout: 20000 }); console.log(r);

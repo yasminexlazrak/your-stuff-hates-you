@@ -4,3 +4,4 @@
 | 002 | POV: you're the fridge and it's 3 a.m. | 2026-12-26 | https://youtube.com/shorts/gcPnS36eH9E |
 | 003 | POV: you're his alarm and it's 6:59 a.m. | scheduled 2026-12-27 12:00 PM | https://youtube.com/shorts/heNIWKFgq1c |
 | 004 | POV: you're his phone and you're at 1% | scheduled 2026-12-27 8:00 PM | https://youtube.com/shorts/bZ0bHtCHUao |
+| 005 | POV: you're his stuff and he bought a donation box (long, 3:12) | scheduled 2026-12-27 5:00 PM | https://youtu.be/v1dmeYP922I |
