@@ -2,12 +2,13 @@ Next ideas, best first. Remove one when used, add new ones.
 - Your phone's own number texts you: "stop reading this out loud"
 - Mom texts "come downstairs", then a second text from Mom: "don't, I heard it too"
 - A wrong number keeps describing your kitchen, and is worried about you
-- The elevator company texts: "please don't get off at 13, we don't have a 13"
 - Your smart doorbell sends a picture of you arriving home. You are already home.
 - The dog walker sends a cute photo. Your dog is next to you.
 - Your future self texts lottery numbers, and asks you not to play them
 - A stranger returns your lost phone, and it has photos from next week
-- Your landlord raises the rent, not knowing you bought the building yesterday
 - Grandma keeps texting recipes in the wrong order, and the first letters spell something
 - Your ex's new girlfriend texts to ask one question: "did he tell you about the basement too?"
 - The babysitting job pays triple, and the only rule is not to answer the baby monitor
+- The lost and found calls: they have your umbrella, your keys, and someone who says they came with you
+- Your dad texts from the garage about the surprise he's building. The surprise is for the person he thinks you are
+- The new neighbor asks you to turn the music down. Your apartment has been empty since May, says the lease

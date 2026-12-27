@@ -1,0 +1,104 @@
+{
+ "title": "The elevator company told me not to get off at 13. We don't have a 13.",
+ "description": "Would you have stepped out?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #scarystories",
+ "music": "creepy",
+ "threads": [
+  {
+   "name": "Elevator Help Desk",
+   "voices": {
+    "them": [
+     "drew",
+     1.06
+    ],
+    "me": [
+     "mia",
+     1.06
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Please don't get off at floor 13.",
+     "Please don't get off at floor thirteen."
+    ],
+    [
+     "me",
+     "We don't have a floor 13",
+     "We don't have a floor thirteen."
+    ],
+    [
+     "them",
+     "Right. What does the screen say?"
+    ],
+    [
+     "me",
+     "13",
+     "Thirteen."
+    ],
+    [
+     "me",
+     "The doors just opened. It's my hallway"
+    ],
+    [
+     "them",
+     "Is your apartment there?"
+    ],
+    [
+     "me",
+     "Yes. Someone's standing in my doorway"
+    ],
+    [
+     "them",
+     "Stay in the elevator. Describe them."
+    ],
+    [
+     "me",
+     "..."
+    ],
+    [
+     "me",
+     "It's me. She looks exactly like me"
+    ],
+    [
+     "them",
+     "Is she waving you over?"
+    ],
+    [
+     "me",
+     "No. She's shaking her head"
+    ],
+    [
+     "them",
+     "Ok. What did you eat for dinner last night?",
+     "Okay. What did you eat for dinner last night?"
+    ],
+    [
+     "me",
+     "What? I don't remember"
+    ],
+    [
+     "them",
+     "What's your mother's name?"
+    ],
+    [
+     "me",
+     "Why can't I remember that",
+     "Why can't I remember that?"
+    ],
+    [
+     "them",
+     "She can. She called us an hour ago."
+    ],
+    [
+     "them",
+     "She got off at 13 last night.",
+     "She got off at thirteen last night."
+    ],
+    [
+     "them",
+     "You're what came back down."
+    ]
+   ]
+  }
+ ]
+}

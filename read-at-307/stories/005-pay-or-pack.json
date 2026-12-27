@@ -1,0 +1,105 @@
+{
+ "title": "My landlord raised my rent. I bought the building yesterday.",
+ "description": "Would you have let him stay?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #storytime",
+ "music": "sneaky",
+ "threads": [
+  {
+   "name": "Gary (Landlord)",
+   "voices": {
+    "them": [
+     "cole",
+     1.06
+    ],
+    "me": [
+     "tess",
+     1.06
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Rent goes up $400 on Monday. Pay or pack.",
+     "Rent goes up four hundred dollars on Monday. Pay or pack."
+    ],
+    [
+     "me",
+     "You can't raise my rent Gary",
+     "You can't raise my rent, Gary."
+    ],
+    [
+     "them",
+     "My building, my rules"
+    ],
+    [
+     "me",
+     "You sold it yesterday"
+    ],
+    [
+     "them",
+     "To a company. They kept me on as manager"
+    ],
+    [
+     "me",
+     "What's the company called?"
+    ],
+    [
+     "them",
+     "4B Holdings. Why",
+     "Four B Holdings. Why?"
+    ],
+    [
+     "me",
+     "Which apartment do I live in, Gary?"
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "4B",
+     "Four B."
+    ],
+    [
+     "them",
+     "You're a waitress. How did you buy a building",
+     "You're a waitress. How did you buy a building?"
+    ],
+    [
+     "me",
+     "Not alone. Ask 2A. Ask 3C.",
+     "Not alone. Ask two A. Ask three C."
+    ],
+    [
+     "me",
+     "Ask everyone you ever told to pay or pack"
+    ],
+    [
+     "them",
+     "So I'm fired?"
+    ],
+    [
+     "me",
+     "No. We voted. You can even live here"
+    ],
+    [
+     "me",
+     "The basement unit is free"
+    ],
+    [
+     "them",
+     "There's no heat down there!"
+    ],
+    [
+     "me",
+     "I know. We wrote you 31 letters about it",
+     "I know. We wrote you thirty one letters about it."
+    ],
+    [
+     "me",
+     "Rent goes up Monday."
+    ]
+   ]
+  }
+ ]
+}
