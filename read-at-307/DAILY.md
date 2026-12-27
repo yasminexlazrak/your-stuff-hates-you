@@ -11,6 +11,8 @@ The owner approved 3 public Shorts and 1 public long video a day on this channel
 8. From the repository root run `bash host.sh read-at-307-media read-at-307/videos/NNN-*.mp4` (instead of pushing mp4s to main), then post the printed links with ../POSTING.md, answer "Yes" to the AI question. Commit stories and POSTED.md to main after each post. Keep IDEAS.md at 12 or more.
 9. Report in three lines: what is scheduled and when, anything missing, any step the owner must do.
 
+If the date is already full in POSTED.md or Studio, prepare the next date instead. Studio usually opens this channel directly; it says "Read at 3:07" on the left.
+
 ## Spend as little usage as possible
 - Write the day's stories in one go, preview each once, fix once, render once. No web research, no extra agents, no long write-ups.
 - Before writing, read the newest entry in ../reports/STATS.json and lean toward what gets the most views: hook, theme, title style.
