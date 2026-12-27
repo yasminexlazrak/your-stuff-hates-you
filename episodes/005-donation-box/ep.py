@@ -21,7 +21,7 @@ def actor(c,k,x,y,s,t,m,look,o):
     elif k=='man': man(c,x,y,s,t,'open' if m>.12 else 'flat',look)
 HT=dict(bag=235,sock=250,phone=320,box=215,olda=215,oldb=215,fridge=600,cheese=230,left=170,alarm=245,man=400)
 def kday(c):
-    kitchen(c); c.set_source_rgba(1,.88,.62,.3); c.paint(); rr(c,40,740,250,300,12); fs(c,'9adfff',10); el(c,190,850,45,45); c.set_source_rgb(*hx('ffd23f')); c.fill()
+    kitchen(c); c.set_source_rgba(1,.86,.62,.62); c.paint(); rr(c,40,740,250,300,12); fs(c,'9adfff',10); el(c,190,850,45,45); c.set_source_rgb(*hx('ffd23f')); c.fill()
 def inbox(c):
     grad(c,'6b4522','3d2612',0,H); c.paint()
     for i in range(14): c.set_source_rgba(0,0,0,.06); c.rectangle(i*90,0,42,H); c.fill()
@@ -47,7 +47,7 @@ ST=dict(
 ST['in']=(None,[('left',330,1562,1.15,{}),('cheese',805,1562,1.2,{})])
 LAB={'intro':'SUNDAY','kit':'2:00 A.M.','ring':'7:00 A.M.','noon':'12:00 P.M.','six':'6:47 P.M.'}
 def label(c,s,u):
-    if u<2.6: a=min(1,u*4,(2.6-u)*4); c.push_group(); c.select_font_face('Poppins',0,1); rr(c,540-210,1735,420,110,30); fs(c,'ffe14d',9); txt(c,s,540,1790,66,'1a1729',0); c.pop_group_to_source(); c.paint_with_alpha(a)
+    if u<2.6: a=min(1,u*4,(2.6-u)*4); c.push_group(); c.select_font_face('Poppins',0,1); rr(c,540-210,1795,420,105,30); fs(c,'ffe14d',9); txt(c,s,540,1848,66,'1a1729',0); c.pop_group_to_source(); c.paint_with_alpha(a)
 def shot(c,z,x,y,y0=1180):
     x=min(max(x,540/z),1080-540/z); y=min(max(y,y0/z),1920-(1920-y0)/z); c.translate(540,y0); c.scale(z,z); c.translate(-x,-y)
 def hold(c,x,y,s,hx_,hy): # both arms reach the thing he carries
@@ -67,6 +67,7 @@ def frame(c,t,name,u,du):
         if st=='worry': rr(c,40,1700,230,40,10); fs(c,'8a5c3c',9); rr(c,60,1740,190,200,8); fs(c,'6f4830',9)
         sx=pos[who][1] if who in pos else 540
         for a,x,y,s,op in cast:
+            if st=='kit' and close in('bag','sock','phone') and a in('alarm','fridge'): continue
             if a==who and len(cast)>1: others=[b[1] for b in cast if b[0]!=a]; look=((.45 if sum(others)/len(others)>x else -.45)*(1 if sin(t*1.3)>-.5 else 0),0)
             elif a==who: look=(sin(t*2.2)*.5,0 if st!='shove' else -.2)
             else: look=(max(-.9,min(.9,(sx-x)/260)),0)
@@ -99,9 +100,9 @@ def frame(c,t,name,u,du):
         cam(c,1.02,540,1300); inside(c,t); v=min(1,u*1.2); sn=sin(t*18)*8 if t<o['t0'] or who=='left' else 0; back=max(0,t-o['t0']-.7)*500 if who=='man' else 0
         left(c,300,1562,1.15,t,talk if who=='left' else 0,(.7,-.3),.1); person(c,1250-v*440+back,2330+sn,2.1,'8a7be0','ffd7b0','c8472a',2,'stand',t,mouth='open' if who=='man' and talk>.1 else 'flat',look=(-.8,.1),lid=.4)
     elif st=='trip':
-        room; hall(c); f=min(1,u/.22); c.save(); c.translate(560,1700); bag(c,-160,60,.85,t,0,0,(.6,-.6),sad=False); c.restore()
-        c.save(); c.translate(560-60*(1-f),1720); c.rotate(1.25*f); person(c,0,0,1.5,'8a7be0','ffd7b0','c8472a',2,'flex',t,mouth='open',look=(0,0),lid=0); c.restore()
-        for i in range(5): a=t*4+i*1.256; txt(c,'*',900+cos(a)*130,1230+sin(a)*45,110,'ffe14d',14)
+        room; hall(c); f=min(1,u/.22); c.save(); c.translate(400,1700); bag(c,-160,60,.8,t,0,0,(.6,-.6),sad=False); c.restore()
+        c.save(); c.translate(370-60*(1-f),1720); c.rotate(1.25*f); person(c,0,0,1.5,'8a7be0','ffd7b0','c8472a',2,'flex',t,mouth='open',look=(0,0),lid=0); c.restore()
+        for i in range(5): a=t*4+i*1.256; txt(c,'*',890+cos(a)*130,1240+sin(a)*45,110,'ffe14d',14)
     elif st in('pickbag','picksock','pickalarm'):
         cam(c,1+.04*k,540,1300); room(c,1); v=max(0,min(1,(t-o['t1']-.0)/.15)); x,y=360,1840; mx,my=590+v*220,1500-120*sin(v*pi)
         box(c,830,1820,1.05,t,back=True); man(c,x,y,1.6,t,'open' if talk>.1 else 'flat',(.7,.4),pose='hold',lid=.45)
@@ -110,21 +111,21 @@ def frame(c,t,name,u,du):
             elif st=='picksock': sock(c,mx,my+80,.72,t,0,(-.7,-.6))
             else: alarm(c,mx,my+80,.75,t,'12:03',0,(-.7,-.6),0,1,dent=.4)
         limb(c,[(x-110,y-440),(x-170,y-300),(x-60,y-250)],'8a7be0',54); limb(c,[(x+112,y-440),(x+150,y-330),(mx-90,my-60)],'8a7be0',54); el(c,mx-85,my-62,40,32); fs(c,'ffd7b0',9)
-        box(c,830,1820,1.05,t,0,(-.5,-.4),0)
+        box(c,830,1820,1.05,t,0,(-.5,-.4),0,front='only')
     elif st in('inbag','insock','inalarm'):
-        cam(c,1.02+.08*k,540,1250); room(c,1); box(c,540,1830,1.75,t,back=True); y=1410
-        if st=='inbag': bag(c,540,y+60,1.25,t,talk,.45,(0,.2),web=False)
+        cam(c,1.02+.08*k,540,1250); room(c,1); box(c,540,1830,1.75,t,back=True); y=1345
+        if st=='inbag': bag(c,540,y-10,1.25,t,talk,.45,(0,.2),web=False)
         else:
             bag(c,350,y,.72,t,0,.5,(.5,0),web=False)
-            if st=='inalarm': sock(c,540,y,.8,t,0,(.7,0)); alarm(c,740,y+10,.95,t,'12:03',talk,(0,0),0,1,dent=.4)
-            else: sock(c,680,y+40,1.2,t,talk,(0,-.2))
-        box(c,540,1830,1.75,t,0,(0,-.8),0)
+            if st=='inalarm': sock(c,540,y,.8,t,0,(.7,0)); alarm(c,760,y+10,1.0,t,'12:03',talk,(0,0),0,1,dent=.4)
+            else: sock(c,690,y+20,1.2,t,talk,(0,-.2))
+        box(c,540,1830,1.75,t,0,(0,-.8),0,front='only')
     elif st=='carry':
         cam(c,1.02,540,1250); hall(c); b=abs(sin(t*7))*16; man(c,540,1880-b,1.7,t,'open' if who=='man' and talk>.1 else 'flat',(0,.5),pose='hold',lid=.4)
-        box(c,540,1740-b,.95,t,back=True); sock(c,470,1500-b,.42,t,0,(0,-.6)); alarm(c,620,1490-b,.45,t,'12:15',0,(0,-.6),0,1,dent=.4); box(c,540,1740-b,.95,t,talk if who=='box' else 0,(0,-.2)); hold.w=205; hold(c,540,1880-b,1.7,540,1650-b)
+        box(c,540,1740-b,.95,t,back=True); sock(c,470,1500-b,.42,t,0,(0,-.6)); alarm(c,620,1490-b,.45,t,'12:15',0,(0,-.6),0,1,dent=.4); box(c,540,1740-b,.95,t,talk if who=='box' else 0,(0,-.2),front='only'); hold.w=205; hold(c,540,1880-b,1.7,540,1650-b)
     elif st=='buzz':
         room(c,1); table(c); x=540+sin(t*95)*9*(sin(t*6)>-.3); phone(c,x-120,1425,1.25,t,talk,(.6,0),0,cable=False,pct='51%')
-        v=min(1,max(0,u-.15)*6); c.save(); c.translate(800,960); c.scale(v,v); rr(c,-215,-110,430,220,40); fs(c,'ffffff',10); c.move_to(-60,-55); c.line_to(-60,20); c.line_to(5,-18); c.close_path(); fs(c,'ff3b5c',8); txt(c,'1',60,-18,90,'ff3b5c',0); txt(c,'new video',0,66,52,'1a1729',0); c.restore()
+        v=min(1,max(.02,(u-.15)*6)); c.save(); c.translate(800,960); c.scale(v,v); rr(c,-215,-110,430,220,40); fs(c,'ffffff',10); c.move_to(-60,-55); c.line_to(-60,20); c.line_to(5,-18); c.close_path(); fs(c,'ff3b5c',8); txt(c,'1',60,-18,90,'ff3b5c',0); txt(c,'new video',0,66,52,'1a1729',0); c.restore()
     elif st=='down':
         cam(c,1+.05*k,540,1250); hall(c); box(c,830,1800-max(0,1-u*3)*200,.95,t,0,(-.7,-.5),brow=1); x,y=370,1860; man(c,x,y,1.65,t,'open' if talk>.1 else 'smile',(.45,.7),pose='hold',lid=.3)
         limb(c,[(x-115,y-450),(x-190,y-300),(x+40,y-265)],'8a7be0',54); limb(c,[(x+115,y-450),(x+240,y-310),(x+160,y-265)],'8a7be0',54); phone(c,x+100,y-160,.5,t,0,(0,-.8),.2,cable=False,pct='50%'); el(c,x+48,y-250,38,30); fs(c,'ffd7b0',9)
