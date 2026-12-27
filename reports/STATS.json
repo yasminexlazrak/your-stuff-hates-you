@@ -47,6 +47,42 @@
     "DTI8bFyCRkM": 0,
     "4_r68vNFCYw": 2
    }
+  },
+  {
+   "date": "2026-12-27",
+   "channels": {
+    "UCD3fxFLJIaAL9YkaSBs1-KA": {
+     "subs": 0,
+     "videos": 2
+    },
+    "UCo879Eh9wWOrNfGRaa8x77g": {
+     "subs": 0,
+     "videos": 4
+    },
+    "UCtX4YYg-Yu3gf-DxVJxYqSw": {
+     "subs": 0,
+     "videos": 4
+    },
+    "UChNrvDrYf7Bf9f7Y_PlD_Jg": {
+     "subs": 0,
+     "videos": 2
+    }
+   },
+   "videos": {
+    "l3deTx03tAs": 316,
+    "gcPnS36eH9E": 1136,
+    "heNIWKFgq1c": 0,
+    "AgNj-xLVXu0": 0,
+    "rzZutgWMSHs": 1,
+    "DTI8bFyCRkM": 0,
+    "4_r68vNFCYw": 2,
+    "yjn0MNRMf7s": 140,
+    "QsUmK8BSmlI": 61,
+    "AQVvpZtk_aE": 68,
+    "Zok0Z5lUClg": 216,
+    "E-ozVnPBbwc": 3,
+    "jjP2X97-_lg": 492
+   }
   }
  ],
  "known": {
@@ -108,12 +144,37 @@
   "E-ozVnPBbwc": [
    "UChNrvDrYf7Bf9f7Y_PlD_Jg",
    "Concert Seat",
-   "unknown"
+   "long"
   ],
   "jjP2X97-_lg": [
    "UChNrvDrYf7Bf9f7Y_PlD_Jg",
    "Alibi wrong chat",
    "short"
+  ],
+  "nvQOmpkvzfA": [
+   "UCo879Eh9wWOrNfGRaa8x77g",
+   "Cabin host, five of us",
+   "short"
+  ],
+  "9FUW1A0J_Tw": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "How Many Ducks",
+   "short"
+  ],
+  "64j9wYEq-bw": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "What Comes Next",
+   "short"
+  ],
+  "-_Krvh7CrM8": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "Emoji Math",
+   "short"
+  ],
+  "0EIP6l1mR8o": [
+   "UCtX4YYg-Yu3gf-DxVJxYqSw",
+   "45 Emoji Puzzles",
+   "long"
   ]
  }
 }
