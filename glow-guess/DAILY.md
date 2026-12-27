@@ -1,0 +1,24 @@
+# Glow Guess: daily run
+The owner approved 3 public Shorts and 1 public long video every day on this channel (@glowguessgames, UCtX4YYg-Yu3gf-DxVJxYqSw) with no review. Nothing else: no other channel, no edits or deletions of videos already up, no comments, no purchases, no settings changes. Work only inside glow-guess/. Everything is free: no paid services, no Zapier.
+
+1. `bash setup.sh`. Read POSTED.md and the last 4 files in episodes/ (they show every game type).
+2. Write 4 new episode files, numbered on from the last: 3 with "shape":"short", 1 with "shape":"long". Check each: `python3 make.py episodes/NNN-slug.json check`. It rejects repeated puzzles, unknown emojis and wrong sums. Emoji names are the keys in node_modules/@iconify-json/fluent-emoji/icons.json.
+3. Preview one batch of frames: `python3 make.py episodes/NNN-slug.json preview 4,20,35` (makes pv_*.jpg). Look at them, fix once.
+4. Render one after another in the background with nohup: about 75 seconds a Short, 15 to 20 minutes a long video. Results go to videos/ (not committed). Check a contact sheet of each finished video.
+5. Host all of them in one call from the repository root: `bash host.sh glow-guess-media glow-guess/videos/NNN-*.mp4`.
+6. Post with ../POSTING.md. Description = the "description" text, a blank line, (long videos: the lines of episodes/NNN.chapters.txt and a blank line), then "tags". AI question: "No" (flat emoji games, no AI voices or realistic scenes). Slots for this channel, Mac time: Shorts 3:00 PM, 6:00 PM, 9:00 PM; long video 7:00 PM. If a slot has passed, use tomorrow's free one; never more than 3 Shorts and 1 long on one date.
+7. Add each scheduled video to POSTED.md, commit episodes/ and POSTED.md, push to main.
+8. Report in three lines: what is scheduled and when, anything missing, any step the owner must do.
+
+## This channel is on another Google account
+It belongs to yasminelazrak174@gmail.com. Open https://www.youtube.com/channel_switcher?authuser=1&next=%2Faccount&feature=settings , wait up to 25 seconds for the `ytd-account-item-renderer` options, click "Glow Guess", then open https://studio.youtube.com/channel/UCtX4YYg-Yu3gf-DxVJxYqSw/videos/short . If that says no permission, use the AccountChooser link from POSTING.md and pick yasminelazrak174@gmail.com. The page must say "Glow Guess" on the left before every upload. Bubble Snitch is on the same account: never touch it.
+
+## Making it worth watching
+- Each day needs its own idea, not a reshuffle: a theme (food, space, animals, jobs, sports, school, holidays, travel), a new mix of games, and a title that says something specific. No two Shorts of the same type on one day. Every fourth day or so, invent a new game type in games.py in the same glass look.
+- Types and item order: rebus [ANSWER,[2-3 emojis],seconds] · odd [common,odd,cols,rows,seconds] · memory [[emojis],index that vanishes,look s,answer s] · math [[rows],answer,seconds], last row ends in "?" · next [[sequence],[3 options],right index,seconds] · count [target,[others],how many,cols,rows,seconds] · pick [emoji,TEXT,emoji,TEXT,seconds] (would you rather).
+- Rebuses must be real words or sayings that most people know, and the emojis must sound or look like the parts. Say it out loud; if it needs explaining, drop it.
+- Easy first, hard last. Shorts: 4 to 7 puzzles, 30 to 50 seconds, tall grids up to 7 columns and 8 rows. Long: 5 or 6 rounds, 35 to 50 puzzles, 5 to 8 minutes, wide grids up to 10 by 5.
+- Look and font are approved by the owner (bubbly blue Fredoka text, iPhone-glass panels, soft pastel background). Don't change them.
+- No brands, real people, copied characters, songs or logos. Never "made for kids". No fake claims like "99% fail".
+- Titles under 60 characters. If time or usage runs short, post fewer videos and say how many. Never post something broken.
+- Read the newest entry in ../reports/STATS.json and lean toward the game types that get the most views.

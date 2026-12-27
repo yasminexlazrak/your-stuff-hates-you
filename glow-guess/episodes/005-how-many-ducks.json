@@ -1,0 +1,75 @@
+{
+ "shape": "short",
+ "title": "How Many Ducks? Can You Beat Level 4?",
+ "description": "Count fast. The timer does not wait.\nWhich level got you?",
+ "tags": "#countingchallenge #quiz #braingames",
+ "hook": [
+  "COUNT THEM",
+  "BEFORE TIME ENDS"
+ ],
+ "end": "WHICH LEVEL GOT YOU?",
+ "end_icon": "eyes",
+ "rounds": [
+  {
+   "type": "count",
+   "pal": "ocean",
+   "label": "COUNT FAST",
+   "icons": [
+    "duck",
+    "swan",
+    "duck",
+    "goose"
+   ],
+   "items": [
+    [
+     "duck",
+     [
+      "frog",
+      "turtle"
+     ],
+     5,
+     4,
+     4,
+     4.5
+    ],
+    [
+     "honeybee",
+     [
+      "lady-beetle",
+      "ant",
+      "butterfly"
+     ],
+     7,
+     5,
+     5,
+     5.5
+    ],
+    [
+     "strawberry",
+     [
+      "cherries",
+      "red-apple",
+      "tomato"
+     ],
+     9,
+     6,
+     6,
+     6.5
+    ],
+    [
+     "penguin",
+     [
+      "black-cat",
+      "panda",
+      "badger",
+      "skunk"
+     ],
+     11,
+     7,
+     7,
+     8
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+spr/
+__pycache__/
+part_*
+*.wav
+*.mp4
+pv_*
+b.html
+l.txt
+package-lock.json
+thumb_*

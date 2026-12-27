@@ -1,0 +1,139 @@
+{
+ "shape": "short",
+ "title": "Emoji Math: Can You Solve All 4?",
+ "description": "Work out what each emoji is worth.\nComment your last answer.",
+ "tags": "#emojimath #mathpuzzle #quiz",
+ "hook": [
+  "EMOJI MATH",
+  "SOLVE ALL 4?"
+ ],
+ "end": "DID YOU GET ALL 4?",
+ "end_icon": "nerd-face",
+ "rounds": [
+  {
+   "type": "math",
+   "pal": "sunset",
+   "label": "SOLVE IT",
+   "icons": [
+    "pizza",
+    "hamburger",
+    "nerd-face",
+    "taco"
+   ],
+   "items": [
+    [
+     [
+      [
+       "pizza",
+       "+",
+       "pizza",
+       "=",
+       "10"
+      ],
+      [
+       "pizza",
+       "+",
+       "taco",
+       "=",
+       "8"
+      ],
+      [
+       "taco",
+       "+",
+       "taco",
+       "=",
+       "?"
+      ]
+     ],
+     6,
+     7
+    ],
+    [
+     [
+      [
+       "cat-face",
+       "+",
+       "cat-face",
+       "=",
+       "8"
+      ],
+      [
+       "dog-face",
+       "+",
+       "cat-face",
+       "=",
+       "11"
+      ],
+      [
+       "dog-face",
+       "-",
+       "cat-face",
+       "=",
+       "?"
+      ]
+     ],
+     3,
+     8
+    ],
+    [
+     [
+      [
+       "doughnut",
+       "x",
+       "doughnut",
+       "=",
+       "9"
+      ],
+      [
+       "cookie",
+       "+",
+       "doughnut",
+       "=",
+       "8"
+      ],
+      [
+       "cookie",
+       "x",
+       "doughnut",
+       "=",
+       "?"
+      ]
+     ],
+     15,
+     9
+    ],
+    [
+     [
+      [
+       "rocket",
+       "+",
+       "rocket",
+       "+",
+       "rocket",
+       "=",
+       "18"
+      ],
+      [
+       "rocket",
+       "-",
+       "star",
+       "=",
+       "4"
+      ],
+      [
+       "star",
+       "+",
+       "rocket",
+       "x",
+       "star",
+       "=",
+       "?"
+      ]
+     ],
+     14,
+     11
+    ]
+   ]
+  }
+ ]
+}

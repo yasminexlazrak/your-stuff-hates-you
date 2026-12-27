@@ -1,0 +1,90 @@
+"""Glow Guess maker.  python3 make.py episodes/NNN-slug.json [check | preview 3,20,45]
+Reads one episode file, checks it, and renders videos/NNN-slug.mp4 (plus a thumbnail for long ones)."""
+import sys,json,os,glob,re
+from games import *
+E=json.load(open(sys.argv[1])); ID=os.path.basename(sys.argv[1])[:-5]; LONG=E['shape']=='long'; RAIN=E.get('rain',["star","red-heart","doughnut","rocket","pizza","unicorn","rainbow","lollipop","crown","gem-stone","party-popper","strawberry"])
+def answers(ep):
+    out=[]
+    for r in ep['rounds']:
+        for q in r['items']:
+            k=r['type']; out.append({'rebus':lambda:q[0],'odd':lambda:' '.join(sorted(q[:2])),'memory':lambda:' '.join(sorted(q[0])),'math':lambda:json.dumps(q[0]),'next':lambda:json.dumps(q[0]+[q[1]]),'count':lambda:q[0]+str(q[2]),'pick':lambda:' '.join(sorted((q[1],q[3])))}[k]()+'|'+k)
+    return out
+def ev(x): return eval(x.replace('x','*').replace('÷','/'),{'__builtins__':{}})
+def check():
+    bad=[]; names=set(RAIN)
+    for r in E['rounds']:
+        names|=set(r.get('icons',[])); k=r['type']
+        for q in r['items']:
+            if k=='rebus': names|=set(q[1]); 2<=len(q[1])<=3 or bad.append(f'{q[0]}: use 2 or 3 emojis')
+            if k=='odd': names|=set(q[:2]); q[2]>=3 or bad.append('odd needs 3+ columns')
+            if k=='memory': names|=set(q[0]); 0<=q[1]<len(q[0])<=(8 if LONG else 9) or bad.append(f'memory index/size {q}')
+            if k=='next': names|=set(q[0])|set(q[1]); (len(q[1])==3 and len(set(q[1]))==3) or bad.append(f'next needs 3 different options {q}')
+            if k=='count': names|={q[0],*q[1]}; q[0] in q[1] and bad.append('count: target is also in the others'); q[2]<q[3]*q[4] or bad.append('count too big')
+            if k=='pick': names|={q[0],q[2]}
+            if k=='math':
+                em=sorted({t for row in q[0] for t in row if t in ICONS}); q[0][-1][-1]=='?' or bad.append('math: last row must end in ?'); sols=set()
+                for t in (t for row in q[0] for t in row if t not in ICONS): re.fullmatch(r'[-+x=?÷0-9]+',t) or bad.append(f'math: unknown token {t}')
+                import itertools
+                for v in itertools.product(range(0,31),repeat=len(em)):
+                    d=dict(zip(em,map(str,v))); f=lambda row:ev(' '.join(d.get(t,t) for t in row[:-2]))
+                    try:
+                        if all(abs(f(row)-int(row[-1]))<1e-9 for row in q[0][:-1]): sols.add(round(f(q[0][-1]),6))
+                    except ZeroDivisionError: pass
+                len(sols)==1 and float(q[1])==next(iter(sols)) or bad.append(f'math: answer {q[1]} but solutions are {sorted(sols)[:5]}')
+    bad+=[f'no emoji called {n}' for n in sorted(names) if n not in ICONS]
+    mine=answers(E); used={}
+    for f in glob.glob('episodes/*.json'):
+        if os.path.basename(f)[:-5]!=ID: used.update({a:os.path.basename(f) for a in answers(json.load(open(f)))})
+    bad+=[f'already used in {used[a]}: {a}' for a in mine if a in used]+[f'twice in this video: {a}' for a in set(mine) if mine.count(a)>1]
+    return bad
+bad=check()
+if bad: print('FIX THESE:\n'+'\n'.join(bad)); sys.exit(1)
+if len(sys.argv)>2 and sys.argv[2]=='check': print('ok',len(answers(E)),'puzzles'); sys.exit()
+def rain(s,fr,t):
+    for i in range(14): u=(i*.618%1); x=(u*.30 if i%2 else 1-u*.30)*s.W; y=((i*.37+t*.16*(1+(i%3)*.3))%1.25-.12)*s.H; put(fr,s.E(RAIN[i%len(RAIN)],120),x,y,1,.95,rot=25*math.sin(t*1.6+i))
+def scene(s,r,q,l,n):
+    k=r['type']; pal=r.get('pal','candy'); T=q[-1] if k not in('memory','math') else None
+    if k=='rebus': s.rebus(q[0],q[1],q[2],l,n,pal,1.8 if LONG else 1.4)
+    elif k=='odd': s.odd(q[0],q[1],q[2],q[3],q[4],l,n,pal,2.0 if LONG else 1.5)
+    elif k=='memory': s.memory(q[0],q[1],l if LONG else '',n if LONG else '',pal,q[2],q[3],2.0 if LONG else 1.5)
+    elif k=='math': s.math(q[0],str(q[1]),q[2],l,n,pal)
+    elif k=='next': s.next(q[0],q[1],q[2],q[3],l,n,pal)
+    elif k=='count': s.count(q[0],q[1],q[2],q[3],q[4],q[5],l,n,pal)
+    elif k=='pick': s.pick(q[0],q[1],q[2],q[3],q[4],l,n,pal)
+with Maker() as m:
+    s=Games(*((1920,1080) if LONG else (1080,1920)),m); W,H=s.W,s.H; tot=len(answers(E)); n=0; songs=[(0,0)]; chap=[]; a,b=E['hook'][:2]
+    if LONG:
+        A=s.big(a,150,INK); B=s.big(b,280,INK); Cc=s.pill(E['hook'][2],74,'grape')
+        def op(fr,t): rain(s,fr,t); put(fr,A,W/2,H*.25,back(t/.35)*s.fit(A,W*.9)); put(fr,B,W/2,H*.52,back((t-.25)/.4)*(1+.03*math.sin(t*6))*s.fit(B,W*.9)); put(fr,Cc,W/2,H*.82,back((t-.6)/.4))
+        s.add(3.8,'candy',op,[(0,'intro',1)]); chap.append((0,E['title']))
+    else:
+        A=s.big(a,150,INK); B=s.big(b,190,INK); ic=E['rounds'][0]['icons'][:4]; du=1.8
+        def hk(fr,t):
+            o=1-ease((t-du+.2)/.2)
+            for i,x in enumerate(ic): put(fr,s.E(x,300),W*(.27 if i%2==0 else .73),H*(.24 if i<2 else .72)+14*math.sin(t*6+i),(.85+.15*back(t/.3))*o,rot=9*math.sin(t*5+i))
+            put(fr,A,W/2,H*.40,(.8+.2*back(t/.3))*s.fit(A,W*.92)*o); put(fr,B,W/2,H*.52,(.8+.2*back((t-.1)/.3))*s.fit(B,W*.92)*o)
+        s.add(du,E['rounds'][0].get('pal','candy'),hk,[(0,'intro',.9)])
+    for i,r in enumerate(E['rounds']):
+        if LONG:
+            if i: songs.append((s.t,i%3))
+            no='FINAL ROUND' if i==len(E['rounds'])-1 else f'ROUND {i+1}'; chap.append((s.t,f'{no.title()}: {r["title"].title()}')); s.intro(no,r['title'],r['sub'],r.get('pal','candy'),r['icons'],2.8)
+        for q in r['items']: n+=1; scene(s,r,q,r['label'],f'{n} / {tot}')
+    if LONG:
+        T1=s.big('WHAT DID YOU SCORE?',140,INK); c=[0,tot//3,2*tot//3,tot-4]; rk=E.get('ranks',['WARMING UP','SHARP','EMOJI GENIUS','LEGEND']); Rw=[(s.pill(f'{c[i]+(i>0)} - {(c+[tot])[i+1]}   {rk[i]}',84,'candy'),e) for i,e in enumerate(('fire','eyes','brain','crown'))]; songs.append((s.t,0))
+        def sc(fr,t):
+            put(fr,T1,W/2,H*.13,back(t/.35))
+            for i,(p,e) in enumerate(Rw): z=back((t-.5-i*.35)/.35); put(fr,p,W/2+60,H*(.33+i*.17),z); put(fr,s.E(e,170),W/2+60-(p.shape[1]-92)/2-90,H*(.33+i*.17),z,rot=6*math.sin(t*4+i))
+        s.add(6,'gold',sc,[(0,'win',1)]+[(.5+i*.35,'pop',.7) for i in range(4)]); E1=s.big('COMMENT YOUR SCORE!',120,INK); E2=s.pill('NEW GAMES EVERY DAY',70,'grape')
+        def en(fr,t): rain(s,fr,t); put(fr,E1,W/2,H*.14,back(t/.35)); put(fr,E2,W/2,H*.90,back((t-.3)/.35))
+        s.add(9,'candy',en,[(0,'whoosh',.8)])
+    else:
+        A2=s.big(E['end'],120,INK); B2=s.pill('NEW GAMES EVERY DAY',72,'candy')
+        def en(fr,t): put(fr,s.E(E.get('end_icon','trophy'),420),W/2,H*.30,back(t/.35),rot=6*math.sin(t*5)); put(fr,A2,W/2,H*.50,back((t-.1)/.35)*s.fit(A2,W*.92)); put(fr,B2,W/2,H*.62,back((t-.25)/.35))
+        s.add(2.0,'candy',en,[(0,'win',1)])
+    print(ID,round(s.t,1),'seconds',tot,'puzzles')
+    if LONG: open(f'episodes/{ID}.chapters.txt','w').write('\n'.join(f'{int(t)//60}:{int(t)%60:02d} {x}' for t,x in chap)+'\n')
+    if len(sys.argv)>2: s.render(ID,songs,preview=[float(x) for x in sys.argv[3].split(',')]); sys.exit()
+    os.makedirs('videos',exist_ok=True)
+    for k in range(3 if LONG else 1): audio.make_song(ID+str(k),f'song{k}.wav')
+    s.render(ID+'.mp4',songs); os.replace(ID+'.mp4','videos/'+ID+'.mp4'); [os.remove(f) for f in glob.glob('part_'+ID+'*')+[ID+'.mp4.wav']]
+    if LONG: os.system(f'ffmpeg -y -v error -ss 3 -i videos/{ID}.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 videos/{ID}.jpg')

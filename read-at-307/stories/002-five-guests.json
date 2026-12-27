@@ -1,0 +1,96 @@
+{
+ "title": "The cabin host asked if all five of us were enjoying the stay. I came alone.",
+ "description": "Would you stay in that bed?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #scarystories",
+ "music": "creepy",
+ "threads": [
+  {
+   "name": "Linda (Cabin Host)",
+   "voices": {
+    "them": [
+     "tess",
+     1.06
+    ],
+    "me": [
+     "nate",
+     1.06
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Hi! Are all five of you enjoying the cabin?"
+    ],
+    [
+     "me",
+     "Five? I came alone"
+    ],
+    [
+     "them",
+     "Oh! The door counter says five people went in."
+    ],
+    [
+     "me",
+     "That's not funny Linda"
+    ],
+    [
+     "them",
+     "I'm looking at it right now."
+    ],
+    [
+     "them",
+     "One at 6. Four at 11."
+    ],
+    [
+     "me",
+     "I was asleep at 11",
+     "I was asleep at eleven."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "Where are you right now?"
+    ],
+    [
+     "me",
+     "In bed. Door's locked"
+    ],
+    [
+     "them",
+     "Good. Don't get up."
+    ],
+    [
+     "them",
+     "Wait. The counter just changed."
+    ],
+    [
+     "me",
+     "To what?"
+    ],
+    [
+     "them",
+     "Four."
+    ],
+    [
+     "me",
+     "So one of them left?"
+    ],
+    [
+     "them",
+     "No honey. The front door never opened."
+    ],
+    [
+     "me",
+     "Then how is it four"
+    ],
+    [
+     "them",
+     "It only counts people who are still breathing.",
+     "It only counts people who are still breathing."
+    ]
+   ]
+  }
+ ]
+}

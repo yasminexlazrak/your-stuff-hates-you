@@ -1,0 +1,108 @@
+{
+ "shape": "short",
+ "title": "What Comes Next? The Last One Is Evil.",
+ "description": "5 patterns. Say A, B or C before the timer ends.\nHow many did you get?",
+ "tags": "#patterns #quiz #iqtest",
+ "hook": [
+  "WHAT COMES",
+  "NEXT?"
+ ],
+ "end": "HOW MANY DID YOU GET?",
+ "end_icon": "brain",
+ "rounds": [
+  {
+   "type": "next",
+   "pal": "grape",
+   "label": "FIND THE PATTERN",
+   "icons": [
+    "brain",
+    "rocket",
+    "puzzle-piece",
+    "star"
+   ],
+   "items": [
+    [
+     [
+      "lemon",
+      "cherries",
+      "lemon",
+      "cherries",
+      "lemon"
+     ],
+     [
+      "lemon",
+      "cherries",
+      "grapes"
+     ],
+     1,
+     4.5
+    ],
+    [
+     [
+      "rocket",
+      "rocket",
+      "alien",
+      "rocket",
+      "rocket"
+     ],
+     [
+      "rocket",
+      "star",
+      "alien"
+     ],
+     2,
+     5
+    ],
+    [
+     [
+      "egg",
+      "hatching-chick",
+      "baby-chick",
+      "egg",
+      "hatching-chick"
+     ],
+     [
+      "baby-chick",
+      "rooster",
+      "egg"
+     ],
+     0,
+     5
+    ],
+    [
+     [
+      "new-moon",
+      "waxing-crescent-moon",
+      "first-quarter-moon",
+      "waxing-gibbous-moon"
+     ],
+     [
+      "new-moon",
+      "full-moon",
+      "last-quarter-moon"
+     ],
+     1,
+     6
+    ],
+    [
+     [
+      "red-heart",
+      "blue-heart",
+      "blue-heart",
+      "red-heart",
+      "blue-heart",
+      "blue-heart",
+      "blue-heart"
+     ],
+     [
+      "blue-heart",
+      "green-heart",
+      "red-heart"
+     ],
+     2,
+     8
+    ]
+   ]
+  }
+ ]
+}
