@@ -1,0 +1,104 @@
+{
+ "shape": "short",
+ "title": "5 Countdown Patterns. Can You Finish Them?",
+ "description": "Say A, B or C before the timer ends.\nWhich one tricked you?",
+ "tags": "#patterns #newyear #quiz",
+ "hook": [
+  "FINISH THE",
+  "COUNTDOWN"
+ ],
+ "end": "WHICH ONE GOT YOU?",
+ "end_icon": "fireworks",
+ "rounds": [
+  {
+   "type": "next",
+   "pal": "ocean",
+   "label": "WHAT COMES NEXT?",
+   "icons": [
+    "alarm-clock",
+    "fireworks",
+    "keycap-3",
+    "party-popper"
+   ],
+   "items": [
+    [
+     [
+      "keycap-10",
+      "keycap-9",
+      "keycap-8",
+      "keycap-7"
+     ],
+     [
+      "keycap-5",
+      "keycap-6",
+      "keycap-9"
+     ],
+     1,
+     4
+    ],
+    [
+     [
+      "bell",
+      "balloon",
+      "party-popper",
+      "bell",
+      "balloon"
+     ],
+     [
+      "party-popper",
+      "bell",
+      "balloon"
+     ],
+     0,
+     4.5
+    ],
+    [
+     [
+      "snowman",
+      "cherry-blossom",
+      "sun"
+     ],
+     [
+      "snowflake",
+      "umbrella",
+      "fallen-leaf"
+     ],
+     2,
+     6
+    ],
+    [
+     [
+      "keycap-1",
+      "keycap-2",
+      "keycap-4"
+     ],
+     [
+      "keycap-5",
+      "keycap-8",
+      "keycap-6"
+     ],
+     1,
+     6.5
+    ],
+    [
+     [
+      "keycap-9",
+      "balloon",
+      "keycap-7",
+      "party-popper",
+      "keycap-5",
+      "balloon",
+      "keycap-3"
+     ],
+     [
+      "keycap-1",
+      "balloon",
+      "party-popper"
+     ],
+     2,
+     8.5
+    ]
+   ]
+  }
+ ]
+}

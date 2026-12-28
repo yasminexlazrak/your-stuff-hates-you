@@ -57,3 +57,13 @@ class Games(Show):
             put(fr,OR,W/2,(pos[0][1]+pos[1][1])/2,back((t-.3)/.3)*o); 
             if t<T: s.timer(fr,t,T,ty,1100 if not s.V else 760)
         s.add(D,pal,d,[(0,'whoosh',.7),(.15,'pop',.6)]+s.ticks(T))
+    def shadow(s,nm,ans,T,l,r,pal,rev=1.9):
+        """Guess the emoji from its dark shape"""
+        W,H=s.W,s.H; pw,ph=(1100,640) if not s.V else (900,860); P=s.panel(pw,ph); cy=H*.46 if not s.V else H*.43; e=500 if not s.V else 640; I=s.E(nm,e); D=T+rev; C=Conf('shadow'+nm,W,H,W/2,H*.7); A=s.pill(ans,112 if not s.V else 104,pal); fa=s.fit(A,W*.9); ty=int(H*.875) if not s.V else int(H*.705); k=('shadow',nm,e)
+        if k not in s.sp: a=I[:,:,3:]; s.sp[k]=np.dstack([a/255*c for c in (31,58,115)]+[a]).astype('float32')
+        S=s.sp[k]
+        def d(fr,t):
+            s.tag(fr,l,r,pal); put(fr,P,W/2,cy,.75+.25*back(t/.38),min(1,t/.12)); rv=t-T; y=cy+8*math.sin(t*3)
+            if rv<0: put(fr,S,W/2,y,back((t-.1)/.4),rot=2.5*math.sin(t*2.4)); s.timer(fr,t,T,ty,1100 if not s.V else 760)
+            else: put(fr,S,W/2,cy,1,1-ease(rv/.2)); put(fr,I,W/2,cy,1+.12*math.sin(min(rv,.4)/.4*math.pi),ease(rv/.15)); C.draw(fr,rv); put(fr,A,W/2,ty+10,back(rv/.32)*fa)
+        s.add(D,pal,d,[(0,'whoosh',.7),(.12,'pop',.6)]+s.ticks(T)+[(T,'ding',1)])

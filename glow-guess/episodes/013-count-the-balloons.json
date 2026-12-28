@@ -1,0 +1,75 @@
+{
+ "shape": "short",
+ "title": "Count the Balloons. Level 4 Gets Messy.",
+ "description": "The party is packed and the timer is running.\nWhich level got you?",
+ "tags": "#countingchallenge #braingames #quiz",
+ "hook": [
+  "COUNT THE",
+  "BALLOONS!"
+ ],
+ "end": "DID YOU BEAT LEVEL 4?",
+ "end_icon": "partying-face",
+ "rounds": [
+  {
+   "type": "count",
+   "pal": "berry",
+   "label": "COUNT THE PARTY",
+   "icons": [
+    "balloon",
+    "party-popper",
+    "wrapped-gift",
+    "cupcake"
+   ],
+   "items": [
+    [
+     "balloon",
+     [
+      "lollipop",
+      "red-heart"
+     ],
+     6,
+     4,
+     4,
+     4.5
+    ],
+    [
+     "wrapped-gift",
+     [
+      "red-envelope",
+      "teddy-bear",
+      "shopping-bags"
+     ],
+     8,
+     5,
+     5,
+     5.5
+    ],
+    [
+     "party-popper",
+     [
+      "confetti-ball",
+      "firecracker",
+      "magic-wand"
+     ],
+     10,
+     6,
+     6,
+     7
+    ],
+    [
+     "cupcake",
+     [
+      "shortcake",
+      "ice-cream",
+      "custard",
+      "soft-ice-cream"
+     ],
+     13,
+     7,
+     7,
+     8.5
+    ]
+   ]
+  }
+ ]
+}

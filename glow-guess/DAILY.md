@@ -15,7 +15,7 @@ It belongs to yasminelazrak174@gmail.com. Open https://www.youtube.com/channel_s
 
 ## Making it worth watching
 - Each day needs its own idea, not a reshuffle: a theme (food, space, animals, jobs, sports, school, holidays, travel), a new mix of games, and a title that says something specific. No two Shorts of the same type on one day. Every fourth day or so, invent a new game type in games.py in the same glass look.
-- Types and item order: rebus [ANSWER,[2-3 emojis],seconds] · odd [common,odd,cols,rows,seconds] · memory [[emojis],index that vanishes,look s,answer s] · math [[rows],answer,seconds], last row ends in "?" · next [[sequence],[3 options],right index,seconds] · count [target,[others],how many,cols,rows,seconds] · pick [emoji,TEXT,emoji,TEXT,seconds] (would you rather).
+- Types and item order: rebus [ANSWER,[2-3 emojis],seconds] · odd [common,odd,cols,rows,seconds] · memory [[emojis],index that vanishes,look s,answer s] · math [[rows],answer,seconds], last row ends in "?" · next [[sequence],[3 options],right index,seconds] · count [target,[others],how many,cols,rows,seconds] · pick [emoji,TEXT,emoji,TEXT,seconds] (would you rather) · shadow [emoji,ANSWER,seconds] (name it from its dark shape; pick emojis with a clear outline).
 - Rebuses must be real words or sayings that most people know, and the emojis must sound or look like the parts. Say it out loud; if it needs explaining, drop it.
 - Easy first, hard last. Shorts: 4 to 7 puzzles, 30 to 50 seconds, tall grids up to 7 columns and 8 rows. Long: 5 or 6 rounds, 35 to 50 puzzles, 5 to 8 minutes, wide grids up to 10 by 5.
 - Look and font are approved by the owner (bubbly blue Fredoka text, iPhone-glass panels, soft pastel background). Don't change them.

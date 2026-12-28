@@ -10,12 +10,5 @@
 | 008 | 45 Emoji Puzzles That Get Harder Every Round (long) | scheduled 2026-12-27 7:00 PM | https://youtu.be/0EIP6l1mR8o |
 | 009 | Memory Test: What Did I Forget to Pack? | scheduled 2026-12-28 3:00 PM | https://youtube.com/shorts/Ag46I8oqc9w |
 | 010 | Would You Rather? Number 7 Is the Hardest. | scheduled 2026-12-28 6:00 PM | https://youtube.com/shorts/HvM6gyjGeEQ |
-
-## Waiting to be uploaded (do these first, then move them to the table)
-YouTube said "Daily upload limit reached" on 2026-12-27 at about 13:33 UTC, after 2 uploads that run. The limit clears by itself within 24 hours, or for good after the owner's one-time "Verify" step in Studio. Don't press Verify for her.
-- 011 7 Foods, 14 Emojis. Can You Name Them All? (Short): meant for 2026-12-28 9:00 PM
-- 012 43 Animal Emoji Puzzles That Get Harder Fast (long): meant for 2026-12-28 7:00 PM
-
-Both are finished and checked. Try these links first; if they are gone, render again from episodes/:
-- https://raw.githubusercontent.com/yasminexlazrak/your-stuff-hates-you/cee61ca5601806eefee971a8ecd2b5d3bf2cf545/011-hidden-foods.mp4
-- https://raw.githubusercontent.com/yasminexlazrak/your-stuff-hates-you/cee61ca5601806eefee971a8ecd2b5d3bf2cf545/012-animal-mix.mp4
+| 011 | 7 Foods, 14 Emojis. Can You Name Them All? | scheduled 2026-12-28 9:00 PM | https://youtube.com/shorts/HOz4osuodX4 |
+| 012 | 43 Animal Emoji Puzzles That Get Harder Fast (long) | scheduled 2026-12-28 7:00 PM | https://youtu.be/sGT90P8nan4 |

@@ -7,7 +7,7 @@ def answers(ep):
     out=[]
     for r in ep['rounds']:
         for q in r['items']:
-            k=r['type']; out.append({'rebus':lambda:q[0],'odd':lambda:' '.join(sorted(q[:2])),'memory':lambda:' '.join(sorted(q[0])),'math':lambda:json.dumps(q[0]),'next':lambda:json.dumps(q[0]+[q[1]]),'count':lambda:q[0]+str(q[2]),'pick':lambda:' '.join(sorted((q[1],q[3])))}[k]()+'|'+k)
+            k=r['type']; out.append({'rebus':lambda:q[0],'odd':lambda:' '.join(sorted(q[:2])),'memory':lambda:' '.join(sorted(q[0])),'math':lambda:json.dumps(q[0]),'next':lambda:json.dumps(q[0]+[q[1]]),'count':lambda:q[0]+str(q[2]),'pick':lambda:' '.join(sorted((q[1],q[3]))),'shadow':lambda:q[0]}[k]()+'|'+k)
     return out
 def ev(x): return eval(x.replace('x','*').replace('÷','/'),{'__builtins__':{}})
 def check():
@@ -21,6 +21,7 @@ def check():
             if k=='next': names|=set(q[0])|set(q[1]); (len(q[1])==3 and len(set(q[1]))==3) or bad.append(f'next needs 3 different options {q}')
             if k=='count': names|={q[0],*q[1]}; q[0] in q[1] and bad.append('count: target is also in the others'); q[2]<q[3]*q[4] or bad.append('count too big')
             if k=='pick': names|={q[0],q[2]}
+            if k=='shadow': names.add(q[0])
             if k=='math':
                 em=sorted({t for row in q[0] for t in row if t in ICONS}); q[0][-1][-1]=='?' or bad.append('math: last row must end in ?'); sols=set()
                 for t in (t for row in q[0] for t in row if t not in ICONS): re.fullmatch(r'[-+x=?÷0-9]+',t) or bad.append(f'math: unknown token {t}')
@@ -51,6 +52,7 @@ def scene(s,r,q,l,n):
     elif k=='next': s.next(q[0],q[1],q[2],q[3],l,n,pal)
     elif k=='count': s.count(q[0],q[1],q[2],q[3],q[4],q[5],l,n,pal)
     elif k=='pick': s.pick(q[0],q[1],q[2],q[3],q[4],l,n,pal)
+    elif k=='shadow': s.shadow(q[0],q[1],q[2],l,n,pal)
 with Maker() as m:
     s=Games(*((1920,1080) if LONG else (1080,1920)),m); W,H=s.W,s.H; tot=len(answers(E)); n=0; songs=[(0,0)]; chap=[]; a,b=E['hook'][:2]
     if LONG:

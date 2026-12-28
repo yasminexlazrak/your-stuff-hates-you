@@ -1,0 +1,62 @@
+{
+ "shape": "short",
+ "title": "Guess the Emoji From Its Shadow. 7 Levels.",
+ "description": "All you get is the shape. Say it before the light comes on.\nHow many did you get?",
+ "tags": "#guesstheemoji #shadow #quiz",
+ "hook": [
+  "GUESS THE",
+  "SHADOW"
+ ],
+ "end": "HOW MANY DID YOU GET?",
+ "end_icon": "detective",
+ "rounds": [
+  {
+   "type": "shadow",
+   "pal": "grape",
+   "label": "WHAT IS IT?",
+   "icons": [
+    "detective",
+    "flashlight",
+    "magnifying-glass-tilted-left",
+    "light-bulb"
+   ],
+   "items": [
+    [
+     "flamingo",
+     "FLAMINGO",
+     4
+    ],
+    [
+     "roller-skate",
+     "ROLLER SKATE",
+     4
+    ],
+    [
+     "pretzel",
+     "PRETZEL",
+     4
+    ],
+    [
+     "kite",
+     "KITE",
+     4
+    ],
+    [
+     "peacock",
+     "PEACOCK",
+     4.5
+    ],
+    [
+     "hedgehog",
+     "HEDGEHOG",
+     5
+    ],
+    [
+     "accordion",
+     "ACCORDION",
+     5.5
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+ "shape": "long",
+ "title": "42 New Year Puzzles to Finish Before Midnight",
+ "description": "6 rounds for the last days of the year: party words, shadows, counting, memory, odd one out and sayings. Keep count and comment your score!",
+ "tags": "#emojiquiz #newyear #braingames",
+ "rain": [
+  "balloon",
+  "party-popper",
+  "fireworks",
+  "star",
+  "crown",
+  "bell",
+  "confetti-ball",
+  "partying-face",
+  "wrapped-gift",
+  "sparkler",
+  "trumpet",
+  "cupcake"
+ ],
+ "ranks": [
+  "ASLEEP BY 9",
+  "PARTY GUEST",
+  "PARTY HOST",
+  "MIDNIGHT LEGEND"
+ ],
+ "hook": [
+  "BEFORE MIDNIGHT",
+  "NEW YEAR QUIZ",
+  "6 ROUNDS  •  42 PUZZLES"
+ ],
+ "rounds": [
+  {
+   "type": "rebus",
+   "title": "PARTY WORDS",
+   "sub": "Two emojis make one answer",
+   "pal": "candy",
+   "label": "ROUND 1  EASY",
+   "icons": [
+    "party-popper",
+    "top-hat",
+    "snowflake",
+    "chocolate-bar",
+    "sandwich",
+    "balloon"
+   ],
+   "items": [
+    [
+     "PARTY HAT",
+     [
+      "party-popper",
+      "top-hat"
+     ],
+     4.5
+    ],
+    [
+     "SNOWMAN",
+     [
+      "snowflake",
+      "man"
+     ],
+     4.5
+    ],
+    [
+     "HOT CHOCOLATE",
+     [
+      "fire",
+      "chocolate-bar"
+     ],
+     4.5
+    ],
+    [
+     "SNOWBALL",
+     [
+      "snowflake",
+      "baseball"
+     ],
+     4.5
+    ],
+    [
+     "CANDLELIGHT",
+     [
+      "candle",
+      "light-bulb"
+     ],
+     4.5
+    ],
+    [
+     "POPCORN",
+     [
+      "party-popper",
+      "ear-of-corn"
+     ],
+     5
+    ],
+    [
+     "BOXING DAY",
+     [
+      "boxing-glove",
+      "sun"
+     ],
+     5
+    ],
+    [
+     "MIDNIGHT SNACK",
+     [
+      "night-with-stars",
+      "sandwich"
+     ],
+     5
+    ],
+    [
+     "PARTY POOPER",
+     [
+      "party-popper",
+      "pile-of-poo"
+     ],
+     5
+    ]
+   ]
+  },
+  {
+   "type": "shadow",
+   "title": "PARTY SHADOWS",
+   "sub": "Name it from the shape",
+   "pal": "grape",
+   "label": "ROUND 2  SHADOWS",
+   "icons": [
+    "flashlight",
+    "detective",
+    "light-bulb",
+    "eyes"
+   ],
+   "items": [
+    [
+     "balloon",
+     "BALLOON",
+     4
+    ],
+    [
+     "snowman",
+     "SNOWMAN",
+     4
+    ],
+    [
+     "bell",
+     "BELL",
+     4
+    ],
+    [
+     "cupcake",
+     "CUPCAKE",
+     4.5
+    ],
+    [
+     "saxophone",
+     "SAXOPHONE",
+     4.5
+    ],
+    [
+     "maracas",
+     "MARACAS",
+     5
+    ],
+    [
+     "stopwatch",
+     "STOPWATCH",
+     5
+    ],
+    [
+     "mirror-ball",
+     "DISCO BALL",
+     5.5
+    ]
+   ]
+  },
+  {
+   "type": "count",
+   "title": "COUNT THE CROWD",
+   "sub": "How many can you find?",
+   "pal": "lime",
+   "label": "ROUND 3  COUNT FAST",
+   "icons": [
+    "star",
+    "crown",
+    "snowman",
+    "crown",
+    "star"
+   ],
+   "items": [
+    [
+     "star",
+     [
+      "snowflake",
+      "balloon"
+     ],
+     6,
+     7,
+     3,
+     5
+    ],
+    [
+     "confetti-ball",
+     [
+      "party-popper",
+      "red-paper-lantern"
+     ],
+     8,
+     8,
+     3,
+     5.5
+    ],
+    [
+     "lollipop",
+     [
+      "candy",
+      "doughnut",
+      "cookie"
+     ],
+     9,
+     8,
+     4,
+     6.5
+    ],
+    [
+     "trumpet",
+     [
+      "saxophone",
+      "postal-horn",
+      "guitar"
+     ],
+     7,
+     9,
+     4,
+     7
+    ],
+    [
+     "crown",
+     [
+      "top-hat",
+      "graduation-cap",
+      "billed-cap"
+     ],
+     12,
+     10,
+     4,
+     8
+    ],
+    [
+     "snowman",
+     [
+      "polar-bear",
+      "ghost",
+      "teddy-bear",
+      "penguin"
+     ],
+     14,
+     10,
+     5,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "memory",
+   "title": "WHAT LEFT THE PARTY?",
+   "sub": "One thing disappears",
+   "pal": "ocean",
+   "label": "ROUND 4  MEMORY",
+   "icons": [
+    "pizza",
+    "headphone",
+    "crown",
+    "wrapped-gift",
+    "candle"
+   ],
+   "items": [
+    [
+     [
+      "balloon",
+      "wrapped-gift",
+      "crown",
+      "candle"
+     ],
+     2,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "pizza",
+      "popcorn",
+      "pretzel",
+      "cookie",
+      "cupcake"
+     ],
+     1,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "guitar",
+      "drum",
+      "microphone",
+      "trumpet",
+      "maracas",
+      "violin"
+     ],
+     3,
+     4,
+     5
+    ],
+    [
+     [
+      "fireworks",
+      "sparkler",
+      "balloon",
+      "mirror-ball",
+      "star",
+      "rocket"
+     ],
+     1,
+     4,
+     5
+    ],
+    [
+     [
+      "scarf",
+      "top-hat",
+      "necktie",
+      "dress",
+      "ring",
+      "sunglasses",
+      "crown"
+     ],
+     2,
+     4,
+     5.5
+    ],
+    [
+     [
+      "alarm-clock",
+      "camera",
+      "key",
+      "candle",
+      "wrapped-gift",
+      "bell",
+      "teddy-bear",
+      "lollipop"
+     ],
+     5,
+     4.5,
+     6
+    ]
+   ]
+  },
+  {
+   "type": "odd",
+   "title": "ODD ONE OUT",
+   "sub": "One of them is different",
+   "pal": "sunset",
+   "label": "ROUND 5  SHARP EYES",
+   "icons": [
+    "birthday-cake",
+    "birthday-cake",
+    "shortcake",
+    "birthday-cake",
+    "birthday-cake"
+   ],
+   "items": [
+    [
+     "birthday-cake",
+     "shortcake",
+     6,
+     3,
+     5
+    ],
+    [
+     "party-popper",
+     "confetti-ball",
+     7,
+     4,
+     5
+    ],
+    [
+     "alarm-clock",
+     "mantelpiece-clock",
+     7,
+     4,
+     5.5
+    ],
+    [
+     "guitar",
+     "violin",
+     8,
+     4,
+     6
+    ],
+    [
+     "squinting-face-with-tongue",
+     "winking-face-with-tongue",
+     9,
+     4,
+     7
+    ],
+    [
+     "twelve-oclock",
+     "eleven-oclock",
+     10,
+     5,
+     8.5
+    ]
+   ]
+  },
+  {
+   "type": "rebus",
+   "title": "SAY THE SAYING",
+   "sub": "A phrase hidden in emojis",
+   "pal": "berry",
+   "label": "FINAL ROUND  HARD",
+   "icons": [
+    "alarm-clock",
+    "bomb",
+    "leg",
+    "full-moon",
+    "cloud"
+   ],
+   "items": [
+    [
+     "TIME BOMB",
+     [
+      "alarm-clock",
+      "bomb"
+     ],
+     5.5
+    ],
+    [
+     "CLOUD NINE",
+     [
+      "cloud",
+      "keycap-9"
+     ],
+     5.5
+    ],
+    [
+     "BLUE MOON",
+     [
+      "blue-circle",
+      "full-moon"
+     ],
+     6
+    ],
+    [
+     "BREAK A LEG",
+     [
+      "hammer",
+      "leg"
+     ],
+     6
+    ],
+    [
+     "RAIN CHECK",
+     [
+      "cloud-with-rain",
+      "check-mark"
+     ],
+     6
+    ],
+    [
+     "BEAT THE CLOCK",
+     [
+      "drum",
+      "alarm-clock"
+     ],
+     6.5
+    ],
+    [
+     "SECOND WIND",
+     [
+      "2nd-place-medal",
+      "wind-face"
+     ],
+     7
+    ]
+   ]
+  }
+ ]
+}
