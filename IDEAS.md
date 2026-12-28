@@ -1,6 +1,5 @@
 Next ideas, best first. Remove one when it is used and add new ones.
 - Gym bag on January 2: "He came back?!" (sequel; post around Jan 1-3)
-- The Christmas tree, still up in January
 - Left Sock files a missing person report for Right Sock
 - The treadmill that became a clothes rack
 - The "good" towels nobody is allowed to use
@@ -12,3 +11,4 @@ Next ideas, best first. Remove one when it is used and add new ones.
 - The group chat between the remote and its missing batteries
 - The houseplant that has been "fine" for three weeks
 - The gift card in the drawer with $1.40 left
+- The spare key under the mat that everyone knows about

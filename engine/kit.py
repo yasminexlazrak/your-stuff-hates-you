@@ -213,6 +213,52 @@ def hall(c):
     rr(c,60,840,190,26,10); fs(c,'8f6a4a',8)
     for q in (95,155,215): rr(c,q-8,860,16,46,6); fs(c,'c9c9d6',5)
     c.rectangle(0,FL,W,H-FL); fs(c,'c79a6b',8); rr(c,270,1475,540,75,16); fs(c,'6b7a8f',8)
+def calendar(c,x,y,s,m,flip=0):
+    """wall calendar, (x,y) = its middle. flip 1..0 lifts the old page off."""
+    c.save(); c.translate(x,y); c.scale(s,s); rr(c,-125,-130,250,270,12); fs(c,'fffaf0',9); c.rectangle(-125,-130,250,78); fs(c,'e2453c',8)
+    for q in (-70,70): rr(c,q-8,-155,16,45,8); fs(c,'c9ced8',5)
+    c.set_source_rgba(.1,.09,.16,.22)
+    for i in range(12): c.rectangle(-100+(i%4)*54,72-(i//4)*0+(i//4)*20,36,10); c.fill()
+    txt(c,m,0,8,92,'1a1729',0); c.restore()
+    if flip>0: c.save(); c.translate(x+flip*0+(1-flip)*260,y-(1-flip)*-420); c.rotate((1-flip)*1.6); c.scale(s,s); rr(c,-120,-50,240,185,8); fs(c,'fffaf0',7); c.restore()
+def xtree(c,x,y,s,t,m=0,look=(0,0),lid=.4,brow=0,wear='xmas',bare=0,bm=0,blook=(0,0),blid=0,lean=0):
+    """Christmas tree with a face plus Bauble, the ornament hanging on its right. (x,y) = floor. wear: xmas, hearts, bunny, summer, ghost. bare 0..1 = lost needles. m/bm = mouths."""
+    c.save(); c.translate(x,y); c.rotate(lean+sin(t*2)*.008); c.scale(s,s)
+    for g in (-1,1): limb(c,[(0,-60),(g*130,-8)],'8d95bd',26)
+    rr(c,-34,-210,68,190,10); fs(c,'8a5c3c',10); G=[(int(47+bare*110),int(158-bare*30),int(94-bare*30)),(int(58+bare*110),int(178-bare*36),int(106-bare*30))]
+    for j,(top,bot,w) in enumerate(((-560,-185,335),(-745,-385,270),(-900,-600,185))):
+        n=7-j; c.move_to(0,top); c.curve_to(w*.25,top+(bot-top)*.55,w*.7,bot-60,w,bot-14)
+        for i in range(n): a=w-(2*w/n)*(i+.5); b=w-(2*w/n)*(i+1); c.line_to(a,bot+30+((i*29)%3)*8); c.line_to(b,bot-(14 if i==n-1 else 6))
+        c.curve_to(-w*.7,bot-60,-w*.25,top+(bot-top)*.55,0,top); c.close_path(); fs(c,'%02x%02x%02x'%G[j%2],11)
+        if bare:
+            for i in range(int(bare*7)): q=(-.6+((i*37)%100)/80)*w; limb(c,[(q*.75,bot-30-((i*53)%90)),(q*.75+26,bot-52-((i*53)%90))],'8a5c3c',7)
+    if wear!='ghost':
+        for i,(q,v) in enumerate(((-235,-232),(-120,-205),(10,-215),(130,-205),(-175,-440),(172,-440),(-70,-650),(60,-655),(0,-780),(-45,-725))):
+            on=wear=='xmas' and int(t*2.5+i)%2
+            if wear=='hearts': c.save(); c.translate(q,v); k=.9+.12*sin(t*5+i); c.scale(k,k); c.move_to(0,26); c.curve_to(-52,-8,-26,-44,0,-16); c.curve_to(26,-44,52,-8,0,26); c.close_path(); fs(c,['ff5a8a','ff9ec4'][i%2],6); c.restore()
+            elif wear=='bunny': el(c,q,v,20,27); fs(c,['ffd1ec','c9f1ff','fff2a8','d6c9ff'][i%4],6)
+            elif wear!='bare':
+                if on: el(c,q,v,34,34); c.set_source_rgba(1,.95,.6,.35); c.fill()
+                el(c,q,v,17,17); fs(c,['ff5a5f','ffd23f','5cc8ff','ff9ecb'][i%4] if on or wear!='xmas' else '6b5a7a',6)
+    if wear!='bunny':
+        c.save(); c.translate(0,-915); c.rotate(sin(t*2)*.06+(.5 if bare else 0)); 
+        for i in range(10): a=-pi/2+i*pi/5; r=68 if i%2==0 else 30; (c.line_to if i else c.move_to)(r*cos(a),r*sin(a))
+        c.close_path(); fs(c,'ffd23f',9); c.restore()
+    else:
+        for g in (-1,1): c.save(); c.translate(g*48,-865); c.rotate(g*(.2+.05*sin(t*4))); el(c,0,-70,34,100); fs(c,'fff4fa',9); el(c,0,-66,15,68); c.set_source_rgb(*hx('ffb3d1')); c.fill(); c.restore()
+        rr(c,-95,-820,190,26,13); fs(c,'ffb3d1',8)
+    if wear=='ghost':
+        c.move_to(-345,-120); c.curve_to(-300,-500,-170,-960,0,-960); c.curve_to(170,-960,300,-500,345,-120)
+        for i in range(6): c.curve_to(345-i*115-20,-70,345-i*115-95,-70,345-(i+1)*115,-125)
+        c.close_path(); fs(c,'f6f4ff',12); c.set_source_rgba(.4,.4,.65,.22); c.set_line_width(10)
+        for q in (-190,-60,90,205): c.move_to(q*.45,-560); c.curve_to(q*.7,-400,q,-300,q*1.1,-150); c.stroke()
+    if wear=='summer':
+        c.move_to(-300,-330); c.line_to(-165,-400); c.line_to(-120,-370); c.line_to(-150,-120); c.line_to(-330,-105); c.close_path(); fs(c,'ff8a5c',10); limb(c,[(-300,-165),(-160,-178)],'fff2d8',14); limb(c,[(-288,-275),(-150,-300)],'fff2d8',14)
+        for i in range(3): p=(t*1.3+i/3)%1; el(c,-300+i*70,-150+p*140,9,14); fs(c,'6fd3ff',5)
+    face(c,0,-470,66,46,look,lid,m,64,brow)
+    c.save(); c.translate(250,-200); c.rotate(sin(t*2.6)*.1); c.move_to(0,-22); c.line_to(0,72); c.set_source_rgb(*O); c.set_line_width(8); c.stroke(); rr(c,-20,58,40,26,6); fs(c,'e9d9a0',7)
+    el(c,0,148,76,76); fs(c,'e2453c',10); c.save(); el(c,0,148,72,72); c.clip(); c.rectangle(-90,186,180,16); c.set_source_rgb(*hx('ffd23f')); c.fill(); el(c,-34,100,20,11); c.set_source_rgba(1,1,1,.55); c.fill(); c.restore()
+    face(c,0,132,28,23,blook,blid,bm,32); c.restore(); c.restore()
 def pov(ls):
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); c.select_font_face('Poppins',0,1); c.set_font_size(60); ws=[c.text_extents(l)[4] for l in ls]; sz=60*min(1,930/max(ws)); c.set_font_size(sz); lh=sz*1.62; y=235
     for i,l in enumerate(ls): w=c.text_extents(l)[4]; rr(c,W/2-w/2-30,y+i*lh,w+60,lh+(6 if i<len(ls)-1 else 0),24); c.set_source_rgb(1,1,1); c.fill()
