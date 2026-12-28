@@ -1,11 +1,11 @@
 {
  "shape": "short",
- "title": "5 Countdown Patterns. Can You Finish Them?",
+ "title": "5 New Year Patterns. Can You Finish Them?",
  "description": "Say A, B or C before the timer ends.\nWhich one tricked you?",
  "tags": "#patterns #newyear #quiz",
  "hook": [
   "FINISH THE",
-  "COUNTDOWN"
+  "PATTERN"
  ],
  "end": "WHICH ONE GOT YOU?",
  "end_icon": "fireworks",
