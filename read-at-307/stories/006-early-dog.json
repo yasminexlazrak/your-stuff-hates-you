@@ -1,0 +1,103 @@
+{
+ "title": "The dog walker sent me a cute photo. My dog is next to me.",
+ "description": "Would you open that door?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #scarystories",
+ "music": "creepy",
+ "threads": [
+  {
+   "name": "Megan (Dog Walker)",
+   "voices": {
+    "them": [
+     "june",
+     1.06
+    ],
+    "me": [
+     "cole",
+     1.06
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Biscuit had the best walk today!"
+    ],
+    [
+     "me",
+     "Megan, Biscuit is next to me"
+    ],
+    [
+     "them",
+     "Haha, no. I'm holding his leash"
+    ],
+    [
+     "me",
+     "I'm petting him right now"
+    ],
+    [
+     "them",
+     "Red collar? White front paw?"
+    ],
+    [
+     "me",
+     "Yes. That's what mine has too"
+    ],
+    [
+     "them",
+     "I picked him up at noon. From your yard"
+    ],
+    [
+     "me",
+     "I let mine in at 12:30",
+     "I let mine in at twelve thirty."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "Is he doing anything weird?"
+    ],
+    [
+     "me",
+     "No. He's just staring at the door"
+    ],
+    [
+     "them",
+     "Say his name"
+    ],
+    [
+     "me",
+     "He didn't look up"
+    ],
+    [
+     "them",
+     "Mine did. From out here."
+    ],
+    [
+     "me",
+     "So what did I let in?"
+    ],
+    [
+     "them",
+     "I don't know. But don't open this door"
+    ],
+    [
+     "me",
+     "Why? You have my real dog"
+    ],
+    [
+     "them",
+     "Because he's wagging his tail at someone inside."
+    ],
+    [
+     "them",
+     "And I'm looking through the window."
+    ],
+    [
+     "them",
+     "You're not in there."
+    ]
+   ]
+  }
+ ]
+}

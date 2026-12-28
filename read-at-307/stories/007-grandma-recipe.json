@@ -1,0 +1,107 @@
+{
+ "title": "My grandma said my pie was terrible. She lives 900 miles away.",
+ "description": "Who taught you to cook?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #storytime",
+ "music": "sneaky",
+ "threads": [
+  {
+   "name": "Grandma Rosa",
+   "voices": {
+    "them": [
+     "mia",
+     1.02
+    ],
+    "me": [
+     "drew",
+     1.05
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Last step. Put the pie on the windowsill."
+    ],
+    [
+     "me",
+     "Grandma, we're only on step 4",
+     "Grandma, we're only on step four."
+    ],
+    [
+     "them",
+     "I know. We're skipping ahead"
+    ],
+    [
+     "me",
+     "I haven't even made the crust"
+    ],
+    [
+     "them",
+     "Yes you did. Tuesday. It was terrible"
+    ],
+    [
+     "me",
+     "How do you know it was terrible?"
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "Mr. Bell next door told me"
+    ],
+    [
+     "me",
+     "You live 900 miles away",
+     "You live nine hundred miles away."
+    ],
+    [
+     "me",
+     "How do you know my neighbor?"
+    ],
+    [
+     "them",
+     "He's a widower. He can't cook either"
+    ],
+    [
+     "me",
+     "Grandma, what did you do"
+    ],
+    [
+     "them",
+     "I gave him the other half of the recipe"
+    ],
+    [
+     "me",
+     "That's why I have no filling??",
+     "That's why I have no filling?"
+    ],
+    [
+     "them",
+     "And why he has no crust"
+    ],
+    [
+     "me",
+     "You're setting me up with my neighbor?"
+    ],
+    [
+     "them",
+     "He's 78, sweetheart. Don't be silly",
+     "He's seventy eight, sweetheart. Don't be silly."
+    ],
+    [
+     "me",
+     "Then who is the pie for?"
+    ],
+    [
+     "them",
+     "Me. I land at 6. Wear something nice",
+     "Me. I land at six. Wear something nice."
+    ],
+    [
+     "them",
+     "You're my ride to the date."
+    ]
+   ]
+  }
+ ]
+}

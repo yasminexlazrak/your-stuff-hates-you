@@ -9,3 +9,4 @@ Stories already on the channel. Never reuse these ideas.
 | 002 | The cabin host asked if all five of us were enjoying the stay. I came alone. | scheduled 2026-12-27 5:00 PM | https://youtube.com/shorts/nvQOmpkvzfA |
 | 003 | My sister asked to borrow my wedding dress. On my wedding day. | scheduled 2026-12-27 11:00 PM | on channel |
 | 005 | My landlord raised my rent. I bought the building yesterday. | scheduled 2026-12-28 5:00 PM | https://youtube.com/shorts/16jHL5weZFI |
+| 004 | The elevator company told me not to get off at 13. We don't have a 13. | scheduled 2026-12-28 11:00 PM | https://youtube.com/shorts/xboW35cdjb0 |
