@@ -1,6 +1,6 @@
-"""Glow Guess maker.  python3 make.py episodes/NNN-slug.json [check | preview 3,20,45]
+"""Glow Guess maker.  python3 make.py episodes/NNN-slug.json [check | voice | preview 3,20,45]
 Reads one episode file, checks it, and renders videos/NNN-slug.mp4 (plus a thumbnail for long ones)."""
-import sys,json,os,glob,re
+import sys,json,os,glob,re,speak
 from games import *
 E=json.load(open(sys.argv[1])); ID=os.path.basename(sys.argv[1])[:-5]; LONG=E['shape']=='long'; RAIN=E.get('rain',["star","red-heart","doughnut","rocket","pizza","unicorn","rainbow","lollipop","crown","gem-stone","party-popper","strawberry"])
 def answers(ep):
@@ -43,24 +43,36 @@ if bad: print('FIX THESE:\n'+'\n'.join(bad)); sys.exit(1)
 if len(sys.argv)>2 and sys.argv[2]=='check': print('ok',len(answers(E)),'puzzles'); sys.exit()
 def rain(s,fr,t):
     for i in range(14): u=(i*.618%1); x=(u*.30 if i%2 else 1-u*.30)*s.W; y=((i*.37+t*.16*(1+(i%3)*.3))%1.25-.12)*s.H; put(fr,s.E(RAIN[i%len(RAIN)],120),x,y,1,.95,rot=25*math.sin(t*1.6+i))
+def vo(s,at,*texts):
+    """The host says the first clear wording at that second. Returns when it ends."""
+    w,y=speak.best(*texts); s.vo.append((at,y)); said.append((round(at,1),w)); return at+len(y)/speak.SR
+said=[]; SPOT=['There it is!','Did you spot it?','Right there!']
 def scene(s,r,q,l,n):
-    k=r['type']; pal=r.get('pal','candy'); T=q[-1] if k not in('memory','math') else None
-    if k=='rebus': s.rebus(q[0],q[1],q[2],l,n,pal,1.8 if LONG else 1.4)
-    elif k=='odd': s.odd(q[0],q[1],q[2],q[3],q[4],l,n,pal,2.0 if LONG else 1.5)
-    elif k=='memory': s.memory(q[0],q[1],l if LONG else '',n if LONG else '',pal,q[2],q[3],2.0 if LONG else 1.5)
-    elif k=='math': s.math(q[0],str(q[1]),q[2],l,n,pal)
-    elif k=='next': s.next(q[0],q[1],q[2],q[3],l,n,pal)
-    elif k=='count': s.count(q[0],q[1],q[2],q[3],q[4],q[5],l,n,pal)
+    k=r['type']; pal=r.get('pal','candy'); t0=s.t; rev={'rebus':1.8 if LONG else 1.4,'odd':2.0 if LONG else 1.5,'memory':2.0 if LONG else 1.5,'math':2.2,'next':2.0,'count':2.4,'shadow':1.9,'pick':.35}[k]
+    T=q[2]+q[3] if k=='memory' else q[2] if k=='math' else q[-1]; m=int(n.split()[0]); low=lambda x:speak.nice(x)[:-1].lower()
+    if k=='pick': vo(s,t0+.25,speak.nice(q[1])[:-1]+', or '+low(q[3])+'?')
+    if k=='count': vo(s,t0+.15,f'How many {speak.many(q[0])}?',f'Count the {speak.many(q[0])}!')
+    if k=='memory': vo(s,t0+.15,'Remember these!'); vo(s,t0+q[2]+.1,"What's missing?")
+    A={'rebus':lambda:(speak.nice(q[0]),f'The answer is {low(q[0])}.',f"It's {low(q[0])}!"),'shadow':lambda:(f"It's {speak.an(low(q[1]))}!",f'That is {speak.an(low(q[1]))}!',f'The answer is {low(q[1])}.'),'odd':lambda:(SPOT[m%3],),
+       'memory':lambda:(lambda x:(f"It's the {x}!",f'The {x} is gone!',f'The answer is {x}.'))(q[0][q[1]].replace('-face','').replace('-',' ')),'math':lambda:(f'The answer is {speak.num(q[1])}.',f"It's {speak.num(q[1])}!"),'next':lambda:(f"The answer is {'ABC'[q[2]]}.",f"It's {'ABC'[q[2]]}!"),
+       'count':lambda:(f'There are {speak.num(q[2])} {speak.many(q[0])}!',f'{speak.num(q[2]).capitalize()} {speak.many(q[0])}!',f'The answer is {speak.num(q[2])}.')}.get(k)
+    if A: rev=max(rev,vo(s,t0+T+.22,*A())-t0-T+.3)
+    if k=='rebus': s.rebus(q[0],q[1],q[2],l,n,pal,rev)
+    elif k=='odd': s.odd(q[0],q[1],q[2],q[3],q[4],l,n,pal,rev)
+    elif k=='memory': s.memory(q[0],q[1],l if LONG else '',n if LONG else '',pal,q[2],q[3],rev)
+    elif k=='math': s.math(q[0],str(q[1]),q[2],l,n,pal,rev)
+    elif k=='next': s.next(q[0],q[1],q[2],q[3],l,n,pal,rev)
+    elif k=='count': s.count(q[0],q[1],q[2],q[3],q[4],q[5],l,n,pal,rev)
     elif k=='pick': s.pick(q[0],q[1],q[2],q[3],q[4],l,n,pal)
-    elif k=='shadow': s.shadow(q[0],q[1],q[2],l,n,pal)
+    elif k=='shadow': s.shadow(q[0],q[1],q[2],l,n,pal,rev)
 with Maker() as m:
     s=Games(*((1920,1080) if LONG else (1080,1920)),m); W,H=s.W,s.H; tot=len(answers(E)); n=0; songs=[(0,0)]; chap=[]; a,b=E['hook'][:2]
     if LONG:
         A=s.big(a,150,INK); B=s.big(b,280,INK); Cc=s.pill(E['hook'][2],74,'grape')
         def op(fr,t): rain(s,fr,t); put(fr,A,W/2,H*.25,back(t/.35)*s.fit(A,W*.9)); put(fr,B,W/2,H*.52,back((t-.25)/.4)*(1+.03*math.sin(t*6))*s.fit(B,W*.9)); put(fr,Cc,W/2,H*.82,back((t-.6)/.4))
-        s.add(3.8,'candy',op,[(0,'intro',1)]); chap.append((0,E['title']))
+        d0=max(3.8,vo(s,.5,speak.nice(a)+' '+speak.nice(b),speak.nice(b))+.4); s.add(d0,'candy',op,[(0,'intro',1)]); chap.append((0,E['title']))
     else:
-        A=s.big(a,150,INK); B=s.big(b,190,INK); ic=E['rounds'][0]['icons'][:4]; du=1.8
+        A=s.big(a,150,INK); B=s.big(b,190,INK); ic=E['rounds'][0]['icons'][:4]; du=max(1.8,vo(s,.1,E.get('say_hook') or speak.nice(a+' '+b))+.3)
         def hk(fr,t):
             o=1-ease((t-du+.2)/.2)
             for i,x in enumerate(ic): put(fr,s.E(x,300),W*(.27 if i%2==0 else .73),H*(.24 if i<2 else .72)+14*math.sin(t*6+i),(.85+.15*back(t/.3))*o,rot=9*math.sin(t*5+i))
@@ -69,22 +81,24 @@ with Maker() as m:
     for i,r in enumerate(E['rounds']):
         if LONG:
             if i: songs.append((s.t,i%3))
-            no='FINAL ROUND' if i==len(E['rounds'])-1 else f'ROUND {i+1}'; chap.append((s.t,f'{no.title()}: {r["title"].title()}')); s.intro(no,r['title'],r['sub'],r.get('pal','candy'),r['icons'],2.8)
+            no='FINAL ROUND' if i==len(E['rounds'])-1 else f'ROUND {i+1}'; chap.append((s.t,f'{no.title()}: {r["title"].title()}')); s.intro(no,r['title'],r['sub'],r.get('pal','candy'),r['icons'],max(2.8,vo(s,s.t+.3,speak.nice(no)[:-1]+'. '+speak.nice(r['title']),speak.nice(r['title']))-s.t+.4))
         for q in r['items']: n+=1; scene(s,r,q,r['label'],f'{n} / {tot}')
     if LONG:
         T1=s.big('WHAT DID YOU SCORE?',140,INK); c=[0,tot//3,2*tot//3,tot-4]; rk=E.get('ranks',['WARMING UP','SHARP','EMOJI GENIUS','LEGEND']); Rw=[(s.pill(f'{c[i]+(i>0)} - {(c+[tot])[i+1]}   {rk[i]}',84,'candy'),e) for i,e in enumerate(('fire','eyes','brain','crown'))]; songs.append((s.t,0))
         def sc(fr,t):
             put(fr,T1,W/2,H*.13,back(t/.35))
             for i,(p,e) in enumerate(Rw): z=back((t-.5-i*.35)/.35); put(fr,p,W/2+60,H*(.33+i*.17),z); put(fr,s.E(e,170),W/2+60-(p.shape[1]-92)/2-90,H*(.33+i*.17),z,rot=6*math.sin(t*4+i))
-        s.add(6,'gold',sc,[(0,'win',1)]+[(.5+i*.35,'pop',.7) for i in range(4)]); E1=s.big('COMMENT YOUR SCORE!',120,INK); E2=s.pill('NEW GAMES EVERY DAY',70,'grape')
+        vo(s,s.t+.3,'What did you score?'); s.add(6,'gold',sc,[(0,'win',1)]+[(.5+i*.35,'pop',.7) for i in range(4)]); E1=s.big('COMMENT YOUR SCORE!',120,INK); E2=s.pill('NEW GAMES EVERY DAY',70,'grape')
         def en(fr,t): rain(s,fr,t); put(fr,E1,W/2,H*.14,back(t/.35)); put(fr,E2,W/2,H*.90,back((t-.3)/.35))
-        s.add(9,'candy',en,[(0,'whoosh',.8)])
+        vo(s,s.t+.3,'Comment your score!','Tell me your score!'); s.add(9,'candy',en,[(0,'whoosh',.8)])
     else:
         A2=s.big(E['end'],120,INK); B2=s.pill('NEW GAMES EVERY DAY',72,'candy')
         def en(fr,t): put(fr,s.E(E.get('end_icon','trophy'),420),W/2,H*.30,back(t/.35),rot=6*math.sin(t*5)); put(fr,A2,W/2,H*.50,back((t-.1)/.35)*s.fit(A2,W*.92)); put(fr,B2,W/2,H*.62,back((t-.25)/.35))
-        s.add(2.0,'candy',en,[(0,'win',1)])
+        s.add(max(2.0,vo(s,s.t+.2,speak.nice(E['end']))-s.t+.4),'candy',en,[(0,'win',1)])
     print(ID,round(s.t,1),'seconds',tot,'puzzles')
     if LONG: open(f'episodes/{ID}.chapters.txt','w').write('\n'.join(f'{int(t)//60}:{int(t)%60:02d} {x}' for t,x in chap)+'\n')
+    if sys.argv[2:]==['voice']:
+        [print(*x) for x in said]; [audio.make_song(ID+str(k),f'song{k}.wav') for k in range(3 if LONG else 1)]; s.render(ID,songs,sound=True); print('sound in',ID+'.wav'); sys.exit()
     if len(sys.argv)>2: s.render(ID,songs,preview=[float(x) for x in sys.argv[3].split(',')]); sys.exit()
     os.makedirs('videos',exist_ok=True)
     for k in range(3 if LONG else 1): audio.make_song(ID+str(k),f'song{k}.wav')

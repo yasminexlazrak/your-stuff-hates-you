@@ -54,7 +54,7 @@ class Conf:
             a=ph+sp*t; w=z*abs(math.cos(a*1.3))+2; box=cv2.boxPoints(((px,py),(w,z*.62),math.degrees(a))).astype(int); cv2.fillConvexPoly(fr,box,c,cv2.LINE_AA)
 class Show:
     """Queue scenes, then render. Works for landscape and vertical."""
-    def __init__(s,W,H,m): s.W,s.H,s.m=W,H,m; s.V=H>W; s.sc=[]; s.sfx=[]; s.t=0; s.sp={}
+    def __init__(s,W,H,m): s.W,s.H,s.m=W,H,m; s.V=H>W; s.sc=[]; s.sfx=[]; s.vo=[]; s.t=0; s.sp={}
     def E(s,n,px):
         k=('e',n,px)
         if k not in s.sp: s.sp[k]=load(s.m.emoji(n),px/420)
@@ -132,7 +132,7 @@ class Show:
             elif rv<0: s.timer(fr,u,T,ty,1100 if not s.V else 760)
             else: put(fr,mi,W/2,cy-10,back(rv/.35)*(1+.04*math.sin(rv*9))); C.draw(fr,rv); put(fr,name,W/2,ty+10,back((rv-.08)/.32)*s.fit(name,W*.88))
         s.add(D,pal,d,[(0,'whoosh',.7)]+[(.08+i*.05,'pop',.35) for i in range(n)]+[(look,'whoosh',.9)]+[(look+a,b,g) for a,b,g in s.ticks(T)]+[(look+T,'ding',1)])
-    def render(s,out,songs,vol=.42,preview=None):
+    def render(s,out,songs,vol=.42,preview=None,sound=False):
         """songs: list of (start_time, song index)"""
         W,H=s.W,s.H; N=sum(n for n,_,_ in s.sc)
         if preview:
@@ -142,6 +142,7 @@ class Show:
                     if tt<(a+n)/FPS: fr=cv2.resize(background(pal,W,H,1)[0],(W,H)); dr(fr,tt-a/FPS); cv2.imwrite(f'pv_{os.path.basename(out)}_{i}.jpg',fr[:,:,::-1]); break
                     a+=n
             return
+        if sound: s.mixdown(out,songs,vol,N); return
         dm=np.zeros((H,W,3),'uint8')
         for n,_,dr in s.sc:                       # draw a few moments of every scene once, so all art is loaded before forking
             for k in list(range(0,n,14))+[n-1]: dr(dm,k/FPS)
@@ -167,12 +168,18 @@ class Show:
                 run[pid]=gi
             pid,st=os.wait(); gi=run.pop(pid); assert st==0,gi; print('part',gi,'done',flush=True)
         open('l.txt','w').write(''.join(f"file 'part_{os.path.basename(out)}_{g:02d}.mp4'\n" for g in range(len(groups))))
+        s.mixdown(out,songs,vol,N)
+        subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','l.txt','-i',out+'.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=0.80:level=disabled,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out+'.tmp.mp4'],check=True); os.replace(out+'.tmp.mp4',out)
+        print('saved',out,round(N/FPS,1),'s')
+    def mixdown(s,out,songs,vol,N):
         import soundfile as sf
         SR=audio.SR; mix=np.zeros((int(N/FPS*SR)+SR*3,2),'float32'); ends=[a for a,_ in songs[1:]]+[N/FPS]
         for (a,k),b in zip(songs,ends):
             x=sf.read(f'song{k}.wav',dtype='float32')[0]; n=int((b-a)*SR); y=np.resize(x,(n,2)).copy(); q=int(.35*SR); y[:q]*=np.linspace(0,1,q)[:,None]; y[-q:]*=np.linspace(1,0,q)[:,None]; i=int(a*SR); mix[i:i+n]+=y*vol
         F=audio.fx()
         for t,k,g in s.sfx: i=int(t*SR); x=F[k]*g; mix[i:i+len(x)]+=x[:len(mix)-i,None]
+        VO=np.zeros(len(mix),'float32')           # the host's voice; music and effects dip under it
+        for t,y in s.vo: i=int(t*SR); y=y[:len(VO)-i]; VO[i:i+len(y)]+=y
+        if s.vo:
+            w=int(.12*SR); on=np.convolve(np.abs(VO[::100])>.01,np.ones(w//50),'same')>0; g=np.convolve(np.where(on,.25,1.0),np.ones(w//100)/(w//100),'same'); g[:w//100]=np.where(on[:w//100],.25,1); mix*=np.interp(np.arange(len(mix)),np.arange(len(g))*100,g).astype('float32')[:,None]; mix+=VO[:,None]*2.3
         mix=np.tanh(mix*1.1)[:int(N/FPS*SR)]; sf.write(out+'.wav',mix,SR)
-        subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','l.txt','-i',out+'.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=0.80:level=disabled,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out+'.tmp.mp4'],check=True); os.replace(out+'.tmp.mp4',out)
-        print('saved',out,round(N/FPS,1),'s')
