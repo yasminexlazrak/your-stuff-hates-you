@@ -12,3 +12,7 @@
 | 010 | Would You Rather? Number 7 Is the Hardest. | scheduled 2026-12-28 6:00 PM | https://youtube.com/shorts/HvM6gyjGeEQ |
 | 011 | 7 Foods, 14 Emojis. Can You Name Them All? | scheduled 2026-12-28 9:00 PM | https://youtube.com/shorts/HOz4osuodX4 |
 | 012 | 43 Animal Emoji Puzzles That Get Harder Fast (long) | scheduled 2026-12-28 7:00 PM | https://youtu.be/sGT90P8nan4 |
+| 013 | Count the Balloons. Level 4 Gets Messy. | scheduled 2026-12-29 3:00 PM | https://youtube.com/shorts/zGhZEtZ4cIg |
+| 014 | Guess the Emoji From Its Shadow. 7 Levels. | scheduled 2026-12-29 6:00 PM | https://youtube.com/shorts/Z41tB1r0PuI |
+| 015 | 5 New Year Patterns. Can You Finish Them? | scheduled 2026-12-29 9:00 PM | https://youtube.com/shorts/svZK9LazLtU |
+| 016 | 42 New Year Puzzles to Finish Before Midnight (long) | scheduled 2026-12-29 7:00 PM | https://youtu.be/ZtpjY773hcg |
