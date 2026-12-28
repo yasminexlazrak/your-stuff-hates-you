@@ -17,3 +17,4 @@ If the date is already full in POSTED.md or Studio, prepare the next date instea
 - Write the day's stories in one go, preview each once, fix once, render once. No web research, no extra agents, no long write-ups.
 - Before writing, read the newest entry in ../reports/STATS.json and lean toward what gets the most views: hook, theme, title style.
 - Shorts at 5:00 PM and 11:00 PM. A long video goes at 9:30 PM.
+- If Studio says "no permission" and the account chooser doesn't help: on youtube.com click the avatar, "Switch account", "Read at 3:07", then open Studio again (worked 2026-12-28).
