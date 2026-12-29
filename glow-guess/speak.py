@@ -12,12 +12,13 @@ def nice(t):
 def many(n):
     n=n.replace('-face','').replace('-',' ')
     if n.endswith('fish') or n in('sheep','deer','squid','shrimp'): return n
-    if n in('goose','mouse'): return {'goose':'geese','mouse':'mice'}[n]
+    irr={'goose':'geese','mouse':'mice','luggage':'suitcases','bus':'buses','minibus':'minibuses','cactus':'cactuses','octopus':'octopuses'}
+    if n in irr: return irr[n]
     if n.endswith('s') and not n.endswith('ss'): return n
     if n=='wolf': return 'wolves'
     if n.endswith('man'): return n[:-3]+'men'
     return n[:-1]+'ies' if n[-1]=='y' and n[-2] not in 'aeiou' else n+'es' if n.endswith(('ss','sh','ch','x')) else n+'s'
-def an(x): return x if x.endswith('s') and not x.endswith('ss') else ('an ' if x[0] in 'aeiou' else 'a ')+x
+def an(x): return x if x.endswith('s') and not x.endswith(('ss','us')) else ('an ' if x[0] in 'aeiou' else 'a ')+x
 def best(*texts):
     """Says the first wording that the speech recogniser hears correctly. Returns (words, sound)."""
     for t in texts:

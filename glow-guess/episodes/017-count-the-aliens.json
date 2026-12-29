@@ -1,0 +1,75 @@
+{
+ "shape": "short",
+ "title": "How Many Aliens? Level 4 Is a Full Invasion.",
+ "description": "Four trips through space, one timer each.\nHow far did you get before you lost count?",
+ "tags": "#countingchallenge #space #braingames",
+ "hook": [
+  "COUNT THE",
+  "ALIENS!"
+ ],
+ "end": "DID YOU COUNT THEM ALL?",
+ "end_icon": "alien",
+ "rounds": [
+  {
+   "type": "count",
+   "pal": "grape",
+   "label": "COUNT IN SPACE",
+   "icons": [
+    "alien",
+    "rocket",
+    "flying-saucer",
+    "ringed-planet"
+   ],
+   "items": [
+    [
+     "rocket",
+     [
+      "glowing-star",
+      "full-moon"
+     ],
+     5,
+     4,
+     5,
+     4.5
+    ],
+    [
+     "ringed-planet",
+     [
+      "globe-showing-americas",
+      "full-moon",
+      "sun"
+     ],
+     8,
+     5,
+     6,
+     5.5
+    ],
+    [
+     "flying-saucer",
+     [
+      "satellite",
+      "comet",
+      "rocket"
+     ],
+     11,
+     6,
+     7,
+     7
+    ],
+    [
+     "alien",
+     [
+      "alien-monster",
+      "robot",
+      "astronaut",
+      "new-moon-face"
+     ],
+     15,
+     7,
+     8,
+     9
+    ]
+   ]
+  }
+ ]
+}

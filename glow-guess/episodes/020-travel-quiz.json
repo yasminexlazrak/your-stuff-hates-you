@@ -1,0 +1,485 @@
+{
+ "shape": "long",
+ "title": "41 Travel Puzzles to Solve Before You Land",
+ "description": "6 rounds for people who would rather be on a trip: travel words, shadows, memory, counting, odd one out and sayings. Keep count and comment your score!",
+ "tags": "#emojiquiz #travel #braingames",
+ "rain": [
+  "airplane",
+  "luggage",
+  "palm-tree",
+  "camera",
+  "compass",
+  "sailboat",
+  "world-map",
+  "sunglasses",
+  "ship",
+  "tent",
+  "coconut",
+  "sun"
+ ],
+ "ranks": [
+  "STILL PACKING",
+  "WINDOW SEAT",
+  "GLOBETROTTER",
+  "PILOT"
+ ],
+ "hook": [
+  "BEFORE YOU LAND",
+  "TRAVEL QUIZ",
+  "6 ROUNDS  •  41 PUZZLES"
+ ],
+ "rounds": [
+  {
+   "type": "rebus",
+   "title": "PACK YOUR BAGS",
+   "sub": "Two emojis make one travel word",
+   "pal": "candy",
+   "label": "ROUND 1  EASY",
+   "icons": [
+    "luggage",
+    "sunglasses",
+    "camping",
+    "beach-with-umbrella",
+    "camera",
+    "sun"
+   ],
+   "items": [
+    [
+     "CAMPFIRE",
+     [
+      "camping",
+      "fire"
+     ],
+     4.5
+    ],
+    [
+     "HOUSEBOAT",
+     [
+      "house",
+      "sailboat"
+     ],
+     4.5
+    ],
+    [
+     "SUNBURN",
+     [
+      "sun",
+      "fire"
+     ],
+     4.5
+    ],
+    [
+     "BEACH BALL",
+     [
+      "beach-with-umbrella",
+      "volleyball"
+     ],
+     4.5
+    ],
+    [
+     "SLEEPING BAG",
+     [
+      "sleeping-face",
+      "handbag"
+     ],
+     4.5
+    ],
+    [
+     "SANDCASTLE",
+     [
+      "desert",
+      "castle"
+     ],
+     5
+    ],
+    [
+     "WATERFALL",
+     [
+      "droplet",
+      "fallen-leaf"
+     ],
+     5
+    ],
+    [
+     "SUNSCREEN",
+     [
+      "sun",
+      "television"
+     ],
+     5
+    ]
+   ]
+  },
+  {
+   "type": "shadow",
+   "title": "WINDOW SEAT SHADOWS",
+   "sub": "Name it from the shape",
+   "pal": "ocean",
+   "label": "ROUND 2  SHADOWS",
+   "icons": [
+    "flashlight",
+    "eyes",
+    "world-map",
+    "camera"
+   ],
+   "items": [
+    [
+     "palm-tree",
+     "PALM TREE",
+     4
+    ],
+    [
+     "helicopter",
+     "HELICOPTER",
+     4
+    ],
+    [
+     "sailboat",
+     "SAILBOAT",
+     4
+    ],
+    [
+     "cactus",
+     "CACTUS",
+     4
+    ],
+    [
+     "bicycle",
+     "BICYCLE",
+     4.5
+    ],
+    [
+     "ferris-wheel",
+     "FERRIS WHEEL",
+     5
+    ],
+    [
+     "carousel-horse",
+     "CAROUSEL HORSE",
+     5.5
+    ]
+   ]
+  },
+  {
+   "type": "memory",
+   "title": "LOST LUGGAGE",
+   "sub": "One thing disappears",
+   "pal": "berry",
+   "label": "ROUND 3  MEMORY",
+   "icons": [
+    "luggage",
+    "passport-control",
+    "baggage-claim",
+    "umbrella",
+    "backpack"
+   ],
+   "items": [
+    [
+     [
+      "luggage",
+      "umbrella",
+      "camera",
+      "sunglasses"
+     ],
+     1,
+     3.5,
+     4
+    ],
+    [
+     [
+      "toothbrush",
+      "soap",
+      "sponge",
+      "lotion-bottle",
+      "razor"
+     ],
+     3,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "socks",
+      "jeans",
+      "t-shirt",
+      "scarf",
+      "gloves",
+      "bikini"
+     ],
+     4,
+     4,
+     5
+    ],
+    [
+     [
+      "taco",
+      "sushi",
+      "croissant",
+      "pizza",
+      "dumpling",
+      "pretzel"
+     ],
+     2,
+     4,
+     5
+    ],
+    [
+     [
+      "tent",
+      "hiking-boot",
+      "flashlight",
+      "compass",
+      "canoe",
+      "backpack",
+      "axe"
+     ],
+     5,
+     4,
+     5.5
+    ],
+    [
+     [
+      "ticket",
+      "world-map",
+      "key",
+      "credit-card",
+      "open-book",
+      "headphone",
+      "pill",
+      "watch"
+     ],
+     3,
+     4.5,
+     6
+    ]
+   ]
+  },
+  {
+   "type": "count",
+   "title": "RUSH HOUR",
+   "sub": "How many can you find?",
+   "pal": "lime",
+   "label": "ROUND 4  COUNT FAST",
+   "icons": [
+    "taxi",
+    "airplane",
+    "bus",
+    "airplane",
+    "taxi"
+   ],
+   "items": [
+    [
+     "luggage",
+     [
+      "handbag",
+      "backpack"
+     ],
+     6,
+     7,
+     3,
+     5
+    ],
+    [
+     "taxi",
+     [
+      "automobile",
+      "police-car"
+     ],
+     8,
+     8,
+     3,
+     5.5
+    ],
+    [
+     "airplane",
+     [
+      "rocket",
+      "helicopter",
+      "kite"
+     ],
+     9,
+     8,
+     4,
+     6.5
+    ],
+    [
+     "camera",
+     [
+      "video-camera",
+      "mobile-phone",
+      "radio"
+     ],
+     10,
+     9,
+     4,
+     7
+    ],
+    [
+     "bus",
+     [
+      "ambulance",
+      "delivery-truck",
+      "minibus"
+     ],
+     11,
+     10,
+     4,
+     8
+    ],
+    [
+     "coconut",
+     [
+      "kiwi-fruit",
+      "chestnut",
+      "potato",
+      "brown-mushroom"
+     ],
+     13,
+     10,
+     5,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "odd",
+   "title": "ODD ONE OUT",
+   "sub": "One of them is different",
+   "pal": "sunset",
+   "label": "ROUND 5  SHARP EYES",
+   "icons": [
+    "sunrise",
+    "sunrise",
+    "sunset",
+    "sunrise",
+    "sunrise"
+   ],
+   "items": [
+    [
+     "airplane",
+     "helicopter",
+     6,
+     3,
+     4.5
+    ],
+    [
+     "snow-capped-mountain",
+     "volcano",
+     7,
+     4,
+     5
+    ],
+    [
+     "locomotive",
+     "tractor",
+     7,
+     4,
+     5
+    ],
+    [
+     "tram",
+     "train",
+     8,
+     4,
+     6
+    ],
+    [
+     "airplane-departure",
+     "airplane-arrival",
+     9,
+     4,
+     7
+    ],
+    [
+     "five-oclock",
+     "four-oclock",
+     10,
+     5,
+     8.5
+    ]
+   ]
+  },
+  {
+   "type": "rebus",
+   "title": "SAY THE SAYING",
+   "sub": "A phrase hidden in emojis",
+   "pal": "grape",
+   "label": "FINAL ROUND  HARD",
+   "icons": [
+    "train",
+    "thought-balloon",
+    "bucket",
+    "bed",
+    "snail"
+   ],
+   "items": [
+    [
+     "SEASICK",
+     [
+      "water-wave",
+      "nauseated-face"
+     ],
+     5.5
+    ],
+    [
+     "ROAD RAGE",
+     [
+      "motorway",
+      "pouting-face"
+     ],
+     5.5
+    ],
+    [
+     "BED AND BREAKFAST",
+     [
+      "bed",
+      "plus",
+      "pancakes"
+     ],
+     6
+    ],
+    [
+     "BUCKET LIST",
+     [
+      "bucket",
+      "clipboard"
+     ],
+     6
+    ],
+    [
+     "ROCK THE BOAT",
+     [
+      "rock",
+      "sailboat"
+     ],
+     6
+    ],
+    [
+     "JET LAG",
+     [
+      "airplane",
+      "snail"
+     ],
+     6.5
+    ],
+    [
+     "TRAIN OF THOUGHT",
+     [
+      "train",
+      "thought-balloon"
+     ],
+     6.5
+    ],
+    [
+     "RED EYE FLIGHT",
+     [
+      "red-circle",
+      "eye",
+      "airplane"
+     ],
+     7
+    ]
+   ]
+  }
+ ]
+}
