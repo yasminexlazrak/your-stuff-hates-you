@@ -6,3 +6,4 @@
 | 004 | POV: you're his phone and you're at 1% | scheduled 2026-12-27 8:00 PM | https://youtube.com/shorts/bZ0bHtCHUao |
 | 005 | POV: you're his stuff and he bought a donation box (long, 3:12) | scheduled 2026-12-27 5:00 PM | https://youtu.be/v1dmeYP922I |
 | 006 | POV: you're his Christmas tree and he'll do it this weekend | scheduled 2026-12-28 8:00 PM | https://youtube.com/shorts/IBj-No_lt2U |
+| 007 | POV: you're his laptop and he has 87 tabs open | scheduled 2026-12-29 8:00 PM | https://youtube.com/shorts/5VFNt4FdHyE |
