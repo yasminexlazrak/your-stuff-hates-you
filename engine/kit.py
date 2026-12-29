@@ -259,6 +259,75 @@ def xtree(c,x,y,s,t,m=0,look=(0,0),lid=.4,brow=0,wear='xmas',bare=0,bm=0,blook=(
     c.save(); c.translate(250,-200); c.rotate(sin(t*2.6)*.1); c.move_to(0,-22); c.line_to(0,72); c.set_source_rgb(*O); c.set_line_width(8); c.stroke(); rr(c,-20,58,40,26,6); fs(c,'e9d9a0',7)
     el(c,0,148,76,76); fs(c,'e2453c',10); c.save(); el(c,0,148,72,72); c.clip(); c.rectangle(-90,186,180,16); c.set_source_rgb(*hx('ffd23f')); c.fill(); el(c,-34,100,20,11); c.set_source_rgba(1,1,1,.55); c.fill(); c.restore()
     face(c,0,132,28,23,blook,blid,bm,32); c.restore(); c.restore()
+def tabicon(c,k,s=1):
+    """tiny picture for a tab: soup, shoe, note, mail, map"""
+    c.save(); c.scale(s,s)
+    if k=='soup':
+        for q in (-16,8): c.move_to(q,-30); c.curve_to(q-14,-44,q+16,-54,q,-70); c.set_source_rgb(*hx('8d95bd')); c.set_line_width(7); c.set_line_cap(1); c.stroke()
+        c.new_sub_path(); c.arc(0,-14,42,0,pi); c.close_path(); fs(c,'e2453c',7); el(c,0,-14,42,11); fs(c,'ffb347',6)
+    elif k=='shoe':
+        c.move_to(-60,-40); c.line_to(-14,-40); c.curve_to(0,-14,34,-10,60,2); c.curve_to(72,12,70,24,66,30); c.line_to(-62,30); c.close_path(); fs(c,'5cc8ff',7); rr(c,-68,22,140,20,9); fs(c,'ffffff',6)
+        for i in range(3): limb(c,[(-8+i*15,-24+i*7),(-20+i*15,-8+i*7)],'ffffff',5)
+    elif k=='note':
+        c.set_source_rgb(*O); c.set_line_width(9); c.move_to(-14,22); c.line_to(-14,-36); c.line_to(26,-46); c.line_to(26,12); c.stroke(); el(c,-25,24,15,11); c.fill(); el(c,15,14,15,11); c.fill()
+    elif k=='mail': rr(c,-38,-26,76,52,8); fs(c,'ffffff',7); c.move_to(-36,-22); c.line_to(0,6); c.line_to(36,-22); c.set_source_rgb(*O); c.set_line_width(7); c.stroke()
+    else: el(c,0,0,30,30); fs(c,'ffd23f',7)
+    c.restore()
+def tabshape(c,w,h):
+    c.move_to(-w/2-22,0); c.curve_to(-w/2,-4,-w/2,-h*.6,-w/2+8,-h+20); c.curve_to(-w/2+14,-h,-w/2+30,-h,-w/2+40,-h); c.line_to(w/2-40,-h); c.curve_to(w/2-30,-h,w/2-14,-h,w/2-8,-h+20); c.curve_to(w/2,-h*.6,w/2,-4,w/2+22,0); c.close_path()
+def tab(c,x,y,s,t,m=0,look=(0,0),lid=.2,brow=0,col='fff7e6',icon='soup',web=False,halo=False,arms=True,rot=0):
+    """one browser tab with a face, (x,y) = bottom middle"""
+    c.save(); c.translate(x,y); c.rotate(rot+sin(t*2+x)*.015); c.scale(s,s)
+    if arms:
+        for g in (-1,1): limb(c,[(g*60,-10),(g*62,46),(g*82,50)],col,16); limb(c,[(g*185,-90),(g*232,-50+sin(t*5+g)*8)],col,16)
+    tabshape(c,380,230); fs(c,col,11)
+    c.save(); c.translate(-118,-88); tabicon(c,icon,1.0); c.restore()
+    for g in (-1,1): c.move_to(152-13,-190-13*g); c.line_to(152+13,-190+13*g); c.set_source_rgb(*hx('8d95bd')); c.set_line_width(8); c.stroke()
+    face(c,35,-140,48,36,look,lid,m,50,brow)
+    if web:
+        c.set_source_rgba(.45,.45,.6,.75); c.set_line_width(4)
+        for a in (0,.5,1.05,1.57): c.move_to(-180,-222); c.line_to(-180+95*cos(a),-222+95*sin(a)); c.stroke()
+        for r in (35,62,88): c.new_sub_path(); c.arc(-180,-222,r,0,1.57); c.stroke()
+    if halo: el(c,0,-290+sin(t*3)*8,95,22); c.set_source_rgb(*O); c.set_line_width(26); c.stroke(); el(c,0,-290+sin(t*3)*8,95,22); c.set_source_rgb(*hx('ffe14d')); c.set_line_width(14); c.stroke()
+    c.restore()
+TC=('fff7e6','ffd1ec','c9f1ff','fff2a8','d6c9ff','c8f0c0')
+def laptop(c,x,y,s,t,m=0,look=(0,0),lid=.4,brow=0,tabs=12,n='87',hot=0,off=False,pop=0,shake=0):
+    """laptop with a face on its screen and tabs bursting out of the top. (x,y) = front edge on the desk. n = tab counter, hot 0..1 = red and steaming, pop 0..1 = a new tab growing on top."""
+    c.save(); c.translate(x+sin(t*70)*shake*6,y); c.scale(s,s)
+    if hot:
+        for i in range(6): p=(t*.9+i/6)%1; q=(-1 if i%2 else 1)*(360+40*p); el(c,q,-90-p*330,24+34*p,20+28*p); c.set_source_rgba(1,1,1,.5*(1-p)*hot); c.fill()
+    for r in (2,1,0):
+        k=tabs//3+(1 if r==1 else 0)
+        for i in range(k if tabs else 0):
+            q=(i-(k-1)/2)*(600/max(1,k)); c.save(); c.translate(q,-600-r*52); c.rotate((q/600)*.35*r+sin(t*3+i*2+r)*.02*(1+r)); tabshape(c,118,78); fs(c,TC[(i*2+r)%6],8); rr(c,-32,-46,44,12,6); c.set_source_rgba(.1,.09,.16,.3); c.fill(); c.restore()
+    if pop: c.save(); c.translate(0,-690); c.scale(pop,pop); tabshape(c,230,130); fs(c,'ff8a5c',10); txt(c,'NEW',0,-45,58,'ffffff',12); c.restore()
+    rr(c,-345,-610,690,480,34); fs(c,'8d95bd',12)
+    rr(c,-312,-578,624,408,18); fs(c,'10132a' if off else '3f6fd8',9)
+    if not off:
+        if hot: rr(c,-308,-574,616,400,16); c.set_source_rgba(1,.25,.15,.45*hot); c.fill()
+        c.save(); c.translate(236,-526); rr(c,-62,-34,124,68,30); fs(c,'ff4d4d',8); txt(c,n,0,2,52,'ffffff',0); c.restore()
+        face(c,0,-400,92,62,look,lid,m,86,brow)
+        if hot:
+            for i in range(2): p=(t*.8+i/2)%1; el(c,(-215,205)[i],-440+p*190,13,20); fs(c,'8fe0ff',6)
+    c.move_to(-345,-130); c.line_to(345,-130); c.line_to(430,-24); c.line_to(-430,-24); c.close_path(); fs(c,'c9ced8',12); rr(c,-436,-34,872,38,16); fs(c,'8d95bd',11)
+    for r in range(3):
+        for i in range(11): w=300+r*26; rr(c,-w+i*(2*w/11)+5,-116+r*22,2*w/11-10,14,4); c.set_source_rgb(*hx('3a3f5c')); c.fill()
+    c.restore()
+def desk(c,night=True):
+    """his desk at night: wall, lamp, mug, table"""
+    grad(c,'1d2a4d','3b4f80',0,FL); c.paint()
+    for i in range(6): c.set_source_rgba(1,1,1,.035); c.rectangle(i*200,0,90,FL); c.fill()
+    rr(c,90,700,250,150,8); fs(c,'8a5c3c',9)
+    for i,q in enumerate((108,146,196,232,270)): h=(110,128,96,120,104)[i]; rr(c,q,842-h,32,h,4); fs(c,('ff8a70','ffd166','7bdcb5','b79cff','ff9ecb')[i],6)
+    table(c,1500)
+def popup(c,x,y,w,ls,yes,no=None,sel=0):
+    """a pop-up window. sel 1 lights the last button."""
+    rr(c,x-w/2+10,y-150+12,w,300,24); c.set_source_rgba(0,0,0,.3); c.fill(); rr(c,x-w/2,y-150,w,300,24); fs(c,'ffffff',11); c.rectangle(x-w/2+5,y-104,w-10,8); c.set_source_rgb(*O); c.fill()
+    for i in range(3): el(c,x-w/2+36+i*34,y-127,10,10); c.set_source_rgb(*hx(('ff5a5f','ffd23f','7ed957')[i])); c.fill()
+    txt(c,ls,x,y-42,60,'1a1729',0); B_=[yes,no] if no else [yes]
+    for i,b in enumerate(B_):
+        q=x+(i-(len(B_)-1)/2)*w*.47; on=sel and i==len(B_)-1; rr(c,q-w*.21,y+30,w*.42,86,20); fs(c,'4f8f64' if on else 'dfe5ea',9); txt(c,b,q,y+75,42,'ffffff' if on else '1a1729',0)
+def cursor(c,x,y,s=1): c.save(); c.translate(x,y); c.scale(s,s); c.move_to(0,0); [c.line_to(*p) for p in ((0,92),(22,72),(40,108),(58,99),(42,65),(70,62))]; c.close_path(); fs(c,'ffffff',9); c.restore()
 def pov(ls):
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); c.select_font_face('Poppins',0,1); c.set_font_size(60); ws=[c.text_extents(l)[4] for l in ls]; sz=60*min(1,930/max(ws)); c.set_font_size(sz); lh=sz*1.62; y=235
     for i,l in enumerate(ls): w=c.text_extents(l)[4]; rr(c,W/2-w/2-30,y+i*lh,w+60,lh+(6 if i<len(ls)-1 else 0),24); c.set_source_rgb(1,1,1); c.fill()

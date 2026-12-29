@@ -4,7 +4,7 @@ import numpy as np, soundfile as sf, json, os
 from kokoro_onnx import Kokoro
 M=os.environ.get('YSH_MODELS','/tmp/ysh-models'); SR=24000
 BAG=('am_onyx',.95); SOCK=('am_puck',1.28); PHONE=('bf_emma',1.0); HUMAN=('am_michael',1.04)
-FRIDGE=('bm_george',.94); CHEESE=('am_puck',1.36); LEFTOVERS=('am_onyx',.88); CLOCK=('am_puck',1.12); CHARGER=('af_bella',1.1); BOX=('af_heart',1.12); OLDBOX=('bm_lewis',.84); OLDBOX2=('bf_isabella',.88); XTREE=('bf_alice',.93); BAUBLE=('am_liam',1.3)
+FRIDGE=('bm_george',.94); CHEESE=('am_puck',1.36); LEFTOVERS=('am_onyx',.88); CLOCK=('am_puck',1.12); CHARGER=('af_bella',1.1); BOX=('af_heart',1.12); OLDBOX=('bm_lewis',.84); OLDBOX2=('bf_isabella',.88); XTREE=('bf_alice',.93); BAUBLE=('am_liam',1.3); LAPTOP=('bm_fable',.96); TAB=('af_sky',1.3)
 def note(m,d,k=9,h=.4):
     q=np.arange(int(d*SR))/SR; w=2*np.pi*440*2**((m-69)/12)*q
     return (np.sin(w)+h*np.sin(2*w)+h*.4*np.sin(3*w))*np.exp(-q*k)*np.minimum(1,q*300)

@@ -12,3 +12,5 @@ Next ideas, best first. Remove one when it is used and add new ones.
 - The houseplant that has been "fine" for three weeks
 - The gift card in the drawer with $1.40 left
 - The spare key under the mat that everyone knows about
+- The smoke alarm chirping at 2 a.m. because it is lonely
+- The leftovers container whose lid left years ago
