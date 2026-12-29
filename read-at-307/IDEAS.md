@@ -1,15 +1,15 @@
 Next ideas, best first. Remove one when used, add new ones.
 - Your phone's own number texts you: "stop reading this out loud"
-- Mom texts "come downstairs", then a second text from Mom: "don't, I heard it too"
 - A wrong number keeps describing your kitchen, and is worried about you
 - Your smart doorbell sends a picture of you arriving home. You are already home.
 - Your future self texts lottery numbers, and asks you not to play them
-- A stranger returns your lost phone, and it has photos from next week
 - Your ex's new girlfriend texts to ask one question: "did he tell you about the basement too?"
-- The babysitting job pays triple, and the only rule is not to answer the baby monitor
 - The lost and found calls: they have your umbrella, your keys, and someone who says they came with you
 - Your dad texts from the garage about the surprise he's building. The surprise is for the person he thinks you are
 - The new neighbor asks you to turn the music down. Your apartment has been empty since May, says the lease
-- The hotel thanks you for extending your stay. You checked out on Sunday
 - Your brother asks for the wifi password, from a house you sold two years ago
-- The wedding photographer sends the photos and asks who the man in every picture is
+- The pharmacy says your prescription was picked up by you, ten minutes from now
+- Your late uncle's storage unit gets paid every month, and the manager says he pays in person
+- A coworker you've had lunch with for a year isn't in the company directory. You aren't either
+- The bakery asks what name to put on your cake. The order says "Welcome back"
+- A neighbor thanks you for watering their plants all summer. You thought they were at home

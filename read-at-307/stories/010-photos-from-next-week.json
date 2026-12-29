@@ -1,0 +1,856 @@
+{
+ "long": true,
+ "title": "A stranger returned my lost phone. It has photos from next week.",
+ "description": "Would you have gone to work on Thursday?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#textstory #storytime #scarystories",
+ "music": "tense",
+ "threads": [
+  {
+   "name": "Walt (Found My Phone)",
+   "voices": {
+    "them": [
+     "drew",
+     1.03
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Did you look at the photos on your phone yet?"
+    ],
+    [
+     "me",
+     "Walt? It's three in the morning"
+    ],
+    [
+     "them",
+     "Sorry. I couldn't sleep until I asked"
+    ],
+    [
+     "me",
+     "You found my phone. You gave it back. We're good"
+    ],
+    [
+     "them",
+     "I had to look through it to find your name"
+    ],
+    [
+     "me",
+     "Okay. That's fair"
+    ],
+    [
+     "them",
+     "Five of the photos are strange"
+    ],
+    [
+     "me",
+     "Strange how?"
+    ],
+    [
+     "them",
+     "They're from next week."
+    ],
+    [
+     "me",
+     "What do you mean, next week?"
+    ],
+    [
+     "them",
+     "Look at the dates. Monday to Friday"
+    ],
+    [
+     "me",
+     "..."
+    ],
+    [
+     "me",
+     "This is a glitch"
+    ],
+    [
+     "them",
+     "That's what I thought too"
+    ],
+    [
+     "me",
+     "The first one is my kitchen"
+    ],
+    [
+     "them",
+     "Is something wrong with it?"
+    ],
+    [
+     "me",
+     "The walls are yellow"
+    ],
+    [
+     "me",
+     "My walls are white, Walt."
+    ],
+    [
+     "them",
+     "What's in the second one?"
+    ],
+    [
+     "me",
+     "A dog on my couch. One ear up, one ear down"
+    ],
+    [
+     "them",
+     "Cute. What's his name?"
+    ],
+    [
+     "me",
+     "I don't have a dog!"
+    ],
+    [
+     "them",
+     "And the third?"
+    ],
+    [
+     "me",
+     "A note taped to my front door"
+    ],
+    [
+     "them",
+     "What does it say?"
+    ],
+    [
+     "me",
+     "It says, don't go to work"
+    ],
+    [
+     "me",
+     "Walt. That's my handwriting."
+    ],
+    [
+     "them",
+     "I'd look at Thursday, if I were you"
+    ],
+    [
+     "me",
+     "It's too dark. It's just dust and broken tiles"
+    ],
+    [
+     "me",
+     "Who are you?"
+    ],
+    [
+     "them",
+     "Just a man who found a phone on a bench"
+    ],
+    [
+     "me",
+     "Don't text me again"
+    ]
+   ]
+  },
+  {
+   "name": "Maya (Sister)",
+   "voices": {
+    "them": [
+     "june",
+     1.08
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Monday, 6:15 PM",
+     ""
+    ],
+    [
+     "them",
+     "Hey! When you get home, don't be mad"
+    ],
+    [
+     "me",
+     "Why would I be mad at you?"
+    ],
+    [
+     "them",
+     "I used my key. It's an early birthday present"
+    ],
+    [
+     "me",
+     "Maya, what did you do?"
+    ],
+    [
+     "them",
+     "You always said the kitchen was depressing"
+    ],
+    [
+     "me",
+     "Please don't say it"
+    ],
+    [
+     "them",
+     "So I painted it!"
+    ],
+    [
+     "me",
+     "What color?"
+    ],
+    [
+     "them",
+     "What color do you think?"
+    ],
+    [
+     "me",
+     "Yellow."
+    ],
+    [
+     "them",
+     "How did you know that?"
+    ],
+    [
+     "me",
+     "Did you put a photo on my phone?"
+    ],
+    [
+     "them",
+     "What photo? The paint is still wet"
+    ],
+    [
+     "me",
+     "Did you tell anyone about this?"
+    ],
+    [
+     "them",
+     "Who would I tell? It's a wall"
+    ],
+    [
+     "me",
+     "Something really weird is going on"
+    ],
+    [
+     "them",
+     "You hate it"
+    ],
+    [
+     "me",
+     "I don't hate it. I'm scared of it"
+    ],
+    [
+     "them",
+     "That's the worst review I've ever had"
+    ]
+   ],
+   "time": "6:15 PM"
+  },
+  {
+   "name": "Walt (Found My Phone)",
+   "voices": {
+    "them": [
+     "drew",
+     1.03
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Monday, 9:40 PM",
+     ""
+    ],
+    [
+     "me",
+     "The kitchen is yellow"
+    ],
+    [
+     "them",
+     "I thought you didn't want me to text you"
+    ],
+    [
+     "me",
+     "Did you do this?"
+    ],
+    [
+     "them",
+     "I'm 71, miss. I can't reach a ceiling",
+     "I'm seventy one, miss. I can't reach a ceiling."
+    ],
+    [
+     "me",
+     "Then how did you know?"
+    ],
+    [
+     "them",
+     "I didn't. The phone did"
+    ],
+    [
+     "me",
+     "Fine. Then I'll break it"
+    ],
+    [
+     "them",
+     "Break the phone?"
+    ],
+    [
+     "me",
+     "No. The week. I won't get a dog tomorrow"
+    ],
+    [
+     "them",
+     "That sounds like a good plan"
+    ],
+    [
+     "me",
+     "It's easy. You just don't get a dog"
+    ],
+    [
+     "them",
+     "I've met dogs. It's not always up to you"
+    ]
+   ],
+   "time": "9:40 PM"
+  },
+  {
+   "name": "Maya (Sister)",
+   "voices": {
+    "them": [
+     "june",
+     1.08
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Tuesday, 7:30 PM",
+     ""
+    ],
+    [
+     "them",
+     "Quick question. Totally random"
+    ],
+    [
+     "me",
+     "No dogs."
+    ],
+    [
+     "them",
+     "I didn't even say anything!"
+    ],
+    [
+     "me",
+     "Maya. No dogs. Not today"
+    ],
+    [
+     "them",
+     "He's only staying for one week"
+    ],
+    [
+     "me",
+     "Who is?"
+    ],
+    [
+     "them",
+     "The shelter was full. He's very polite"
+    ],
+    [
+     "me",
+     "Does he have one ear up and one ear down?"
+    ],
+    [
+     "them",
+     "Okay, now you're freaking me out"
+    ],
+    [
+     "me",
+     "Where is he right now?"
+    ],
+    [
+     "them",
+     "On your couch"
+    ],
+    [
+     "me",
+     "..."
+    ],
+    [
+     "them",
+     "His name is Pickle"
+    ],
+    [
+     "me",
+     "Of course his name is Pickle"
+    ],
+    [
+     "them",
+     "You sound weird. Are you okay?"
+    ],
+    [
+     "me",
+     "If I left a note on my door, would you see it?"
+    ],
+    [
+     "them",
+     "Probably. Why?"
+    ],
+    [
+     "me",
+     "No reason. Lock up when you leave"
+    ]
+   ],
+   "time": "7:30 PM"
+  },
+  {
+   "name": "Walt (Found My Phone)",
+   "voices": {
+    "them": [
+     "drew",
+     1.03
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Wednesday, 6:50 AM",
+     ""
+    ],
+    [
+     "me",
+     "The note is on my door."
+    ],
+    [
+     "them",
+     "What does it say?"
+    ],
+    [
+     "me",
+     "Don't go to work. Same tape, same paper"
+    ],
+    [
+     "me",
+     "I didn't write it, Walt"
+    ],
+    [
+     "them",
+     "But it's your handwriting"
+    ],
+    [
+     "me",
+     "Every letter. Even my weird letter G"
+    ],
+    [
+     "them",
+     "So what will you do?"
+    ],
+    [
+     "me",
+     "It's just a note. I have a meeting"
+    ],
+    [
+     "them",
+     "Look at Thursday again. Turn the brightness up"
+    ],
+    [
+     "me",
+     "Okay. It's a big room. The ceiling is on the floor"
+    ],
+    [
+     "them",
+     "Do you know the room?"
+    ],
+    [
+     "me",
+     "There's a blue chair under all of it"
+    ],
+    [
+     "me",
+     "That's my chair."
+    ],
+    [
+     "them",
+     "What floor do you work on?"
+    ],
+    [
+     "me",
+     "Six"
+    ],
+    [
+     "them",
+     "Then I'd make some calls today"
+    ],
+    [
+     "me",
+     "And say what? My phone is psychic?"
+    ],
+    [
+     "them",
+     "Say you saw a crack. Call the city, not your boss"
+    ],
+    [
+     "me",
+     "Why not my boss?"
+    ],
+    [
+     "them",
+     "Because bosses own the ceiling."
+    ]
+   ]
+  },
+  {
+   "name": "Grant (Boss)",
+   "voices": {
+    "them": [
+     "cole",
+     1.06
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Wednesday, 4:20 PM",
+     ""
+    ],
+    [
+     "them",
+     "Did you call a city inspector on us?"
+    ],
+    [
+     "me",
+     "I saw a crack over my desk"
+    ],
+    [
+     "them",
+     "There is no crack over your desk"
+    ],
+    [
+     "me",
+     "Then the inspector won't find one"
+    ],
+    [
+     "them",
+     "He closed the whole floor until Friday!"
+    ],
+    [
+     "me",
+     "So he did find one"
+    ],
+    [
+     "them",
+     "You just cost me two days of work"
+    ],
+    [
+     "me",
+     "Has that ceiling ever had problems before?"
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "Who told you to ask that?"
+    ],
+    [
+     "me",
+     "Nobody. Has it?"
+    ],
+    [
+     "them",
+     "We'll talk about your job on Friday"
+    ],
+    [
+     "time",
+     "Thursday, 9:12 AM",
+     ""
+    ],
+    [
+     "me",
+     "Grant, are you at the office?"
+    ],
+    [
+     "them",
+     "Turn on the news"
+    ],
+    [
+     "me",
+     "What happened?"
+    ],
+    [
+     "them",
+     "The sixth floor ceiling came down"
+    ],
+    [
+     "me",
+     "Was anyone in there?"
+    ],
+    [
+     "them",
+     "No. It was closed. Because of you"
+    ],
+    [
+     "me",
+     "What about my desk?"
+    ],
+    [
+     "them",
+     "You don't have a desk anymore"
+    ],
+    [
+     "them",
+     "Did somebody warn you? I need a name"
+    ],
+    [
+     "me",
+     "Why do you need a name?"
+    ],
+    [
+     "them",
+     "Because the city is asking who knew"
+    ],
+    [
+     "me",
+     "That's a good question, Grant. Who knew?"
+    ]
+   ],
+   "time": "4:20 PM"
+  },
+  {
+   "name": "Walt (Found My Phone)",
+   "voices": {
+    "them": [
+     "drew",
+     1.03
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Friday, 10:05 AM",
+     ""
+    ],
+    [
+     "me",
+     "The ceiling fell. Nobody was there"
+    ],
+    [
+     "them",
+     "Thank God"
+    ],
+    [
+     "me",
+     "It was you, wasn't it?"
+    ],
+    [
+     "them",
+     "What was me?"
+    ],
+    [
+     "me",
+     "My boss said a name on the phone. Walter Finch"
+    ],
+    [
+     "me",
+     "He ran our building for thirty years"
+    ],
+    [
+     "them",
+     "It was thirty one years"
+    ],
+    [
+     "me",
+     "He was fired in March"
+    ],
+    [
+     "them",
+     "The ceiling fell for the first time that month"
+    ],
+    [
+     "them",
+     "I took a photo. They painted over it"
+    ],
+    [
+     "me",
+     "The Thursday photo is from March?"
+    ],
+    [
+     "them",
+     "I just changed the date."
+    ],
+    [
+     "me",
+     "Why didn't you tell someone?"
+    ],
+    [
+     "them",
+     "I told everyone. Nobody listens to an old man"
+    ],
+    [
+     "them",
+     "But everybody listens to a mystery"
+    ],
+    [
+     "me",
+     "How did you know about the paint?"
+    ],
+    [
+     "them",
+     "Your sister was your emergency contact"
+    ],
+    [
+     "me",
+     "Maya was in on this???",
+     "Maya was in on this?"
+    ],
+    [
+     "them",
+     "She cried when I showed her the photo"
+    ],
+    [
+     "them",
+     "She said you'd never skip work for a crack"
+    ],
+    [
+     "me",
+     "She's right. And the note?"
+    ],
+    [
+     "them",
+     "She said she used to sign your school notes"
+    ],
+    [
+     "me",
+     "She did my handwriting better than me"
+    ],
+    [
+     "them",
+     "Are you angry with us?"
+    ],
+    [
+     "me",
+     "You saved my whole team, Walt"
+    ],
+    [
+     "me",
+     "I'm bringing you a coffee. Where are you?"
+    ],
+    [
+     "them",
+     "On the bench where I found your phone"
+    ],
+    [
+     "me",
+     "Pickle's coming too. We'll be there in ten"
+    ]
+   ],
+   "time": "10:05 AM"
+  },
+  {
+   "name": "Walt (Found My Phone)",
+   "voices": {
+    "them": [
+     "drew",
+     1.03
+    ],
+    "me": [
+     "tess",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Friday, 8:30 PM",
+     ""
+    ],
+    [
+     "them",
+     "Thank you for today. That was a good coffee"
+    ],
+    [
+     "me",
+     "The city called. They found your old report"
+    ],
+    [
+     "them",
+     "The one Grant signed?"
+    ],
+    [
+     "me",
+     "He's going to have a very long week"
+    ],
+    [
+     "them",
+     "You know, I wish we'd taken a picture"
+    ],
+    [
+     "me",
+     "We didn't need to. You already made one"
+    ],
+    [
+     "them",
+     "What do you mean?"
+    ],
+    [
+     "me",
+     "The Friday photo. You, me and Pickle on the bench"
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "me",
+     "It's sweet. How did you fake my red coat?"
+    ],
+    [
+     "them",
+     "I've never seen your red coat before today"
+    ],
+    [
+     "me",
+     "Walt, stop. It's the fifth photo"
+    ],
+    [
+     "them",
+     "Miss, that first night, I said five"
+    ],
+    [
+     "me",
+     "Right. And you made all five"
+    ],
+    [
+     "them",
+     "No. I counted five. I thought one was yours"
+    ],
+    [
+     "me",
+     "What are you saying?"
+    ],
+    [
+     "them",
+     "I only made four."
+    ]
+   ],
+   "time": "8:30 PM"
+  }
+ ]
+}

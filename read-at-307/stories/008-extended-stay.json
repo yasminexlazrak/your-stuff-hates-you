@@ -1,0 +1,105 @@
+{
+ "title": "The hotel thanked me for extending my stay. I checked out Sunday.",
+ "description": "Would you look at the back of your door?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #scarystories",
+ "music": "creepy",
+ "threads": [
+  {
+   "name": "Hotel Front Desk",
+   "voices": {
+    "them": [
+     "tess",
+     1.05
+    ],
+    "me": [
+     "cole",
+     1.05
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Thank you for extending your stay!"
+    ],
+    [
+     "me",
+     "I checked out on Sunday"
+    ],
+    [
+     "them",
+     "You're still in room 214, sir",
+     "You're still in room two fourteen, sir."
+    ],
+    [
+     "me",
+     "No. I'm at home, in my own bed"
+    ],
+    [
+     "them",
+     "You ordered room service at 2",
+     "You ordered room service at two."
+    ],
+    [
+     "me",
+     "That wasn't me. Check your cameras"
+    ],
+    [
+     "them",
+     "Okay. Give me one moment."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "You did leave on Sunday. I can see you"
+    ],
+    [
+     "me",
+     "Thank you. So who's in my room?"
+    ],
+    [
+     "them",
+     "Sir, look at the back of your bedroom door"
+    ],
+    [
+     "me",
+     "Why?"
+    ],
+    [
+     "them",
+     "Please. Just look."
+    ],
+    [
+     "me",
+     "There's a fire exit map on it"
+    ],
+    [
+     "them",
+     "What room number is on the map?"
+    ],
+    [
+     "me",
+     "214. Why is that in my house?",
+     "Two fourteen. Why is that in my house?"
+    ],
+    [
+     "them",
+     "You're not in your house."
+    ],
+    [
+     "me",
+     "You said you saw me leave!"
+    ],
+    [
+     "them",
+     "I saw a man leave with your face."
+    ],
+    [
+     "them",
+     "He asked us not to wake you."
+    ]
+   ]
+  }
+ ]
+}
