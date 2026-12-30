@@ -1,7 +1,12 @@
 """Adds an animated subscribe card to the end of a finished video.
 python3 cta.py CHANNEL in.mp4 out.mp4 "Line one" "Line two" [seconds, default 3, glow 1.9 so it never covers the last answer]
 CHANNEL: ysh, r307, glow, snitch, rule. Line one up to 26 letters, line two up to 34. Works for tall and wide videos."""
-import sys,subprocess,json,os,cairocffi as C
+import sys,subprocess,json,os
+try: import cairocffi as C, PIL
+except ImportError:
+    subprocess.check_call([sys.executable,'-m','pip','install','--break-system-packages','-q','cairocffi','pillow']); import cairocffi as C
+for F in ('Poppins','Inter'):
+    if F not in subprocess.check_output(['fc-match',F]).decode(): print('CHECK FONT: missing',F,'- run setup.sh in the repository root')
 from math import pi
 ch,src,out,a,b=sys.argv[1:6]; D=float(sys.argv[6]) if len(sys.argv)>6 else (1.9 if ch=='glow' else 3.0); H0=os.path.dirname(os.path.abspath(__file__))
 assert len(a)<=26 and len(b)<=34,'line too long'
