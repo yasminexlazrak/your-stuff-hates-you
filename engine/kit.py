@@ -328,6 +328,53 @@ def popup(c,x,y,w,ls,yes,no=None,sel=0):
     for i,b in enumerate(B_):
         q=x+(i-(len(B_)-1)/2)*w*.47; on=sel and i==len(B_)-1; rr(c,q-w*.21,y+30,w*.42,86,20); fs(c,'4f8f64' if on else 'dfe5ea',9); txt(c,b,q,y+75,42,'ffffff' if on else '1a1729',0)
 def cursor(c,x,y,s=1): c.save(); c.translate(x,y); c.scale(s,s); c.move_to(0,0); [c.line_to(*p) for p in ((0,92),(22,72),(40,108),(58,99),(42,65),(70,62))]; c.close_path(); fs(c,'ffffff',9); c.restore()
+def spare(c):
+    """spare room by day: snowy window, goals poster, wood floor"""
+    grad(c,'8ed1c0','d6f2e2',0,FL); c.paint()
+    for i in range(7): c.set_source_rgba(1,1,1,.14); c.rectangle(i*170,0,70,FL); c.fill()
+    rr(c,60,740,250,300,12); fs(c,'9ecbff',12); c.rectangle(72,960,226,70); c.set_source_rgb(1,1,1); c.fill(); c.move_to(185,745); c.line_to(185,1035); c.set_source_rgb(*O); c.set_line_width(8); c.stroke()
+    for i in range(9): el(c,85+(i*61)%200,770+(i*47)%170,6,6); c.set_source_rgb(1,1,1); c.fill()
+    c.save(); c.translate(905,860); c.rotate(.04); rr(c,-110,-130,220,260,8); fs(c,'fff7e6',9); txt(c,'GOALS',0,-85,50,'e2453c',0)
+    for i in range(3): rr(c,-85,-45+i*52,32,32,5); fs(c,'ffffff',6); rr(c,-38,-36+i*52,115-i*18,14,7); c.set_source_rgb(*hx('b9b4a6')); c.fill()
+    c.restore(); c.rectangle(0,FL,W,H-FL); fs(c,'c08a5a',8)
+    for i in range(3): c.rectangle(0,FL+110+i*130,W,6); c.set_source_rgba(0,0,0,.13); c.fill()
+def shirt(c,x,y,s,t,col='ff8a5c',m=0,look=(0,0),lid=.2,brow=0,alive=True,wind=0):
+    """a shirt on a hanger, (x,y) = the hook. wind 0..1 blows it sideways."""
+    c.save(); c.translate(x,y); c.scale(s,s); c.rotate(sin(t*2.2+x)*.04-wind*(.28+.1*sin(t*15+x)))
+    c.new_sub_path(); c.arc(0,0,24,-pi*1.05,pi*.5); c.line_to(0,56); c.set_source_rgb(*O); c.set_line_width(18); c.set_line_cap(1); c.stroke_preserve(); c.set_source_rgb(*hx('c9ced8')); c.set_line_width(8); c.stroke()
+    w=wind*(34+22*sin(t*17+x))
+    c.move_to(-50,52); c.line_to(-125,82); c.line_to(-205,205); c.line_to(-135,245); c.line_to(-115,205); c.line_to(-118-w,430); c.curve_to(-50-w,455+w*.4,50-w,410-w*.4,118-w,430); c.line_to(115,205); c.line_to(135,245); c.line_to(205,205); c.line_to(125,82); c.line_to(50,52); c.curve_to(28,92,-28,92,-50,52); c.close_path(); fs(c,col,11)
+    if alive: face(c,0,190,46,36,look,lid,m,60,brow)
+    else: rr(c,24,140,52,58,8); c.set_source_rgba(0,0,0,.18); c.fill()
+    c.restore()
+def towel(c,x,y,w,h,col,t=0):
+    q=sin(t*2+x)*5; c.move_to(x,y-12); c.line_to(x+w,y-12); c.line_to(x+w+q,y+h); c.line_to(x+q,y+h); c.close_path(); fs(c,col,9); c.rectangle(x+5,y+h-54,w-8,16); c.set_source_rgba(1,1,1,.6); c.fill()
+def treadmill(c,x,y,s,t,m=0,look=(0,0),lid=.4,brow=0,disp='0.2 MI',load=1,belt=0,fan=0,web=True):
+    """treadmill seen from the front, face on the console. (x,y) = near end of the belt. load 0..1 = laundry on it, belt/fan = running."""
+    c.save(); c.translate(x,y); c.scale(s,s); b=sin(t*3)*4
+    c.move_to(-235,-190); c.line_to(235,-190); c.line_to(345,0); c.line_to(-345,0); c.close_path(); fs(c,'8d95bd',12)
+    c.move_to(-175,-184); c.line_to(175,-184); c.line_to(258,-6); c.line_to(-258,-6); c.close_path(); fs(c,'2b2d42',8)
+    c.save(); c.move_to(-175,-184); c.line_to(175,-184); c.line_to(258,-6); c.line_to(-258,-6); c.close_path(); c.clip()
+    for i in range(5): p=((t*belt*1.6+i/5)%1)**1.5; c.rectangle(-270,-184+p*180,540,5+p*9); c.set_source_rgba(1,1,1,.16); c.fill()
+    c.restore(); rr(c,-352,-14,704,50,18); fs(c,'5b6078',11)
+    for g in (-1,1): limb(c,[(g*268,-120),(g*268,-650)],'5b6078',40)
+    limb(c,[(-268,-560),(268,-560)],'c9ced8',22)
+    if load>.3: towel(c,-228,-560,150,250,'6fb7ff',t); towel(c,-62,-560,128,300,'ffd166',t); towel(c,84,-560,146,225,'ff9ecb',t)
+    for g in (-1,1): limb(c,[(g*250,-650),(g*430,-690)],'2b2d42',38)
+    c.translate(0,b); rr(c,-325,-1050,650,410,60); fs(c,'e9edf2',13); rr(c,-285,-1015,570,250,34); fs(c,'17304a',10)
+    face(c,0,-925,96,56,look,lid,m,84,brow)
+    rr(c,-285,-745,330,78,16); fs(c,'0a0d20',8); c.select_font_face('DejaVu Sans Mono',0,1); c.set_font_size(58); e=c.text_extents(disp); c.move_to(-120-e[2]/2-e[0],-685); c.set_source_rgb(*hx('6dffb0')); c.show_text(disp)
+    el(c,118,-706,38,38); fs(c,'35c46a',8); el(c,225,-706,46,46); fs(c,'5b6078',8)
+    c.save(); c.translate(225,-706); c.rotate(t*fan*22)
+    for i in range(4): c.rotate(pi/2); el(c,0,-20,10,19); c.set_source_rgb(*hx('dfe5ea')); c.fill()
+    c.restore()
+    if web and load:
+        c.set_source_rgba(.1,.09,.16,.45); c.set_line_width(4); a=(.1,.45,.8,1.2)
+        for q in a: c.move_to(-318,-1040); c.line_to(-318+150*cos(q),-1040+130*sin(q)); c.stroke()
+        for r in (.45,.75,1):
+            for i,q in enumerate(a): (c.line_to if i else c.move_to)(-318+150*r*cos(q),-1040+130*r*sin(q))
+            c.stroke()
+    c.restore()
 def pov(ls):
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); c.select_font_face('Poppins',0,1); c.set_font_size(60); ws=[c.text_extents(l)[4] for l in ls]; sz=60*min(1,930/max(ws)); c.set_font_size(sz); lh=sz*1.62; y=235
     for i,l in enumerate(ls): w=c.text_extents(l)[4]; rr(c,W/2-w/2-30,y+i*lh,w+60,lh+(6 if i<len(ls)-1 else 0),24); c.set_source_rgb(1,1,1); c.fill()
