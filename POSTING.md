@@ -38,4 +38,6 @@ var when = async (date, time) => { // "Dec 28, 2026", "5:00 PM", in the Mac's ti
 5. Order: `upload`, `details`, `when`, then wait until the window says "Checks complete. No issues found.", take a screenshot, confirm title, date and time, and click the Schedule button at the bottom right: `await U.getByRole("button", { name: /^Schedule$/ }).last().click()`. If checks find an issue, leave that video private and report it.
 6. Reload the list and confirm it shows as Scheduled. Only then write it in POSTED.md and delete the mp4 from the repository.
 
+The time box holds a narrow no-break space ("3:00\u202fPM"), so replace [\s\u202f\u00a0]+ with a plain space before comparing it with text.
+
 Daily slots (Mac's time zone): Shorts 5:00 PM, 8:00 PM, 11:00 PM. Long video 9:30 PM. Use the next free slots, at most 3 Shorts and 1 long per channel per calendar day. If the run starts late, use tomorrow's.

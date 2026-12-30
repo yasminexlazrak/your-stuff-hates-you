@@ -20,3 +20,7 @@
 | 018 | Memory Test: What Did the Thief Steal? | scheduled 2026-12-30 6:00 PM | https://youtube.com/shorts/r6l8_x1xVi0 |
 | 019 | What Comes Next? Find the Secret Rule. | scheduled 2026-12-30 9:00 PM | https://youtube.com/shorts/o-6-HpcjBxs |
 | 020 | 41 Travel Puzzles to Solve Before You Land (long) | scheduled 2026-12-30 7:00 PM | https://youtu.be/uM0VMbmmxr4 |
+| 021 | Follow the Rabbit. Level 4 Gets Out of Hand. | scheduled 2026-12-31 3:00 PM | https://youtube.com/shorts/8H5_BwJ7AmA |
+| 022 | Memory Test: What Did the Dog Eat? | scheduled 2026-12-31 6:00 PM | https://youtube.com/shorts/plbftxgOkIc |
+| 023 | How Many Sheep? Try Not to Fall Asleep. | scheduled 2026-12-31 9:00 PM | https://youtube.com/shorts/JaoA4dKTEGA |
+| 024 | 41 Food Puzzles to Finish Before Dinner (long) | scheduled 2026-12-31 7:00 PM | https://youtu.be/3kNlBu4zBi0 |
