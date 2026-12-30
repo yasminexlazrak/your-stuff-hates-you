@@ -1,7 +1,7 @@
 # Glow Guess: daily run
 The owner approved 3 public Shorts and 1 public long video every day on this channel (@glowguessgames, UCtX4YYg-Yu3gf-DxVJxYqSw) with no review. Nothing else: no other channel, no edits or deletions of videos already up, no comments, no purchases, no settings changes. Work only inside glow-guess/. Everything is free: no paid services, no Zapier.
 
-1. `bash setup.sh`. Read POSTED.md and the last 4 files in episodes/ (they show every game type).
+1. `bash setup.sh`. If PENDING.md exists, post those videos first. Read POSTED.md and the last 4 files in episodes/ (they show every game type).
 2. Write 4 new episode files, numbered on from the last: 3 with "shape":"short", 1 with "shape":"long". Check each: `python3 make.py episodes/NNN-slug.json check`. It rejects repeated puzzles, unknown emojis and wrong sums. Emoji names are the keys in node_modules/@iconify-json/fluent-emoji/icons.json.
 3. Preview one batch of frames: `python3 make.py episodes/NNN-slug.json preview 4,20,35` (makes pv_*.jpg). Look at them, fix once.
    Then `python3 make.py episodes/NNN-slug.json voice`: it prints every spoken line. If it prints CHECK LINE and the heard words are really different, reword that text. If the title words on the opening screen read badly out loud, add "say_hook":"Emoji math! Can you solve all four?" to the file.
