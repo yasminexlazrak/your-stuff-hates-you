@@ -8,7 +8,7 @@ The owner approved 3 public Shorts and 1 public long video a day on this channel
 5. Mix eerie, funny, family drama, revenge and touching. Change contact names each time. Write numbers in the spoken text as words. The audio can't be heard before posting, so keep lines plain and well punctuated.
 6. Creepy is fine, harm is not: no gore, suicide or self-harm, sexual content, danger to children, real people, brands, or claims that a story is true. Never copy a story from anywhere, and never reuse an idea from POSTED.md.
 7. Quality comes first. If time or usage runs short, post fewer videos and say how many.
-8. From the repository root run `bash host.sh read-at-307-media read-at-307/videos/NNN-*.mp4` (instead of pushing mp4s to main), then post the printed links with ../POSTING.md, answer "Yes" to the AI question. Commit stories and POSTED.md to main after each post. Keep IDEAS.md at 12 or more.
+8. Add the subscribe card to every finished video: read ../FOLLOW.md, then from the repository root `python3 cta.py r307 in.mp4 out.mp4 "line one" "line two"`. The one file outside this folder you may run, not change. Make what is marked PROMISED in IDEAS.md first. Then run `bash host.sh read-at-307-media read-at-307/videos/NNN-*.mp4` (instead of pushing mp4s to main), then post the printed links with ../POSTING.md, answer "Yes" to the AI question. Commit stories and POSTED.md to main after each post. Keep IDEAS.md at 12 or more.
 9. Report in three lines: what is scheduled and when, anything missing, any step the owner must do.
 
 If the date is already full in POSTED.md or Studio, prepare the next date instead. Studio usually opens this channel directly; it says "Read at 3:07" on the left.
