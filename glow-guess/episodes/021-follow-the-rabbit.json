@@ -1,0 +1,59 @@
+{
+ "shape": "short",
+ "title": "Follow the Rabbit. Level 4 Gets Out of Hand.",
+ "description": "A rabbit, a few hats and a very fast shuffle. Keep your eyes on the right one.\nWhich level lost you?",
+ "tags": "#shellgame #focustest #braingames",
+ "hook": [
+  "FOLLOW THE",
+  "RABBIT!"
+ ],
+ "end": "DID YOU KEEP UP?",
+ "end_icon": "rabbit-face",
+ "rounds": [
+  {
+   "type": "follow",
+   "pal": "grape",
+   "label": "DO NOT BLINK",
+   "icons": [
+    "rabbit-face",
+    "top-hat",
+    "magic-wand",
+    "top-hat"
+   ],
+   "items": [
+    [
+     "rabbit-face",
+     "top-hat",
+     3,
+     4,
+     0.62,
+     2.5
+    ],
+    [
+     "crown",
+     "wrapped-gift",
+     3,
+     7,
+     0.46,
+     2.5
+    ],
+    [
+     "mouse-face",
+     "bucket",
+     4,
+     8,
+     0.42,
+     3
+    ],
+    [
+     "rabbit-face",
+     "top-hat",
+     5,
+     11,
+     0.34,
+     3
+    ]
+   ]
+  }
+ ]
+}

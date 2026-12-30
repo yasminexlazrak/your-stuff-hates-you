@@ -12,7 +12,7 @@ def nice(t):
 def many(n):
     n=n.replace('-face','').replace('-',' ')
     if n.endswith('fish') or n in('sheep','deer','squid','shrimp'): return n
-    irr={'goose':'geese','mouse':'mice','luggage':'suitcases','bus':'buses','minibus':'minibuses','cactus':'cactuses','octopus':'octopuses'}
+    irr={'ewe':'sheep','goose':'geese','mouse':'mice','luggage':'suitcases','bus':'buses','minibus':'minibuses','cactus':'cactuses','octopus':'octopuses'}
     if n in irr: return irr[n]
     if n.endswith('s') and not n.endswith('ss'): return n
     if n=='wolf': return 'wolves'

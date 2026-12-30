@@ -67,3 +67,46 @@ class Games(Show):
             if rv<0: put(fr,S,W/2,y,back((t-.1)/.4),rot=2.5*math.sin(t*2.4)); s.timer(fr,t,T,ty,1100 if not s.V else 760)
             else: put(fr,S,W/2,cy,1,1-ease(rv/.2)); put(fr,I,W/2,cy,1+.12*math.sin(min(rv,.4)/.4*math.pi),ease(rv/.15)); C.draw(fr,rv); put(fr,A,W/2,ty+10,back(rv/.32)*fa)
         s.add(D,pal,d,[(0,'whoosh',.7),(.12,'pop',.6)]+s.ticks(T)+[(T,'ding',1)])
+
+    SHOW=2.1
+    def follow(s,prize,cover,cups,swaps,sp,T,l,r,pal,rev=2.0):
+        """Shell game: a prize hides under one of the covers, they swap places, where is it? sp: seconds per swap. The shuffle is the same every time."""
+        W,H=s.W,s.H; pw,ph=(1560,640) if not s.V else (980,860); P=s.panel(pw,ph); cy=H*.535 if not s.V else H*.505; ty=int(H*.935) if not s.V else int(H*.765); hy=H*.135 if not s.V else H*.228; gap=min((pw-60)/cups,380); e=int(min(gap*.88,280)); by=cy+(60 if not s.V else 90); up=e*.95; ts=s.SHOW; ta=ts+swaps*sp; D=ta+T+rev; start,mv,end=follow_plan(prize,cover,cups,swaps)
+        X=lambda i:W/2+(i-(cups-1)/2)*gap
+        A=s.big('FOLLOW THE',84,INK); I=s.E(prize,130); B=s.big('WHERE IS IT?',92,INK); L=[s.pill(x,54,pal) for x in 'ABCDE'[:cups]]; F=s.pill('ANSWER: '+'ABCDE'[end],88,pal); Pz=s.E(prize,int(e*.86)); Cv=s.E(cover,e); C=Conf(prize+cover+str(cups),W,H,X(end),by)
+        order=[list(range(cups))]                                    # order[k][slot] = which cover stands there after k swaps
+        for a,b in mv: o=order[-1][:]; o[a],o[b]=o[b],o[a]; order.append(o)
+        def d(fr,t):
+            s.tag(fr,l,r,pal); put(fr,P,W/2,cy,.75+.25*back(t/.38),min(1,t/.12)); rv=t-ta-T
+            if t<ta: f=s.fit(A,W*.6); w=(A.shape[1]-92)*f; put(fr,A,W/2-80,hy,back(t/.35)*f); put(fr,I,W/2-80+w/2+90,hy,back(t/.35))
+            else: put(fr,B,W/2,hy,back((t-ta)/.3))
+            if t<ts or t>=ta:                                        # standing still: lifted at the start and at the answer
+                for i in range(cups):
+                    lift=0
+                    if t<ts: lift=1-ease((t-1.35)/.35) if i==start or t>1.35 else 1
+                    elif rv>=0 and i==end: lift=ease(rv/.3)
+                    show=(t<ts and i==start and lift>.02) or (rv>=0 and i==end)
+                    if show: put(fr,Pz,X(i),by+e*.05,back((t-.15)/.35) if t<ts else 1+.05*math.sin(rv*9))
+                    a=1 if rv<0 or i==end else max(.35,1-rv*4); put(fr,Cv,X(i),by-up*lift,back((t-.1-i*.06)/.32),a)
+                    if t>=ta: put(fr,L[i],X(i),by+e/2+50,back((t-ta-i*.05)/.3),a)
+            else:
+                k=min(swaps-1,int((t-ts)/sp)); u=min(1,((t-ts)/sp-k)/.92); u=u*u*(3-2*u); a,b=mv[k]; z=math.sin(u*math.pi); amp=min(150,70+abs(a-b)*28)
+                put(fr,Cv,X(b)+(X(a)-X(b))*u,by-amp*z,1-.10*z)
+                for i in range(cups):
+                    if i not in(a,b): put(fr,Cv,X(i),by)
+                put(fr,Cv,X(a)+(X(b)-X(a))*u,by+amp*.55*z,1+.10*z)
+            if t>=ta:
+                if rv<0: s.timer(fr,t-ta,T,ty,1100 if not s.V else 760)
+                else: C.draw(fr,rv); put(fr,F,W/2,ty,back(rv/.3))
+        s.add(D,pal,d,[(0,'whoosh',.7),(.15,'pop',.6),(1.6,'pop',.8)]+[(ts+k*sp,'whoosh',.45) for k in range(swaps)]+[(ta+a,b,g) for a,b,g in s.ticks(T)]+[(ta+T,'ding',1)])
+def follow_plan(prize,cover,cups,swaps):
+    """Start slot, list of swaps, end slot. The prize takes part in at least half of the swaps and never ends where it began."""
+    q=random.Random(prize+cover+str(cups)+str(swaps))
+    while True:
+        p=start=q.randrange(cups); mv=[]; hit=0
+        while len(mv)<swaps:
+            a,b=q.sample(range(cups),2)
+            if mv and {a,b}==set(mv[-1]): continue
+            mv.append((a,b))
+            if p in(a,b): p=b if p==a else a; hit+=1
+        if p!=start and hit>=swaps/2: return start,mv,p

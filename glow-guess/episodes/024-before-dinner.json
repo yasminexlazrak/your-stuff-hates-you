@@ -1,0 +1,504 @@
+{
+ "shape": "long",
+ "title": "41 Food Puzzles to Finish Before Dinner",
+ "description": "6 rounds for hungry brains: hidden foods, memory, counting, a shuffle game, odd one out and food sayings. Keep count and comment your score!",
+ "tags": "#emojiquiz #foodquiz #braingames",
+ "rain": [
+  "pizza",
+  "taco",
+  "strawberry",
+  "doughnut",
+  "avocado",
+  "croissant",
+  "sushi",
+  "watermelon",
+  "cookie",
+  "hamburger",
+  "lemon",
+  "cupcake"
+ ],
+ "ranks": [
+  "STILL HUNGRY",
+  "SNACK EXPERT",
+  "HEAD CHEF",
+  "KITCHEN LEGEND"
+ ],
+ "hook": [
+  "BEFORE DINNER",
+  "FOOD QUIZ",
+  "6 ROUNDS  \u2022  41 PUZZLES"
+ ],
+ "rounds": [
+  {
+   "type": "rebus",
+   "title": "ON THE MENU",
+   "sub": "Two emojis make one food",
+   "pal": "candy",
+   "label": "ROUND 1  EASY",
+   "icons": [
+    "red-apple",
+    "pie",
+    "butter",
+    "garlic",
+    "chicken",
+    "egg"
+   ],
+   "items": [
+    [
+     "APPLE PIE",
+     [
+      "red-apple",
+      "pie"
+     ],
+     4.5
+    ],
+    [
+     "GARLIC BREAD",
+     [
+      "garlic",
+      "bread"
+     ],
+     4.5
+    ],
+    [
+     "BUTTERMILK",
+     [
+      "butter",
+      "glass-of-milk"
+     ],
+     4.5
+    ],
+    [
+     "CARROT CAKE",
+     [
+      "carrot",
+      "shortcake"
+     ],
+     4.5
+    ],
+    [
+     "EGG ROLL",
+     [
+      "egg",
+      "roll-of-paper"
+     ],
+     4.5
+    ],
+    [
+     "CHICKEN WING",
+     [
+      "chicken",
+      "wing"
+     ],
+     5
+    ],
+    [
+     "ROCK CANDY",
+     [
+      "rock",
+      "candy"
+     ],
+     5
+    ],
+    [
+     "HONEYCOMB",
+     [
+      "honey-pot",
+      "hair-pick"
+     ],
+     5
+    ]
+   ]
+  },
+  {
+   "type": "memory",
+   "title": "WHO ATE IT?",
+   "sub": "One thing disappears",
+   "pal": "ocean",
+   "label": "ROUND 2  MEMORY",
+   "icons": [
+    "fork-and-knife",
+    "face-savoring-food",
+    "cookie",
+    "eyes",
+    "fork-and-knife"
+   ],
+   "items": [
+    [
+     [
+      "hamburger",
+      "french-fries",
+      "hot-dog",
+      "cup-with-straw"
+     ],
+     3,
+     3.5,
+     4
+    ],
+    [
+     [
+      "grapes",
+      "pear",
+      "cherries",
+      "kiwi-fruit",
+      "banana"
+     ],
+     1,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "broccoli",
+      "eggplant",
+      "onion",
+      "cucumber",
+      "bell-pepper",
+      "ear-of-corn"
+     ],
+     2,
+     4,
+     5
+    ],
+    [
+     [
+      "doughnut",
+      "ice-cream",
+      "custard",
+      "chocolate-bar",
+      "honey-pot",
+      "pie"
+     ],
+     4,
+     4,
+     5
+    ],
+    [
+     [
+      "spaghetti",
+      "curry-rice",
+      "burrito",
+      "falafel",
+      "bento-box",
+      "fondue",
+      "bagel"
+     ],
+     0,
+     4,
+     5.5
+    ],
+    [
+     [
+      "kitchen-knife",
+      "spoon",
+      "chopsticks",
+      "salt",
+      "jar",
+      "teapot",
+      "sponge",
+      "bowl-with-spoon"
+     ],
+     4,
+     4.5,
+     6
+    ]
+   ]
+  },
+  {
+   "type": "count",
+   "title": "BUSY KITCHEN",
+   "sub": "How many can you find?",
+   "pal": "lime",
+   "label": "ROUND 3  COUNT FAST",
+   "icons": [
+    "avocado",
+    "taco",
+    "avocado",
+    "taco",
+    "avocado"
+   ],
+   "items": [
+    [
+     "avocado",
+     [
+      "pear",
+      "lime"
+     ],
+     6,
+     7,
+     3,
+     5
+    ],
+    [
+     "taco",
+     [
+      "sandwich",
+      "stuffed-flatbread"
+     ],
+     8,
+     8,
+     3,
+     5.5
+    ],
+    [
+     "hot-pepper",
+     [
+      "carrot",
+      "tomato",
+      "red-apple"
+     ],
+     10,
+     8,
+     4,
+     6.5
+    ],
+    [
+     "doughnut",
+     [
+      "bagel",
+      "cookie",
+      "pretzel"
+     ],
+     9,
+     9,
+     4,
+     7
+    ],
+    [
+     "blueberries",
+     [
+      "grapes",
+      "olive",
+      "eggplant"
+     ],
+     12,
+     10,
+     4,
+     8
+    ],
+    [
+     "shrimp",
+     [
+      "fried-shrimp",
+      "lobster",
+      "crab",
+      "squid"
+     ],
+     14,
+     10,
+     5,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "follow",
+   "title": "LOST ORDER",
+   "sub": "Keep your eyes on the food",
+   "pal": "grape",
+   "label": "ROUND 4  FOLLOW IT",
+   "icons": [
+    "takeout-box",
+    "dumpling",
+    "takeout-box",
+    "sushi",
+    "takeout-box"
+   ],
+   "items": [
+    [
+     "dumpling",
+     "takeout-box",
+     3,
+     5,
+     0.6,
+     3
+    ],
+    [
+     "sushi",
+     "bento-box",
+     3,
+     8,
+     0.46,
+     3
+    ],
+    [
+     "strawberry",
+     "bucket",
+     4,
+     8,
+     0.44,
+     3.5
+    ],
+    [
+     "cookie",
+     "jar",
+     4,
+     11,
+     0.37,
+     3.5
+    ],
+    [
+     "dumpling",
+     "takeout-box",
+     5,
+     13,
+     0.33,
+     4
+    ]
+   ]
+  },
+  {
+   "type": "odd",
+   "title": "ODD ONE OUT",
+   "sub": "One of them is different",
+   "pal": "sunset",
+   "label": "ROUND 5  SHARP EYES",
+   "icons": [
+    "green-apple",
+    "green-apple",
+    "pear",
+    "green-apple",
+    "green-apple"
+   ],
+   "items": [
+    [
+     "green-apple",
+     "pear",
+     6,
+     3,
+     4.5
+    ],
+    [
+     "pancakes",
+     "waffle",
+     6,
+     3,
+     4.5
+    ],
+    [
+     "peach",
+     "mango",
+     7,
+     4,
+     5
+    ],
+    [
+     "croissant",
+     "bread",
+     7,
+     4,
+     5
+    ],
+    [
+     "cup-with-straw",
+     "bubble-tea",
+     8,
+     4,
+     6
+    ],
+    [
+     "steaming-bowl",
+     "pot-of-food",
+     9,
+     4,
+     7
+    ],
+    [
+     "six-oclock",
+     "seven-oclock",
+     10,
+     5,
+     8.5
+    ]
+   ]
+  },
+  {
+   "type": "rebus",
+   "title": "SAY THE SAYING",
+   "sub": "A phrase hidden in emojis",
+   "pal": "berry",
+   "label": "FINAL ROUND  HARD",
+   "icons": [
+    "fire",
+    "potato",
+    "thought-balloon",
+    "trophy",
+    "cucumber"
+   ],
+   "items": [
+    [
+     "HOT POTATO",
+     [
+      "fire",
+      "potato"
+     ],
+     5
+    ],
+    [
+     "BAD APPLE",
+     [
+      "thumbs-down",
+      "red-apple"
+     ],
+     5
+    ],
+    [
+     "BREADWINNER",
+     [
+      "bread",
+      "trophy"
+     ],
+     5.5
+    ],
+    [
+     "SMART COOKIE",
+     [
+      "brain",
+      "cookie"
+     ],
+     5.5
+    ],
+    [
+     "FOOD FOR THOUGHT",
+     [
+      "hamburger",
+      "thought-balloon"
+     ],
+     6
+    ],
+    [
+     "COOL AS A CUCUMBER",
+     [
+      "smiling-face-with-sunglasses",
+      "cucumber"
+     ],
+     6
+    ],
+    [
+     "WALKING ON EGGSHELLS",
+     [
+      "footprints",
+      "egg"
+     ],
+     6.5
+    ],
+    [
+     "CRYING OVER SPILLED MILK",
+     [
+      "loudly-crying-face",
+      "glass-of-milk"
+     ],
+     6.5
+    ],
+    [
+     "SOUR GRAPES",
+     [
+      "lemon",
+      "grapes"
+     ],
+     7
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "shape": "short",
+ "title": "How Many Sheep? Try Not to Fall Asleep.",
+ "description": "Count the farm before the timer runs out. The goats are there to trick you.\nHow many sheep did you get in level 4?",
+ "tags": "#countingchallenge #farm #braingames",
+ "hook": [
+  "COUNT THE",
+  "SHEEP!"
+ ],
+ "end": "STILL AWAKE?",
+ "end_icon": "sleeping-face",
+ "rounds": [
+  {
+   "type": "count",
+   "pal": "ocean",
+   "label": "COUNT THE FARM",
+   "icons": [
+    "ewe",
+    "sleeping-face",
+    "ewe",
+    "crescent-moon"
+   ],
+   "items": [
+    [
+     "baby-chick",
+     [
+      "ear-of-corn",
+      "egg"
+     ],
+     6,
+     4,
+     5,
+     4.5
+    ],
+    [
+     "cow-face",
+     [
+      "pig-face",
+      "horse-face",
+      "dog-face"
+     ],
+     9,
+     5,
+     6,
+     5.5
+    ],
+    [
+     "rooster",
+     [
+      "turkey",
+      "duck",
+      "goose"
+     ],
+     12,
+     6,
+     7,
+     7
+    ],
+    [
+     "ewe",
+     [
+      "goat",
+      "poodle",
+      "llama",
+      "swan"
+     ],
+     16,
+     7,
+     8,
+     9
+    ]
+   ]
+  }
+ ]
+}

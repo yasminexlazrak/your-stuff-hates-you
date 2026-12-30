@@ -1,0 +1,93 @@
+{
+ "shape": "short",
+ "title": "Memory Test: What Did the Dog Eat?",
+ "description": "You left the room for one second. Something is gone, and the dog looks guilty.\nWhat did he eat in the last round?",
+ "tags": "#memorytest #dogs #braingames",
+ "hook": [
+  "WHAT DID THE",
+  "DOG EAT?"
+ ],
+ "end": "WHAT FOOLED YOU?",
+ "end_icon": "dog-face",
+ "rounds": [
+  {
+   "type": "memory",
+   "pal": "lime",
+   "label": "WHAT IS GONE?",
+   "icons": [
+    "dog-face",
+    "bone",
+    "hot-dog",
+    "socks"
+   ],
+   "items": [
+    [
+     [
+      "bone",
+      "hot-dog",
+      "cookie",
+      "cheese-wedge"
+     ],
+     1,
+     2.5,
+     3
+    ],
+    [
+     [
+      "bacon",
+      "pancakes",
+      "egg",
+      "waffle",
+      "butter"
+     ],
+     3,
+     3,
+     3.5
+    ],
+    [
+     [
+      "running-shoe",
+      "yo-yo",
+      "teddy-bear",
+      "yarn",
+      "tennis",
+      "rose"
+     ],
+     0,
+     3.5,
+     3.5
+    ],
+    [
+     [
+      "birthday-cake",
+      "poultry-leg",
+      "pie",
+      "sandwich",
+      "carrot",
+      "pizza",
+      "ice-cream"
+     ],
+     2,
+     4,
+     4
+    ],
+    [
+     [
+      "pencil",
+      "envelope",
+      "closed-book",
+      "socks",
+      "joystick",
+      "potted-plant",
+      "soap",
+      "banana",
+      "glasses"
+     ],
+     1,
+     5,
+     5
+    ]
+   ]
+  }
+ ]
+}

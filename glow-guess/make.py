@@ -7,7 +7,7 @@ def answers(ep):
     out=[]
     for r in ep['rounds']:
         for q in r['items']:
-            k=r['type']; out.append({'rebus':lambda:q[0],'odd':lambda:' '.join(sorted(q[:2])),'memory':lambda:' '.join(sorted(q[0])),'math':lambda:json.dumps(q[0]),'next':lambda:json.dumps(q[0]+[q[1]]),'count':lambda:q[0]+str(q[2]),'pick':lambda:' '.join(sorted((q[1],q[3]))),'shadow':lambda:q[0]}[k]()+'|'+k)
+            k=r['type']; out.append({'rebus':lambda:q[0],'odd':lambda:' '.join(sorted(q[:2])),'memory':lambda:' '.join(sorted(q[0])),'math':lambda:json.dumps(q[0]),'next':lambda:json.dumps(q[0]+[q[1]]),'count':lambda:q[0]+str(q[2]),'pick':lambda:' '.join(sorted((q[1],q[3]))),'shadow':lambda:q[0],'follow':lambda:f'{q[0]} {q[1]} {q[2]}'}[k]()+'|'+k)
     return out
 def ev(x): return eval(x.replace('x','*').replace('÷','/'),{'__builtins__':{}})
 def check():
@@ -22,6 +22,7 @@ def check():
             if k=='count': names|={q[0],*q[1]}; q[0] in q[1] and bad.append('count: target is also in the others'); q[2]<q[3]*q[4] or bad.append('count too big')
             if k=='pick': names|={q[0],q[2]}
             if k=='shadow': names.add(q[0])
+            if k=='follow': names|=set(q[:2]); (3<=q[2]<=5 and q[3]>=3 and q[4]>=.28) or bad.append(f'follow: 3 to 5 covers, 3+ swaps, .28+ seconds a swap {q}')
             if k=='math':
                 em=sorted({t for row in q[0] for t in row if t in ICONS}); q[0][-1][-1]=='?' or bad.append('math: last row must end in ?'); sols=set()
                 for t in (t for row in q[0] for t in row if t not in ICONS): re.fullmatch(r'[-+x=?÷0-9]+',t) or bad.append(f'math: unknown token {t}')
@@ -48,13 +49,15 @@ def vo(s,at,*texts):
     w,y=speak.best(*texts); s.vo.append((at,y)); said.append((round(at,1),w)); return at+len(y)/speak.SR
 said=[]; SPOT=['There it is!','Did you spot it?','Right there!','Got it?']; turn=lambda n,*x:x[n%len(x)]
 def scene(s,r,q,l,n):
-    k=r['type']; pal=r.get('pal','candy'); t0=s.t; rev={'rebus':1.8 if LONG else 1.4,'odd':2.0 if LONG else 1.5,'memory':2.0 if LONG else 1.5,'math':2.2,'next':2.0,'count':2.4,'shadow':1.9,'pick':.35}[k]
-    T=q[2]+q[3] if k=='memory' else q[2] if k=='math' else q[-1]; m=int(n.split()[0]); low=lambda x:speak.nice(x)[:-1].lower()
+    k=r['type']; pal=r.get('pal','candy'); t0=s.t; rev={'rebus':1.8 if LONG else 1.4,'odd':2.0 if LONG else 1.5,'memory':2.0 if LONG else 1.5,'math':2.2,'next':2.0,'count':2.4,'shadow':1.9,'pick':.35,'follow':2.0}[k]
+    T=s.SHOW+q[3]*q[4]+q[5] if k=='follow' else q[2]+q[3] if k=='memory' else q[2] if k=='math' else q[-1]; m=int(n.split()[0]); low=lambda x:speak.nice(x)[:-1].lower()
     if k=='pick': vo(s,t0+.25,speak.nice(q[1])[:-1]+', or '+low(q[3])+'?')
     if k=='count': X=speak.many(q[0]); vo(s,t0+.15,turn(m,f'Okay, how many {X}?',f'How many {X} can you see?',f'Quick, count the {X}!',f'Now, how many {X}?'),f'How many {X}?')
     if k=='memory': vo(s,t0+.15,turn(m,'Okay, look closely.','Remember these!','Ready? Take a good look.','Now try to remember these.')); vo(s,t0+q[2]+.1,turn(m,"What's missing?","So, what's gone?",'Which one disappeared?'))
+    if k=='follow': X=low(q[0].replace('-face','').replace('-',' ')); vo(s,t0+.15,turn(m,f'Follow the {X}!',f'Watch the {X}!',f'Eyes on the {X}!'),f'Follow the {X}.'); vo(s,t0+T-q[5]+.05,turn(m,'Where is it now?','Okay, where is it?','So, where did it go?'),'Where is it?')
     A={'rebus':lambda:(speak.nice(q[0]),f'The answer is {low(q[0])}.',f"It's {low(q[0])}!"),'shadow':lambda:(turn(m,f"It's {speak.an(low(q[1]))}!",speak.nice(q[1]),f"Yep, {speak.an(low(q[1]))}!"),f'That is {speak.an(low(q[1]))}!',f'The answer is {low(q[1])}.'),'odd':lambda:(SPOT[m%4],),
        'memory':lambda:(lambda x:(turn(m,f"It's the {x}!",f'It was the {x}!',f'The {x} is gone!'),f'The answer is {x}.'))(q[0][q[1]].replace('-face','').replace('-',' ')),'math':lambda:(turn(m,f"It's {speak.num(q[1])}!",f'The answer is {speak.num(q[1])}!',f'That makes {speak.num(q[1])}!'),f'The answer is {speak.num(q[1])}.'),'next':lambda:(turn(m,f"It's {'ABC'[q[2]]}!",f"The answer is {'ABC'[q[2]]}!"),f"The answer is {'ABC'[q[2]]}."),
+       'follow':lambda:(lambda x:(turn(m,f"It's {x}!",f'The answer is {x}!'),f'The answer is {x}.'))('ABCDE'[follow_plan(*q[:4])[2]]),
        'count':lambda:(turn(m,f'It was {speak.num(q[2])}!',f'There are {speak.num(q[2])} {speak.many(q[0])}!',f'{speak.num(q[2]).capitalize()} {speak.many(q[0])}!'),f'{speak.num(q[2]).capitalize()} {speak.many(q[0])}!',f'The answer is {speak.num(q[2])}.')}.get(k)
     if A: rev=max(rev,vo(s,t0+T+.22,*A())-t0-T+.3)
     if k=='rebus': s.rebus(q[0],q[1],q[2],l,n,pal,rev)
@@ -64,6 +67,7 @@ def scene(s,r,q,l,n):
     elif k=='next': s.next(q[0],q[1],q[2],q[3],l,n,pal,rev)
     elif k=='count': s.count(q[0],q[1],q[2],q[3],q[4],q[5],l,n,pal,rev)
     elif k=='pick': s.pick(q[0],q[1],q[2],q[3],q[4],l,n,pal)
+    elif k=='follow': s.follow(q[0],q[1],q[2],q[3],q[4],q[5],l,n,pal,rev)
     elif k=='shadow': s.shadow(q[0],q[1],q[2],l,n,pal,rev)
 with Maker() as m:
     s=Games(*((1920,1080) if LONG else (1080,1920)),m); W,H=s.W,s.H; tot=len(answers(E)); n=0; songs=[(0,0)]; chap=[]; a,b=E['hook'][:2]
