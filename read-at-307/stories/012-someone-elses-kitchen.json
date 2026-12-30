@@ -1,0 +1,98 @@
+{
+ "title": "A stranger texted me from my own kitchen. I was standing in it.",
+ "description": "When did you figure it out?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #scarystories",
+ "music": "creepy",
+ "threads": [
+  {
+   "name": "Unknown Number",
+   "voices": {
+    "them": [
+     "mia",
+     1.04
+    ],
+    "me": [
+     "drew",
+     1.04
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Hi. Is that you making tea again?"
+    ],
+    [
+     "me",
+     "Who is this?"
+    ],
+    [
+     "them",
+     "The yellow kettle. It just turned on."
+    ],
+    [
+     "me",
+     "How can you see my kitchen?"
+    ],
+    [
+     "them",
+     "I'm standing in it."
+    ],
+    [
+     "me",
+     "I'm standing in it. There's nobody here."
+    ],
+    [
+     "them",
+     "One chair is pulled out."
+    ],
+    [
+     "me",
+     "I just pulled that chair out."
+    ],
+    [
+     "them",
+     "I know. I watched it move."
+    ],
+    [
+     "me",
+     "I'm calling the police."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "Is your name Walter?"
+    ],
+    [
+     "me",
+     "How do you know that?"
+    ],
+    [
+     "them",
+     "You wrote it inside the pantry, with this number."
+    ],
+    [
+     "me",
+     "I wrote that when I moved in."
+    ],
+    [
+     "them",
+     "Walter, we bought this house in March."
+    ],
+    [
+     "me",
+     "That can't be right. I never moved out."
+    ],
+    [
+     "them",
+     "We know. It's okay."
+    ],
+    [
+     "them",
+     "We leave the tea out for you every night."
+    ]
+   ]
+  }
+ ]
+}

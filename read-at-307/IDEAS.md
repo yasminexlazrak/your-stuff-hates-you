@@ -1,6 +1,5 @@
 Next ideas, best first. Remove one when used, add new ones.
 - Your phone's own number texts you: "stop reading this out loud"
-- A wrong number keeps describing your kitchen, and is worried about you
 - Your smart doorbell sends a picture of you arriving home. You are already home.
 - Your future self texts lottery numbers, and asks you not to play them
 - Your ex's new girlfriend texts to ask one question: "did he tell you about the basement too?"

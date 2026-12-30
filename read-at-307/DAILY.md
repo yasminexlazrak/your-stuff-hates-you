@@ -18,3 +18,4 @@ If the date is already full in POSTED.md or Studio, prepare the next date instea
 - Before writing, read the newest entry in ../reports/STATS.json and lean toward what gets the most views: hook, theme, title style.
 - Shorts at 5:00 PM and 11:00 PM. A long video goes at 9:30 PM.
 - If Studio says "no permission" and the account chooser doesn't help: on youtube.com click the avatar, "Switch account", "Read at 3:07", then open Studio again (worked 2026-12-28).
+- If Studio still says "no permission" right after that switch, open https://studio.youtube.com/ (no channel in the link) and wait for it to load, then the channel link works (2026-12-30).

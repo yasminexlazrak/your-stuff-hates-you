@@ -15,3 +15,4 @@ Stories already on the channel. Never reuse these ideas.
 | 008 | The hotel thanked me for extending my stay. I checked out Sunday. | scheduled 2026-12-30 5:00 PM | https://youtube.com/shorts/OKCslrC2qeo |
 | 009 | My photographer found a stranger in every wedding photo. He keeps getting closer. | scheduled 2026-12-30 11:00 PM | https://youtube.com/shorts/77OyP56IsmE |
 | 010 | A stranger returned my lost phone. It has photos from next week. (long) | scheduled 2026-12-30 9:30 PM | https://youtu.be/IX_x0Di-JFI |
+| 011 | My ex invited me to his engagement party. It's at my house. | scheduled 2026-12-31 5:00 PM | https://youtube.com/shorts/wEq04R3ZQac |
