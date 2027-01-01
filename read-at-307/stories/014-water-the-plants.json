@@ -1,0 +1,98 @@
+{
+ "title": "My neighbor thanked me for watering her plants. I don't have her key.",
+ "description": "Would you sleep there tonight?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#shorts #textstory #scarystories",
+ "music": "creepy",
+ "threads": [
+  {
+   "name": "Priya (Apartment 4B)",
+   "voices": {
+    "them": [
+     "june",
+     1.05
+    ],
+    "me": [
+     "nate",
+     1.05
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "We're home! Thank you for watering the plants!"
+    ],
+    [
+     "me",
+     "What plants? I thought you were home."
+    ],
+    [
+     "them",
+     "We've been in Portugal since October."
+    ],
+    [
+     "me",
+     "Your lights were on every night."
+    ],
+    [
+     "them",
+     "Wasn't that you?"
+    ],
+    [
+     "me",
+     "No. I heard you vacuuming on Sunday."
+    ],
+    [
+     "them",
+     "The floors are spotless. We thought you cleaned."
+    ],
+    [
+     "me",
+     "But I don't have a key to your place."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "Then who left the note on our fridge?"
+    ],
+    [
+     "me",
+     "What does it say?"
+    ],
+    [
+     "them",
+     "Welcome home. Love, your neighbor."
+    ],
+    [
+     "me",
+     "I didn't write that."
+    ],
+    [
+     "them",
+     "The bed is still warm."
+    ],
+    [
+     "me",
+     "Get out of there. Come to my place."
+    ],
+    [
+     "them",
+     "Wait. There's more on the back."
+    ],
+    [
+     "me",
+     "What does the back say?"
+    ],
+    [
+     "them",
+     "It says it's for the man next door."
+    ],
+    [
+     "them",
+     "Your turn to travel. I already have your key."
+    ]
+   ]
+  }
+ ]
+}

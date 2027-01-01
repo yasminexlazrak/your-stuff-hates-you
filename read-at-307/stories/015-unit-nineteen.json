@@ -1,0 +1,680 @@
+{
+ "long": true,
+ "title": "My uncle died in May. He paid for his storage unit last night.",
+ "description": "Would you have opened the door?\n\nFictional story written for this channel. Voices are AI (Kyutai Pocket TTS).\nGameplay: \"Minecraft Jump and Run Gameplay\" by Minecraft Gameplay (@minecraft_parkour_gameplay), https://www.youtube.com/watch?v=2VpG0WS4uCo\nLicensed CC BY: https://creativecommons.org/licenses/by/3.0/ (cropped, edited)\n#textstory #storytime #mystery",
+ "music": "tense",
+ "threads": [
+  {
+   "name": "Hank (Storage Place)",
+   "voices": {
+    "them": [
+     "cole",
+     1.03
+    ],
+    "me": [
+     "mia",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "them",
+     "Your uncle just paid for January. He forgot his gloves."
+    ],
+    [
+     "me",
+     "My uncle died in May."
+    ],
+    [
+     "them",
+     "Ray Tully? Unit 19?",
+     "Ray Tully? Unit nineteen?"
+    ],
+    [
+     "me",
+     "Yes. I was at the funeral."
+    ],
+    [
+     "them",
+     "Then I don't know who I just said good night to."
+    ],
+    [
+     "me",
+     "Who is this?"
+    ],
+    [
+     "them",
+     "Hank. I run the night desk at the storage place."
+    ],
+    [
+     "me",
+     "It's three in the morning, Hank."
+    ],
+    [
+     "them",
+     "He always comes at night."
+    ],
+    [
+     "me",
+     "Always? How many times has he been there?"
+    ],
+    [
+     "them",
+     "The first of every month. He pays cash."
+    ],
+    [
+     "me",
+     "When did that start?"
+    ],
+    [
+     "them",
+     "It started last June."
+    ],
+    [
+     "me",
+     "He died in May, Hank."
+    ],
+    [
+     "them",
+     "So you said."
+    ],
+    [
+     "me",
+     "What does he look like?"
+    ],
+    [
+     "them",
+     "Long gray coat. Brown hat. Bad left knee."
+    ],
+    [
+     "me",
+     "..."
+    ],
+    [
+     "me",
+     "That was my uncle's favorite coat."
+    ],
+    [
+     "me",
+     "We looked everywhere for it after he died."
+    ],
+    [
+     "them",
+     "He whistles, too. It's the same song every time."
+    ],
+    [
+     "me",
+     "What song?"
+    ],
+    [
+     "them",
+     "I couldn't tell you the name. It's slow."
+    ],
+    [
+     "me",
+     "Do you have cameras?"
+    ],
+    [
+     "them",
+     "One. It's been broken since spring."
+    ],
+    [
+     "me",
+     "Of course it has."
+    ],
+    [
+     "them",
+     "Your name is on the unit. You can open it."
+    ],
+    [
+     "me",
+     "I didn't even know there was a unit."
+    ],
+    [
+     "them",
+     "He put you down the day he rented it."
+    ],
+    [
+     "me",
+     "I don't have a key."
+    ],
+    [
+     "them",
+     "You do now. It was inside his left glove."
+    ],
+    [
+     "them",
+     "It has your name on it, Nora."
+    ]
+   ]
+  },
+  {
+   "name": "Mom",
+   "voices": {
+    "them": [
+     "tess",
+     1.05
+    ],
+    "me": [
+     "mia",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Friday, 8:20 AM",
+     ""
+    ],
+    [
+     "me",
+     "Did Uncle Ray have a storage unit?"
+    ],
+    [
+     "them",
+     "Good morning to you too."
+    ],
+    [
+     "me",
+     "Mom."
+    ],
+    [
+     "them",
+     "He had one years ago. He gave it up."
+    ],
+    [
+     "me",
+     "Somebody paid for it last night."
+    ],
+    [
+     "them",
+     "Who did?"
+    ],
+    [
+     "me",
+     "A man wearing Ray's coat."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "them",
+     "Nora, don't go there."
+    ],
+    [
+     "me",
+     "Why would you say that?"
+    ],
+    [
+     "them",
+     "It's old junk. Let them throw it out."
+    ],
+    [
+     "me",
+     "You just said he gave it up."
+    ],
+    [
+     "them",
+     "What number is on the door?"
+    ],
+    [
+     "me",
+     "19",
+     "Nineteen."
+    ],
+    [
+     "them",
+     "I asked him to get rid of all of it."
+    ],
+    [
+     "me",
+     "All of what?"
+    ],
+    [
+     "them",
+     "Stay home. I'm driving to you right now."
+    ],
+    [
+     "me",
+     "I'm already in the parking lot."
+    ]
+   ],
+   "time": "8:20 AM"
+  },
+  {
+   "name": "Hank (Storage Place)",
+   "voices": {
+    "them": [
+     "cole",
+     1.03
+    ],
+    "me": [
+     "mia",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Friday, 9:05 AM",
+     ""
+    ],
+    [
+     "me",
+     "I'm here. Nobody is at the desk."
+    ],
+    [
+     "them",
+     "I only work nights. The gloves are in the drawer."
+    ],
+    [
+     "me",
+     "Okay. I found the key."
+    ],
+    [
+     "them",
+     "Nineteen is at the very end, on the left."
+    ],
+    [
+     "me",
+     "Is he going to be in there?"
+    ],
+    [
+     "them",
+     "No. I promise you he won't."
+    ],
+    [
+     "me",
+     "How can you promise me that?"
+    ],
+    [
+     "them",
+     "He only comes on the first."
+    ],
+    [
+     "me",
+     "Okay. I'm opening it."
+    ],
+    [
+     "them",
+     "Take your time."
+    ],
+    [
+     "me",
+     "Hank, this isn't junk."
+    ],
+    [
+     "them",
+     "What is it?"
+    ],
+    [
+     "me",
+     "It's a bedroom. It's a little girl's bedroom."
+    ],
+    [
+     "me",
+     "It's my bedroom."
+    ],
+    [
+     "them",
+     "Are you sure?"
+    ],
+    [
+     "me",
+     "It has my green walls and my paper stars."
+    ],
+    [
+     "me",
+     "Even my old lamp still works."
+    ],
+    [
+     "them",
+     "Somebody must have changed the bulb."
+    ],
+    [
+     "me",
+     "There are boxes on the bed. They're all wrapped."
+    ],
+    [
+     "them",
+     "How many?"
+    ],
+    [
+     "me",
+     "22. They have numbers on them.",
+     "Twenty-two. They have numbers on them."
+    ],
+    [
+     "them",
+     "What kind of numbers?"
+    ],
+    [
+     "me",
+     "Seven, eight, nine. All the way up to 28.",
+     "Seven, eight, nine. All the way up to twenty-eight."
+    ],
+    [
+     "them",
+     "How old are you, miss?"
+    ],
+    [
+     "me",
+     "28",
+     "Twenty-eight."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "me",
+     "I turned 28 in November.",
+     "I turned twenty-eight in November."
+    ],
+    [
+     "me",
+     "Ray was already gone in November, Hank."
+    ],
+    [
+     "them",
+     "Did you open any of them?"
+    ],
+    [
+     "me",
+     "I'm scared to."
+    ],
+    [
+     "them",
+     "Start with number seven."
+    ]
+   ],
+   "time": "9:05 AM"
+  },
+  {
+   "name": "Mom",
+   "voices": {
+    "them": [
+     "tess",
+     1.05
+    ],
+    "me": [
+     "mia",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Friday, 9:40 AM",
+     ""
+    ],
+    [
+     "me",
+     "There are 22 birthday presents in here.",
+     "There are twenty-two birthday presents in here."
+    ],
+    [
+     "them",
+     "Oh, Nora."
+    ],
+    [
+     "me",
+     "One for every birthday since I was seven."
+    ],
+    [
+     "them",
+     "I'm ten minutes away."
+    ],
+    [
+     "me",
+     "What happened when I was seven, Mom?"
+    ],
+    [
+     "them",
+     "You know what happened."
+    ],
+    [
+     "me",
+     "You told me Dad left."
+    ],
+    [
+     "them",
+     "He did leave."
+    ],
+    [
+     "me",
+     "Mom."
+    ],
+    [
+     "them",
+     "I asked him to. He was drinking. I was so tired."
+    ],
+    [
+     "me",
+     "You said he never came back."
+    ],
+    [
+     "them",
+     "He did. Two years later. He was sober."
+    ],
+    [
+     "me",
+     "What did you tell him?"
+    ],
+    [
+     "them",
+     "I made him promise to stay away from us."
+    ],
+    [
+     "me",
+     "And Ray knew about this?"
+    ],
+    [
+     "them",
+     "Ray was his brother. He hated picking a side."
+    ],
+    [
+     "me",
+     "So he rented one."
+    ],
+    [
+     "them",
+     "I told him the presents would only confuse you."
+    ],
+    [
+     "me",
+     "I thought my dad forgot about me."
+    ],
+    [
+     "them",
+     "I know. I was wrong, and I waited too long to say it."
+    ],
+    [
+     "me",
+     "Where is he now?"
+    ],
+    [
+     "them",
+     "I don't know. That's the truth."
+    ],
+    [
+     "me",
+     "Well, somebody wrapped number 28.",
+     "Well, somebody wrapped number twenty-eight."
+    ]
+   ],
+   "time": "9:40 AM"
+  },
+  {
+   "name": "Hank (Storage Place)",
+   "voices": {
+    "them": [
+     "cole",
+     1.03
+    ],
+    "me": [
+     "mia",
+     1.07
+    ]
+   },
+   "messages": [
+    [
+     "time",
+     "Friday, 10:15 AM",
+     ""
+    ],
+    [
+     "me",
+     "I opened number seven."
+    ],
+    [
+     "them",
+     "What was it?"
+    ],
+    [
+     "me",
+     "A red scarf. It would only fit a little kid."
+    ],
+    [
+     "me",
+     "There's a letter in every box."
+    ],
+    [
+     "them",
+     "What do they say?"
+    ],
+    [
+     "me",
+     "Mostly the weather. And that he's still sober."
+    ],
+    [
+     "them",
+     "That's a strange thing to write to a kid."
+    ],
+    [
+     "me",
+     "He counts the days. The last one says 6,935.",
+     "He counts the days. The last one says six thousand, nine hundred and thirty-five."
+    ],
+    [
+     "them",
+     "That's a lot of days."
+    ],
+    [
+     "me",
+     "He says he got a job close to my room."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "me",
+     "He says he works nights."
+    ],
+    [
+     "them",
+     "Nora."
+    ],
+    [
+     "me",
+     "What song does the man whistle, Hank?"
+    ],
+    [
+     "them",
+     "I told you. I don't know the name."
+    ],
+    [
+     "me",
+     "I do. My dad made it up."
+    ],
+    [
+     "me",
+     "My name is in it."
+    ],
+    [
+     "them",
+     "..."
+    ],
+    [
+     "me",
+     "Nobody paid you last night, did they?"
+    ],
+    [
+     "them",
+     "No, miss."
+    ],
+    [
+     "me",
+     "Nobody ever came back in that coat."
+    ],
+    [
+     "them",
+     "Just me. Ray left it to me."
+    ],
+    [
+     "me",
+     "Why didn't you just tell me?"
+    ],
+    [
+     "them",
+     "I promised your mother I'd stay away."
+    ],
+    [
+     "them",
+     "I never promised I wouldn't call about a unit."
+    ],
+    [
+     "me",
+     "You said your name was Hank."
+    ],
+    [
+     "them",
+     "It is. You only ever called me Dad."
+    ],
+    [
+     "me",
+     "..."
+    ],
+    [
+     "me",
+     "Did you go home this morning?"
+    ],
+    [
+     "them",
+     "No. I'm in the hallway, outside nineteen."
+    ],
+    [
+     "me",
+     "How long have you been standing there?"
+    ],
+    [
+     "them",
+     "Only about an hour today."
+    ],
+    [
+     "me",
+     "Why didn't you knock?"
+    ],
+    [
+     "them",
+     "I've been trying to for nineteen years."
+    ],
+    [
+     "me",
+     "Are you still there, Dad?"
+    ],
+    [
+     "them",
+     "I'm right here."
+    ],
+    [
+     "me",
+     "It was never locked."
+    ]
+   ],
+   "time": "10:15 AM"
+  }
+ ]
+}
