@@ -1,0 +1,140 @@
+{
+ "shape": "short",
+ "title": "Zoo Math: The Last One Is a Trap.",
+ "description": "Work out what each animal is worth. Careful with the last line.\nWhat did you get for number 4?",
+ "tags": "#emojimath #mathpuzzle #braingames",
+ "hook": [
+  "ZOO MATH",
+  "4 LEVELS"
+ ],
+ "say_hook": "Zoo math! Can you solve all four?",
+ "end": "DID YOU FALL FOR IT?",
+ "end_icon": "parrot",
+ "rounds": [
+  {
+   "type": "math",
+   "pal": "sunset",
+   "label": "SOLVE IT",
+   "icons": [
+    "penguin",
+    "lion",
+    "nerd-face",
+    "parrot"
+   ],
+   "items": [
+    [
+     [
+      [
+       "penguin",
+       "+",
+       "penguin",
+       "=",
+       "14"
+      ],
+      [
+       "penguin",
+       "-",
+       "fish",
+       "=",
+       "5"
+      ],
+      [
+       "fish",
+       "+",
+       "penguin",
+       "=",
+       "?"
+      ]
+     ],
+     9,
+     7
+    ],
+    [
+     [
+      [
+       "elephant",
+       "x",
+       "elephant",
+       "=",
+       "64"
+      ],
+      [
+       "elephant",
+       "+",
+       "mouse",
+       "=",
+       "9"
+      ],
+      [
+       "elephant",
+       "-",
+       "mouse",
+       "=",
+       "?"
+      ]
+     ],
+     7,
+     8
+    ],
+    [
+     [
+      [
+       "lion",
+       "+",
+       "zebra",
+       "=",
+       "12"
+      ],
+      [
+       "lion",
+       "-",
+       "zebra",
+       "=",
+       "2"
+      ],
+      [
+       "lion",
+       "x",
+       "zebra",
+       "=",
+       "?"
+      ]
+     ],
+     35,
+     9.5
+    ],
+    [
+     [
+      [
+       "parrot",
+       "+",
+       "parrot",
+       "+",
+       "parrot",
+       "=",
+       "27"
+      ],
+      [
+       "parrot",
+       "÷",
+       "monkey",
+       "=",
+       "3"
+      ],
+      [
+       "monkey",
+       "+",
+       "parrot",
+       "x",
+       "monkey",
+       "=",
+       "?"
+      ]
+     ],
+     30,
+     11
+    ]
+   ]
+  }
+ ]
+}

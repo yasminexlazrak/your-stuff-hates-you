@@ -1,0 +1,643 @@
+{
+ "shape": "long",
+ "title": "Can You Pass Emoji School? 40 Puzzles, 6 Classes",
+ "description": "6 classes in one school day: word puzzles, memory, patterns, counting, emoji math and sayings. Keep count and comment your score!",
+ "tags": "#emojiquiz #school #braingames",
+ "rain": [
+  "pencil",
+  "red-apple",
+  "books",
+  "backpack",
+  "crayon",
+  "school",
+  "microscope",
+  "artist-palette",
+  "bell",
+  "graduation-cap",
+  "paperclip",
+  "globe-showing-americas"
+ ],
+ "ranks": [
+  "NEEDS A NAP",
+  "GOOD STUDENT",
+  "TOP OF THE CLASS",
+  "THE PRINCIPAL"
+ ],
+ "hook": [
+  "EMOJI SCHOOL",
+  "CAN YOU PASS?",
+  "6 CLASSES  •  40 PUZZLES"
+ ],
+ "rounds": [
+  {
+   "type": "rebus",
+   "title": "WORD CLASS",
+   "sub": "Two emojis make one school word",
+   "pal": "candy",
+   "label": "CLASS 1  EASY",
+   "icons": [
+    "pencil",
+    "open-book",
+    "bus",
+    "school",
+    "crayon"
+   ],
+   "items": [
+    [
+     "SCHOOL BUS",
+     [
+      "school",
+      "bus"
+     ],
+     4.5
+    ],
+    [
+     "LUNCHBOX",
+     [
+      "sandwich",
+      "package"
+     ],
+     4.5
+    ],
+    [
+     "NOTEBOOK",
+     [
+      "musical-note",
+      "open-book"
+     ],
+     4.5
+    ],
+    [
+     "FOOTBALL",
+     [
+      "foot",
+      "soccer-ball"
+     ],
+     4.5
+    ],
+    [
+     "PAPER AIRPLANE",
+     [
+      "page-facing-up",
+      "airplane"
+     ],
+     5
+    ],
+    [
+     "BOOKMARK",
+     [
+      "closed-book",
+      "check-mark"
+     ],
+     5
+    ],
+    [
+     "CROSSWALK",
+     [
+      "cross-mark",
+      "person-walking"
+     ],
+     5
+    ],
+    [
+     "SPELLING BEE",
+     [
+      "input-latin-letters",
+      "honeybee"
+     ],
+     5.5
+    ]
+   ]
+  },
+  {
+   "type": "memory",
+   "title": "LOST AND FOUND",
+   "sub": "One thing disappears",
+   "pal": "ocean",
+   "label": "CLASS 2  MEMORY",
+   "icons": [
+    "backpack",
+    "eyes",
+    "umbrella",
+    "thinking-face",
+    "scarf"
+   ],
+   "items": [
+    [
+     [
+      "backpack",
+      "billed-cap",
+      "umbrella",
+      "gloves"
+     ],
+     2,
+     3.5,
+     4
+    ],
+    [
+     [
+      "pencil",
+      "scissors",
+      "paperclip",
+      "crayon",
+      "triangular-ruler"
+     ],
+     2,
+     3.5,
+     4.5
+    ],
+    [
+     [
+      "violin",
+      "trumpet",
+      "drum",
+      "guitar",
+      "microphone",
+      "musical-keyboard"
+     ],
+     3,
+     4,
+     5
+    ],
+    [
+     [
+      "microscope",
+      "test-tube",
+      "magnet",
+      "telescope",
+      "petri-dish",
+      "dna"
+     ],
+     0,
+     4,
+     5
+    ],
+    [
+     [
+      "running-shoe",
+      "basketball",
+      "volleyball",
+      "tennis",
+      "badminton",
+      "goal-net",
+      "softball"
+     ],
+     2,
+     4,
+     5.5
+    ],
+    [
+     [
+      "desktop-computer",
+      "spiral-calendar",
+      "pushpin",
+      "clipboard",
+      "globe-showing-americas",
+      "books",
+      "alarm-clock",
+      "bell"
+     ],
+     6,
+     4.5,
+     6
+    ]
+   ]
+  },
+  {
+   "type": "next",
+   "title": "PATTERN CLASS",
+   "sub": "Find the pattern, pick A, B or C",
+   "pal": "lime",
+   "label": "CLASS 3  PATTERNS",
+   "icons": [
+    "brain",
+    "books",
+    "puzzle-piece",
+    "red-apple",
+    "pencil"
+   ],
+   "items": [
+    [
+     [
+      "red-apple",
+      "books",
+      "books",
+      "red-apple",
+      "books"
+     ],
+     [
+      "red-apple",
+      "books",
+      "pencil"
+     ],
+     1,
+     5
+    ],
+    [
+     [
+      "nine-oclock",
+      "ten-oclock",
+      "eleven-oclock"
+     ],
+     [
+      "one-oclock",
+      "six-oclock",
+      "twelve-oclock"
+     ],
+     2,
+     5.5
+    ],
+    [
+     [
+      "red-circle",
+      "orange-circle",
+      "yellow-circle",
+      "green-circle"
+     ],
+     [
+      "blue-circle",
+      "brown-circle",
+      "red-circle"
+     ],
+     0,
+     6
+    ],
+    [
+     [
+      "keycap-2",
+      "keycap-4",
+      "keycap-6"
+     ],
+     [
+      "keycap-7",
+      "keycap-8",
+      "keycap-9"
+     ],
+     1,
+     5.5
+    ],
+    [
+     [
+      "keycap-9",
+      "keycap-7",
+      "keycap-5",
+      "keycap-3"
+     ],
+     [
+      "keycap-2",
+      "keycap-0",
+      "keycap-1"
+     ],
+     2,
+     6
+    ],
+    [
+     [
+      "keycap-1",
+      "keycap-1",
+      "keycap-2",
+      "keycap-3",
+      "keycap-5"
+     ],
+     [
+      "keycap-8",
+      "keycap-6",
+      "keycap-7"
+     ],
+     0,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "count",
+   "title": "RECESS COUNT",
+   "sub": "How many can you find?",
+   "pal": "grape",
+   "label": "CLASS 4  COUNT FAST",
+   "icons": [
+    "backpack",
+    "pencil",
+    "backpack",
+    "pencil",
+    "backpack"
+   ],
+   "items": [
+    [
+     "backpack",
+     [
+      "handbag",
+      "briefcase"
+     ],
+     7,
+     7,
+     3,
+     5
+    ],
+    [
+     "red-apple",
+     [
+      "tomato",
+      "cherries"
+     ],
+     8,
+     8,
+     3,
+     5.5
+    ],
+    [
+     "pencil",
+     [
+      "pen",
+      "crayon",
+      "paintbrush"
+     ],
+     9,
+     8,
+     4,
+     6.5
+    ],
+    [
+     "bus",
+     [
+      "taxi",
+      "ambulance",
+      "delivery-truck"
+     ],
+     12,
+     9,
+     4,
+     7.5
+    ],
+    [
+     "soccer-ball",
+     [
+      "volleyball",
+      "basketball",
+      "baseball"
+     ],
+     13,
+     10,
+     4,
+     8
+    ],
+    [
+     "honeybee",
+     [
+      "lady-beetle",
+      "ant",
+      "butterfly",
+      "beetle"
+     ],
+     12,
+     10,
+     5,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "math",
+   "title": "MATH TEST",
+   "sub": "What is each one worth?",
+   "pal": "sunset",
+   "label": "CLASS 5  MATH",
+   "icons": [
+    "nerd-face",
+    "abacus",
+    "pencil",
+    "microscope",
+    "brain"
+   ],
+   "items": [
+    [
+     [
+      [
+       "pencil",
+       "+",
+       "pencil",
+       "=",
+       "18"
+      ],
+      [
+       "pencil",
+       "-",
+       "crayon",
+       "=",
+       "4"
+      ],
+      [
+       "crayon",
+       "+",
+       "pencil",
+       "=",
+       "?"
+      ]
+     ],
+     14,
+     8
+    ],
+    [
+     [
+      [
+       "books",
+       "x",
+       "books",
+       "=",
+       "16"
+      ],
+      [
+       "books",
+       "+",
+       "backpack",
+       "=",
+       "12"
+      ],
+      [
+       "backpack",
+       "x",
+       "books",
+       "=",
+       "?"
+      ]
+     ],
+     32,
+     9
+    ],
+    [
+     [
+      [
+       "alarm-clock",
+       "+",
+       "alarm-clock",
+       "+",
+       "alarm-clock",
+       "=",
+       "30"
+      ],
+      [
+       "alarm-clock",
+       "÷",
+       "bell",
+       "=",
+       "5"
+      ],
+      [
+       "bell",
+       "+",
+       "alarm-clock",
+       "=",
+       "?"
+      ]
+     ],
+     12,
+     10
+    ],
+    [
+     [
+      [
+       "microscope",
+       "+",
+       "test-tube",
+       "=",
+       "11"
+      ],
+      [
+       "microscope",
+       "-",
+       "test-tube",
+       "=",
+       "5"
+      ],
+      [
+       "microscope",
+       "x",
+       "test-tube",
+       "=",
+       "?"
+      ]
+     ],
+     24,
+     11
+    ],
+    [
+     [
+      [
+       "graduation-cap",
+       "x",
+       "graduation-cap",
+       "=",
+       "49"
+      ],
+      [
+       "graduation-cap",
+       "+",
+       "trophy",
+       "=",
+       "13"
+      ],
+      [
+       "trophy",
+       "+",
+       "graduation-cap",
+       "x",
+       "2",
+       "=",
+       "?"
+      ]
+     ],
+     20,
+     13
+    ]
+   ]
+  },
+  {
+   "type": "rebus",
+   "title": "SAY THE SAYING",
+   "sub": "A phrase hidden in emojis",
+   "pal": "berry",
+   "label": "FINAL CLASS  HARD",
+   "icons": [
+    "graduation-cap",
+    "brain",
+    "thought-balloon",
+    "trophy",
+    "books"
+   ],
+   "items": [
+    [
+     "OLD SCHOOL",
+     [
+      "old-man",
+      "school"
+     ],
+     5
+    ],
+    [
+     "CLASS CLOWN",
+     [
+      "school",
+      "clown-face"
+     ],
+     5
+    ],
+    [
+     "THINKING CAP",
+     [
+      "thinking-face",
+      "billed-cap"
+     ],
+     5
+    ],
+    [
+     "TEACHER'S PET",
+     [
+      "teacher",
+      "dog-face"
+     ],
+     5.5
+    ],
+    [
+     "BRAINSTORM",
+     [
+      "brain",
+      "cloud-with-lightning-and-rain"
+     ],
+     5.5
+    ],
+    [
+     "HIT THE BOOKS",
+     [
+      "boxing-glove",
+      "books"
+     ],
+     6
+    ],
+    [
+     "SMARTY PANTS",
+     [
+      "brain",
+      "jeans"
+     ],
+     6
+    ],
+    [
+     "LEARN THE ROPES",
+     [
+      "graduation-cap",
+      "knot"
+     ],
+     6.5
+    ],
+    [
+     "FLYING COLORS",
+     [
+      "wing",
+      "artist-palette"
+     ],
+     7
+    ]
+   ]
+  }
+ ]
+}

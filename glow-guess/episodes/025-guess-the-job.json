@@ -1,0 +1,83 @@
+{
+ "shape": "short",
+ "title": "7 Jobs Hidden in Emojis. Number 6 Is a Pun.",
+ "description": "Two emojis, one job. Say it before the timer runs out.\nWhich job would you take?",
+ "tags": "#emojiquiz #guessthejob #quiz",
+ "hook": [
+  "GUESS THE",
+  "SECRET JOB"
+ ],
+ "end": "HOW MANY DID YOU GET?",
+ "end_icon": "briefcase",
+ "rounds": [
+  {
+   "type": "rebus",
+   "pal": "ocean",
+   "label": "GUESS THE JOB",
+   "icons": [
+    "briefcase",
+    "fire",
+    "rocket",
+    "stethoscope"
+   ],
+   "items": [
+    [
+     "DOG WALKER",
+     [
+      "dog-face",
+      "person-walking"
+     ],
+     4.5
+    ],
+    [
+     "FIREFIGHTER",
+     [
+      "fire",
+      "boxing-glove"
+     ],
+     4.5
+    ],
+    [
+     "ROCKET SCIENTIST",
+     [
+      "rocket",
+      "scientist"
+     ],
+     4.5
+    ],
+    [
+     "EYE DOCTOR",
+     [
+      "eye",
+      "health-worker"
+     ],
+     4.5
+    ],
+    [
+     "BODYGUARD",
+     [
+      "flexed-biceps",
+      "guard"
+     ],
+     5
+    ],
+    [
+     "HAIRDRESSER",
+     [
+      "hair-pick",
+      "dress"
+     ],
+     5.5
+    ],
+    [
+     "GHOSTWRITER",
+     [
+      "ghost",
+      "writing-hand"
+     ],
+     5.5
+    ]
+   ]
+  }
+ ]
+}

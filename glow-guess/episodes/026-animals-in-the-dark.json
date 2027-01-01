@@ -1,0 +1,62 @@
+{
+ "shape": "short",
+ "title": "7 Animals in the Dark. Who Is Hiding?",
+ "description": "The lights are off and something is in there. Name it from its shadow.\nWhich one fooled you?",
+ "tags": "#guesstheanimal #shadow #quiz",
+ "hook": [
+  "WHO IS HIDING",
+  "IN THE DARK?"
+ ],
+ "end": "DID YOU GET ALL SEVEN?",
+ "end_icon": "owl",
+ "rounds": [
+  {
+   "type": "shadow",
+   "pal": "grape",
+   "label": "WHO IS IT?",
+   "icons": [
+    "owl",
+    "flashlight",
+    "eyes",
+    "full-moon"
+   ],
+   "items": [
+    [
+     "elephant",
+     "ELEPHANT",
+     4
+    ],
+    [
+     "snail",
+     "SNAIL",
+     4
+    ],
+    [
+     "kangaroo",
+     "KANGAROO",
+     4
+    ],
+    [
+     "scorpion",
+     "SCORPION",
+     4
+    ],
+    [
+     "octopus",
+     "OCTOPUS",
+     4.5
+    ],
+    [
+     "sloth",
+     "SLOTH",
+     5
+    ],
+    [
+     "seal",
+     "SEAL",
+     5.5
+    ]
+   ]
+  }
+ ]
+}
