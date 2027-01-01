@@ -375,6 +375,62 @@ def treadmill(c,x,y,s,t,m=0,look=(0,0),lid=.4,brow=0,disp='0.2 MI',load=1,belt=0
             for i,q in enumerate(a): (c.line_to if i else c.move_to)(-318+150*r*cos(q),-1040+130*r*sin(q))
             c.stroke()
     c.restore()
+def lockers(c,bench=True):
+    """gym locker room: tiles, a row of shut lockers, bench, floor"""
+    grad(c,'bfe6f2','e8f8fb',0,FL); c.paint()
+    c.set_source_rgba(1,1,1,.55)
+    for i in range(10): c.rectangle(i*120,0,6,FL); c.fill()
+    for i in range(13): c.rectangle(0,i*120,W,6); c.fill()
+    for i in range(6):
+        x=-30+i*190; rr(c,x,760,182,700,10); fs(c,('4f7fd9','5b8be6')[i%2],9)
+        for j in range(4): rr(c,x+42,800+j*26,98,11,5); c.set_source_rgb(*hx('2c4f99')); c.fill()
+        rr(c,x+140,1090,20,74,8); fs(c,'dfe5ea',6)
+    c.rectangle(0,FL,W,H-FL); fs(c,'8f9bb0',8)
+    for i in range(3): c.rectangle(0,FL+120+i*130,W,6); c.set_source_rgba(0,0,0,.12); c.fill()
+    if bench:
+        for q in (470,930): rr(c,q,1600,44,170,8); fs(c,'5b6078',9)
+        rr(c,400,1555,640,62,16); fs(c,'c98d56',10)
+def locker(c,x,y,s,t,m=0,look=(0,0),lid=.5,brow=-.5,door=0,inner=None,peek=None):
+    """talking gym locker, (x,y) = bottom middle. Face on the top panel. inner(c) draws what is inside. door 0 open..1 shut; peek=(look,lid,m) eyes behind the vents."""
+    c.save(); c.translate(x,y); c.scale(s,s)
+    rr(c,-370,-1070,740,1080,26); fs(c,'4f7fd9',13)
+    rr(c,-335,-1040,670,310,20); fs(c,'6b9af0',9); face(c,0,-925,92,54,look,lid,m,84,brow)
+    rr(c,232,-1020,84,58,10); fs(c,'fff7e6',6); txt(c,'14',274,-991,42,'1a1729',0)
+    c.save(); rr(c,-330,-700,660,665,12); fs(c,'1d2b57',11); rr(c,-330,-700,660,665,12); c.clip()
+    c.rectangle(-330,-640,660,16); c.set_source_rgb(*hx('34488a')); c.fill()
+    if inner: inner(c)
+    c.restore()
+    if door<1:
+        w=150*(1-door); c.move_to(335,-705); c.line_to(335+w,-740); c.line_to(335+w,5); c.line_to(335,-30); c.close_path(); fs(c,'3f6cc4',11)
+    if door>0:
+        w=660*door; rr(c,330-w,-700,w,665,12); fs(c,'5b8be6',11)
+        if door>=1:
+            if peek:
+                rr(c,-210,-610,420,210,20); fs(c,'10183a',9); c.save(); c.translate(0,-505); eyes(c,82,56,peek[0],peek[1]); c.restore()
+                for i in range(4): rr(c,-214,-604+i*56,428,20,8); fs(c,'5b8be6',6)
+            rr(c,-292,-360,34,120,12); fs(c,'dfe5ea',8)
+    c.restore()
+def minibag(c,x,y,s,t,col,m=0,look=(0,0),lid=0):
+    """smaller gym bag in any color, (x,y) = bottom middle"""
+    c.save(); c.translate(x,y-abs(sin(t*7+x))*10); c.scale(s,s)
+    c.move_to(-90,-170); c.curve_to(-80,-290,80,-290,90,-170); c.set_line_width(28); c.set_source_rgb(*O); c.stroke_preserve(); c.set_line_width(14); c.set_source_rgb(*hx('20243f')); c.stroke()
+    rr(c,-180,-195,360,195,64); fs(c,col,10); face(c,0,-125,52,36,look,lid,m,80); c.restore()
+def bottle(c,x,y,s,t,m=0,look=(0,0),lid=.5,brow=-.6,web=True,rot=0):
+    """sports water bottle, (x,y) = bottom middle. web = forgotten for a year."""
+    c.save(); c.translate(x,y); c.rotate(rot+sin(t*2.5)*.015); c.scale(s,s)
+    rr(c,-38,-520,76,70,18); fs(c,'fff7e6',9); rr(c,-82,-462,164,76,18); fs(c,'ff8a5c',10)
+    rr(c,-118,-400,236,400,56); fs(c,'7be0c0',11); c.save(); rr(c,-118,-400,236,400,56); c.clip(); c.rectangle(-120,-120,240,130); c.set_source_rgb(*hx('35b996')); c.fill(); c.restore()
+    rr(c,-118,-400,236,400,56); c.set_source_rgb(*O); c.set_line_width(11); c.stroke()
+    for i in range(3): rr(c,62,-96+i*26,40,8,4); c.set_source_rgba(1,1,1,.7); c.fill()
+    face(c,0,-285,50,40,look,lid,m,64,brow)
+    if web:
+        c.set_source_rgba(1,1,1,.8); c.set_line_width(4); a=(.25,.7,1.15,1.5)
+        for q in a: c.move_to(-112,-470); c.line_to(-112+150*cos(q),-470+150*sin(q)); c.stroke()
+        for r in (.45,.75,1):
+            for i,q in enumerate(a): (c.line_to if i else c.move_to)(-112+150*r*cos(q),-470+150*r*sin(q))
+            c.stroke()
+        for i in range(7): el(c,-70+i*25,-466+(i%2)*6,9,6); c.set_source_rgba(.85,.85,.88,.9); c.fill()
+    c.restore()
 def pov(ls):
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s); c.select_font_face('Poppins',0,1); c.set_font_size(60); ws=[c.text_extents(l)[4] for l in ls]; sz=60*min(1,930/max(ws)); c.set_font_size(sz); lh=sz*1.62; y=235
     for i,l in enumerate(ls): w=c.text_extents(l)[4]; rr(c,W/2-w/2-30,y+i*lh,w+60,lh+(6 if i<len(ls)-1 else 0),24); c.set_source_rgb(1,1,1); c.fill()

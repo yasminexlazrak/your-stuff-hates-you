@@ -1,6 +1,5 @@
 Next ideas, best first. Remove one when it is used and add new ones.
-- Gym bag on January 2: "He came back?!" (sequel; post around Jan 1-3)
-- Left Sock files a missing person report for Right Sock
+- PROMISED for the next Short after 009: Left Sock files a missing person report for Right Sock, who never left the dryer. Follows 009.
 - The "good" towels nobody is allowed to use
 - The chair where the clothes live
 - Umbrella left on the bus
@@ -12,3 +11,5 @@ Next ideas, best first. Remove one when it is used and add new ones.
 - The spare key under the mat that everyone knows about
 - The smoke alarm chirping at 2 a.m. because it is lonely
 - The leftovers container whose lid left years ago
+- The running shoes that have only ever been to the mailbox
+- The cookbook with one cracked page: pancakes
